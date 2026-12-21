@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heading</title>
+<meta name="apple-mobile-web-app-title" content="Heading">
+<meta name="description" content="Find possible titles for a photography project, work on one, then decide on a direction.">
+<meta property="og:title" content="Heading">
+<meta property="og:description" content="A working title, and a direction to go in, for a photography project.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --pink: #CB216E; --pink-soft: #fbe9f0; --text: #1c1c1a; --soft: #4a4741; --muted: #7a766f; --border: #e4e0da; --bg: #faf9f7; --card: #fff; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--bg); color: var(--text); font-family: 'Quicksand', sans-serif; font-size: 15px; line-height: 1.5; font-weight: 500; }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 24px 22px 40px; }
+.serif { font-family: 'Cormorant Garamond', serif; font-weight: 600; }
+button { font: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+
+/* Header and steps */
+.top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 24px; }
+.top h1 { font-size: clamp(32px, 4.6vw, 48px); line-height: 1.05; }
+.steps { display: flex; gap: 4px; background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: 4px; }
+.steps button { border: 0; background: none; border-radius: 999px; padding: 6px 14px; font-weight: 600; font-size: 14px; color: var(--muted); white-space: nowrap; }
+.steps button .n { display: inline-block; width: 20px; height: 20px; line-height: 20px; border-radius: 50%; background: var(--border); color: var(--text); font-size: 12px; text-align: center; margin-right: 6px; }
+.steps button[aria-current="step"] { background: var(--pink); color: #fff; }
+.steps button[aria-current="step"] .n { background: #fff; color: var(--pink); }
+.steps .count { font-size: 11px; background: var(--pink-soft); color: var(--pink); border-radius: 999px; padding: 1px 7px; margin-left: 6px; }
+.steps button[aria-current="step"] .count { background: rgba(255,255,255,.25); color: #fff; }
+.lead { color: var(--muted); max-width: 44em; margin-top: 14px; }
+.stage { display: none; } .stage.on { display: block; }
+
+/* Stage 1 */
+.cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 20px; }
+.col { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px 16px 14px; }
+.colhead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+.colhead h2 { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; }
+.colhead .num { color: var(--pink); margin-right: 6px; }
+.hint { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+.link { background: none; border: 0; color: var(--pink); font-weight: 600; font-size: 12.5px; padding: 0; }
+.colhead .link { white-space: nowrap; }
+.link:hover { text-decoration: underline; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: 13.5px; font-weight: 600; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 999px; padding: 5px 11px; text-align: left; }
+.chip:hover { border-color: #c9c3ba; }
+.chip[aria-pressed="true"] { background: var(--pink); border-color: var(--pink); color: #fff; }
+.gloss { margin-top: 12px; font-size: 14px; color: var(--soft); }
+.gloss p + p { margin-top: 6px; }
+.gloss b { color: var(--text); }
+.gloss.empty { color: var(--muted); font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 17px; }
+.row { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.row label { font-weight: 600; font-size: 14px; }
+input[type=text], textarea { font: inherit; font-size: 15px; padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: var(--text); width: 100%; }
+.row small { color: var(--muted); }
+.actions { margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; }
+.btn { font-weight: 700; font-size: 15px; border-radius: 999px; padding: 10px 20px; border: 1px solid var(--pink); background: transparent; color: var(--pink); }
+.btn.primary { background: var(--pink); color: #fff; }
+.btn.small { font-size: 13px; padding: 6px 14px; }
+.chosen { margin-top: 28px; color: var(--muted); font-size: 14px; }
+.chosen b { color: var(--text); }
+.results { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; margin-top: 12px; }
+.pair { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 18px 18px 12px; display: flex; flex-direction: column; animation: up 320ms cubic-bezier(.2,.8,.2,1) both; }
+.pair .t { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 28px; line-height: 1.1; }
+.pair .s { margin-top: 6px; color: var(--soft); font-size: 14.5px; }
+.pair .acts { margin-top: auto; padding-top: 12px; display: flex; justify-content: space-between; gap: 10px; }
+.pair.kept { border-color: var(--pink); box-shadow: inset 0 0 0 1px var(--pink); }
+@keyframes up { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .pair { animation: none; } }
+
+/* Stage 2 */
+.bench { margin-top: 22px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 26px 26px 20px; }
+.edit-t, .edit-s { outline: none; border-radius: 6px; padding: 2px 6px; margin: 0 -6px; }
+.edit-t:hover, .edit-s:hover { background: var(--bg); }
+.edit-t:focus, .edit-s:focus { background: var(--pink-soft); }
+.edit-t { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(34px, 5vw, 54px); line-height: 1.05; }
+.edit-s { margin-top: 10px; font-size: 18px; color: var(--soft); }
+.benchnote { margin-top: 12px; font-size: 12.5px; color: var(--muted); }
+.swaps { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+.switches { margin-top: 22px; display: grid; gap: 10px; }
+.switches h3 { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; }
+.sw { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; max-width: 560px; }
+.sw .l { text-align: right; font-weight: 600; font-size: 14px; }
+.sw .r { font-weight: 600; font-size: 14px; }
+.seg { display: flex; background: var(--bg); border: 1px solid var(--border); border-radius: 999px; padding: 3px; }
+.seg button { border: 0; background: none; width: 34px; height: 24px; border-radius: 999px; position: relative; }
+.seg button::after { content: ''; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: #cfc9c0; }
+.seg button[aria-pressed="true"] { background: var(--pink); }
+.seg button[aria-pressed="true"]::after { background: #fff; }
+.sw.active .l, .sw.active .r { color: var(--muted); }
+.sw.left .l, .sw.right .r { color: var(--pink); }
+.empty-bench { margin-top: 22px; color: var(--muted); }
+
+/* Stage 3 */
+.decide { display: grid; grid-template-columns: 1fr 1.25fr; gap: 18px; margin-top: 22px; align-items: start; }
+.panel { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+.panel h2 { font-size: 24px; line-height: 1.1; }
+.panel .sub { color: var(--muted); font-size: 14px; margin-top: 4px; }
+.kept-list { list-style: none; margin-top: 12px; }
+.kept-list li { padding: 10px 0; border-bottom: 1px dashed var(--border); }
+.kept-list .kt { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 21px; line-height: 1.15; }
+.kept-list .ks { color: var(--soft); font-size: 14px; }
+.kept-list .ka { margin-top: 4px; display: flex; gap: 14px; flex-wrap: wrap; }
+.kept-list .ka .link { color: var(--muted); }
+.kept-list .ka .link.go { color: var(--pink); }
+.field { margin-top: 14px; }
+.field label { display: block; font-weight: 700; font-size: 14px; margin-bottom: 5px; }
+#myTitle { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 26px; padding: 6px 12px; }
+textarea { min-height: 72px; resize: vertical; }
+.note { color: var(--muted); font-size: 13px; margin-top: 6px; }
+
+footer { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted); letter-spacing: .04em; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+footer a { color: var(--pink); text-decoration: none; }
+
+@media (max-width: 860px) {
+  .cols, .decide { grid-template-columns: 1fr; }
+  .wrap { padding: 18px 14px 30px; }
+  .steps button { padding: 6px 9px; font-size: 13px; }
+  .bench { padding: 20px 16px 16px; }
+}
+
+/* The one-page sheet: shown on screen first, then printed or saved as PDF */
+#sheetBox { display: none; position: fixed; inset: 0; background: rgba(28,28,26,.45); z-index: 10; overflow: auto; padding: 24px 12px; }
+#sheetBox.on { display: block; }
+.sheetbar { max-width: 760px; margin: 0 auto 10px; display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.sheetbar .btn { background: #fff; }
+.sheetbar .btn.primary { background: var(--pink); }
+.sheetbar small { color: #fff; flex-basis: 100%; text-align: right; }
+#sheet { max-width: 760px; margin: 0 auto; background: #fff; padding: 48px 52px; border-radius: 6px; box-shadow: 0 10px 40px rgba(0,0,0,.2); }
+#sheet .kicker { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--pink); font-weight: 700; }
+#sheet h1 { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 44px; line-height: 1.05; margin-top: 8px; }
+#sheet .subt { font-size: 18px; margin-top: 6px; color: var(--soft); }
+#sheet h2 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; margin-top: 30px; border-top: 2px solid var(--pink); padding-top: 10px; }
+#sheet .ans { margin-top: 6px; white-space: pre-wrap; min-height: 40px; }
+#sheet ul { list-style: none; margin-top: 8px; columns: 2; column-gap: 32px; }
+#sheet li { break-inside: avoid; margin-bottom: 12px; font-size: 14px; }
+#sheet li b { font-family: 'Cormorant Garamond', serif; font-size: 18px; }
+#sheet .wdtp { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 26px; margin-top: 34px; }
+#sheet .foot { margin-top: 30px; font-size: 11px; color: var(--muted); }
+@media (max-width: 600px) { #sheet { padding: 28px 22px; } #sheet ul { columns: 1; } }
+@media print {
+  @page { size: A4; margin: 18mm; }
+  body { background: #fff; font-size: 11pt; }
+  .wrap { display: none; }
+  #sheetBox { display: block !important; position: static; background: none; padding: 0; overflow: visible; }
+  .sheetbar { display: none !important; }
+  #sheet { display: block; color: #1c1c1a; max-width: none; padding: 0; box-shadow: none; border-radius: 0; }
+  #sheet .kicker { font-size: 9pt; letter-spacing: .12em; text-transform: uppercase; color: #CB216E; font-weight: 700; }
+  #sheet h1 { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 34pt; line-height: 1.05; margin-top: 4mm; }
+  #sheet .subt { font-size: 14pt; margin-top: 2mm; color: #4a4741; }
+  #sheet h2 { font-size: 10pt; letter-spacing: .08em; text-transform: uppercase; margin-top: 9mm; border-top: .4mm solid #CB216E; padding-top: 3mm; }
+  #sheet .ans { margin-top: 2mm; white-space: pre-wrap; min-height: 14mm; }
+  #sheet ul { list-style: none; margin-top: 2mm; columns: 2; column-gap: 10mm; }
+  #sheet li { break-inside: avoid; margin-bottom: 3mm; font-size: 10pt; }
+  #sheet li b { font-family: 'Cormorant Garamond', serif; font-size: 13pt; }
+  #sheet .wdtp { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 18pt; margin-top: 9mm; }
+  #sheet .wdtp + h2 { margin-top: 3mm; }
+  #sheet .foot { margin-top: 10mm; font-size: 8pt; color: #7a766f; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1 class="serif">Heading</h1>
+    <nav class="steps" aria-label="Stages">
+      <button type="button" data-step="1"><span class="n">1</span>Find</button>
+      <button type="button" data-step="2"><span class="n">2</span>Work on it</button>
+      <button type="button" data-step="3"><span class="n">3</span>Decide<span class="count" id="keptCount" hidden></span></button>
+    </nav>
+  </div>
+
+  <!-- 1 FIND -->
+  <section class="stage" id="stage1">
+    <p class="lead">Choose from each column, or let chance choose for you. You’ll get some possible titles for a project that doesn’t exist yet. None of them is the answer. Keep the ones that make you want to take the next picture, and work on the best.</p>
+    <div class="cols" id="cols"></div>
+    <div class="actions">
+      <button class="btn primary" type="button" id="go">Show me some titles</button>
+      <button class="btn" type="button" id="surprise">Surprise me</button>
+    </div>
+    <p class="chosen" id="chosen" hidden></p>
+    <div class="results" id="results" aria-live="polite"></div>
+  </section>
+
+  <!-- 2 WORK ON IT -->
+  <section class="stage" id="stage2">
+    <p class="lead">Push the title around. Swap one half and keep the other, try the switches, or click into either line and rewrite it yourself. Keep any version you like.</p>
+    <div id="benchWrap"></div>
+  </section>
+
+  <!-- 3 DECIDE -->
+  <section class="stage" id="stage3">
+    <p class="lead">Look back at what you kept. Then write your own title: the one that best describes where your investigation is heading now. It’s still a working title. It will probably change again.</p>
+    <div class="decide">
+      <div class="panel">
+        <h2 class="serif">Kept along the way</h2>
+        <p class="sub">Use one as a starting point, or just look at what they have in common.</p>
+        <ul class="kept-list" id="keptList"></ul>
+      </div>
+      <div class="panel">
+        <h2 class="serif">My working title</h2>
+        <div class="field"><label for="myTitle">Title</label><input type="text" id="myTitle" maxlength="80" autocomplete="off"></div>
+        <div class="field"><label for="mySub">Subtitle</label><input type="text" id="mySub" maxlength="160" autocomplete="off"></div>
+        <h3 class="serif" style="font-size:22px;margin-top:22px">Where does this point?</h3>
+        <div class="field"><label for="q1">What will you photograph next?</label><textarea id="q1"></textarea></div>
+        <div class="field"><label for="q2">What questions do you have?</label><textarea id="q2"></textarea></div>
+        <div class="field"><label for="q3">Where will you get support?</label><textarea id="q3"></textarea></div>
+        <div class="actions">
+          <button class="btn primary" type="button" id="download">Make my sheet</button>
+          <button class="btn" type="button" id="copyAll">Copy as text</button>
+        </div>
+        <p class="note">Your sheet has your title, your answers and everything you kept. You can print it or save it as a PDF.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>A <a href="https://www.photopedagogy.com" target="_blank" rel="noopener">PhotoPedagogy</a> experiment</span>
+    <button class="link" type="button" id="reset">Start again</button>
+  </footer>
+</div>
+
+<div id="sheetBox" role="dialog" aria-modal="true" aria-label="Your sheet">
+  <div class="sheetbar">
+    <button class="btn primary" type="button" id="printNow">Print or save as PDF</button>
+    <button class="btn" type="button" id="closeSheet">Close</button>
+    <small>On an iPad, use the share button in the print window to save it to Files or Google Drive.</small>
+  </div>
+  <div id="sheet"></div>
+</div>
+
+<script src="words.js"></script>
+<script>
+(function () {
+  var W = window.WHERE;
+  var COLS = [
+    { key: 'subjects', title: 'What you photograph' },
+    { key: 'methods',  title: 'How you work' },
+    { key: 'ideas',    title: 'What it’s about' }
+  ];
+  var MAX = 2;
+  var STORE = 'where-does-this-point';
+
+  var state = { step: 1, pick: { subjects: [], methods: [], ideas: [] }, kept: [], bench: null, mine: {} };
+  var lastSeen = [], current = [];
+
+  /* Saved on this device: what was kept, and the answers in stage 3 */
+  function save() { try { localStorage.setItem(STORE, JSON.stringify({ kept: state.kept, mine: state.mine })); } catch (e) {} }
+  function load() { try { var d = JSON.parse(localStorage.getItem(STORE) || '{}'); state.kept = d.kept || []; state.mine = d.mine || {}; } catch (e) {} }
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function rand(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function weighted(list) { var tot = 0; list.forEach(function (x) { tot += x[1]; }); var r = Math.random() * tot; for (var i = 0; i < list.length; i++) { r -= list[i][1]; if (r < 0) return list[i][0]; } return list[0][0]; }
+  function find(key, id) { return W[key].filter(function (e) { return e.id === id; })[0]; }
+
+  /* ---------- Steps ---------- */
+  function go(n) {
+    state.step = n;
+    [1, 2, 3].forEach(function (i) { $('stage' + i).classList.toggle('on', i === n); });
+    document.querySelectorAll('.steps button').forEach(function (b) { b.setAttribute('aria-current', +b.dataset.step === n ? 'step' : 'false'); });
+    if (n === 2) drawBench();
+    if (n === 3) drawDecide();
+    window.scrollTo(0, 0);
+  }
+  function drawCount() { var c = $('keptCount'); c.hidden = !state.kept.length; c.textContent = state.kept.length; }
+
+  /* ---------- Stage 1: columns ---------- */
+  function drawCols() {
+    $('cols').innerHTML = COLS.map(function (c, n) {
+      var sel = state.pick[c.key].map(function (id) { return find(c.key, id); });
+      return '<section class="col"><div class="colhead"><h2><span class="num">' + (n + 1) + '</span>' + c.title + '</h2>' +
+        '<button class="link" type="button" data-dice="' + c.key + '">Surprise me</button></div>' +
+        '<p class="hint">Choose one or two.</p>' +
+        '<div class="chips" role="group" aria-label="' + esc(c.title) + '">' +
+        W[c.key].map(function (e) {
+          return '<button class="chip" type="button" data-col="' + c.key + '" data-id="' + e.id + '" aria-pressed="' + (state.pick[c.key].indexOf(e.id) >= 0) + '">' + esc(e.label) + '</button>';
+        }).join('') + '</div>' +
+        '<div class="gloss' + (sel.length ? '' : ' empty') + '">' +
+        (sel.length ? sel.map(function (e) { return '<p>' + (sel.length > 1 ? '<b>' + esc(e.label) + '.</b> ' : '') + esc(e.gloss) + '</p>'; }).join('') : 'Choose one, or leave it to chance.') +
+        '</div></section>';
+    }).join('');
+  }
+  function toggle(key, id) {
+    var p = state.pick[key], i = p.indexOf(id);
+    if (i >= 0) p.splice(i, 1); else { p.push(id); if (p.length > MAX) p.shift(); }
+    drawCols();
+    var again = document.querySelector('.chip[data-col="' + key + '"][data-id="' + id + '"]'); if (again) again.focus();
+  }
+
+  /* ---------- Words ---------- */
+  function ownWord() { return ''; }
+
+  function firstLine(c) {
+    var src = weighted([['gap', 1], ['subj', 3], ['meth', 3], ['idea', 3], ['any', 2]]);
+    if (src === 'gap') { var n = rand(c.subj.nouns); return cap(rand(W.gaps).replace('{n}', n[0]).replace('{N}', n[1])); }
+    if (src === 'subj') return rand(c.subj.titles);
+    if (src === 'meth') return rand(c.meth.titles);
+    if (src === 'idea') return rand(c.idea.titles);
+    return rand(W.anything);
+  }
+
+  /* The second line, before any switches are added */
+  function baseLine(shape, c, labels) {
+    var s = c.subj.s;
+    var say = rand(c.meth.say).replace('{S}', cap(s)).replace('{s}', s);
+    var tail = rand(c.idea.tail);
+    if (shape === 'classic' && / and |between/.test(s)) shape = 'method+idea';
+    if (shape === 'method+idea') return say + (/^(and|in) /.test(tail) ? ', ' : ': ') + tail + '.';
+    if (shape === 'ask') return cap(rand(c.idea.ask).replace('{s}', s));
+    if (shape === 'method') return say + '.';
+    if (shape === 'list') return [c.subj.label, c.meth.short, c.idea.label].join(' | ');
+    if (shape === 'classic') return 'Exploring the relationship between ' + s + ' and ' + c.idea.noun + '.';
+    return cap(s) + '. ' + cap(c.idea.noun) + ', mostly.';
+  }
+
+  /* Adds the switch clauses to a second line */
+  function withClauses(base, clauses) {
+    if (!clauses.length) return base;
+    if (/\|/.test(base)) return base + ' | ' + clauses.map(cap).join(' | ');
+    var end = /[?]$/.test(base) ? '?' : '.';
+    return base.replace(/[.?!]+$/, '') + ', ' + clauses.join(', ') + end;
+  }
+
+  function labelsFor(chosen) {
+    return COLS.map(function (c) {
+      var list = chosen[c.key];
+      return list.map(function (e) { return c.key === 'methods' ? e.short : e.label; }).join(' and ');
+    });
+  }
+
+  /* One combination of choices: picks one from each column (or chance) */
+  function combo(chosen) {
+    return { subj: rand(chosen.subjects), meth: rand(chosen.methods), idea: rand(chosen.ideas) };
+  }
+
+  /* ---------- Stage 1: titles ---------- */
+  function generate(allRandom) {
+    var chosen = {}, auto = {};
+    COLS.forEach(function (c) {
+      var ids = allRandom ? [] : state.pick[c.key];
+      if (!ids.length) { ids = [rand(W[c.key]).id]; auto[c.key] = true; }
+      chosen[c.key] = ids.map(function (id) { return find(c.key, id); });
+    });
+    var word = '';
+    $('chosen').hidden = false;
+    $('chosen').innerHTML = 'For ' + COLS.map(function (c) {
+      return chosen[c.key].map(function (e) { return '<b>' + esc(e.label) + '</b>'; }).join(' and ') + (auto[c.key] ? ' (chance)' : '');
+    }).join(', ') + (word ? ', and the word <b>' + esc(word.toLowerCase()) + '</b>' : '') + ':';
+
+    var labels = labelsFor(chosen);
+    var shapes = shuffle(['method+idea', 'ask', 'method+idea', 'ask', rand(['method', 'list', 'classic', 'wry'])]);
+    var used = {}, usedS = {}, out = [], tries = 0;
+    lastSeen.forEach(function (t) { used[t] = true; });
+    while (out.length < 5 && tries++ < 400) {
+      var c = combo(chosen);
+      var t = firstLine(c);
+      if (used[t] && tries < 250) continue;
+      var shape = shapes[out.length], s = baseLine(shape, c, labels), n = 0;
+      while (usedS[s] && n++ < 12) { shape = rand(['method+idea', 'ask', 'method']); s = baseLine(shape, c, labels); }
+      used[t] = true; usedS[s] = true;
+      out.push({ t: t, s: s, base: s, shape: shape, ids: { subj: c.subj.id, meth: c.meth.id, idea: c.idea.id }, labels: labels, sw: {} });
+    }
+    lastSeen = out.map(function (p) { return p.t; });
+    current = out;
+    $('results').innerHTML = out.map(function (p, i) {
+      var k = isKept(p);
+      return '<article class="pair' + (k ? ' kept' : '') + '" style="animation-delay:' + (i * 50) + 'ms"><div class="t">' + esc(p.t) + '</div><div class="s">' + esc(p.s) + '</div>' +
+        '<div class="acts"><button class="link" type="button" data-keep="' + i + '">' + (k ? 'Kept' : 'Keep') + '</button>' +
+        '<button class="link" type="button" data-work="' + i + '">Work on this →</button></div></article>';
+    }).join('');
+    $('go').textContent = 'Show me some more';
+    if (window.innerWidth < 860) $('chosen').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  /* ---------- Keeping ---------- */
+  function isKept(p) { return state.kept.some(function (k) { return k.t === p.t && k.s === p.s; }); }
+  function keep(p) {
+    if (isKept(p)) state.kept = state.kept.filter(function (k) { return !(k.t === p.t && k.s === p.s); });
+    else state.kept.push(JSON.parse(JSON.stringify(p)));
+    save(); drawCount();
+  }
+
+  /* ---------- Stage 2: work on it ---------- */
+  function comboOf(p) { return { subj: find('subjects', p.ids.subj), meth: find('methods', p.ids.meth), idea: find('ideas', p.ids.idea) }; }
+  function activeEnds(p) {
+    return W.switches.map(function (sw) { var v = p.sw[sw.id]; return v ? { sw: sw, end: sw[v] } : null; }).filter(Boolean);
+  }
+  function rebuildSecond(p, fresh) {
+    var c = comboOf(p), s = c.subj.s;
+    var how = W.switches.filter(function (sw) { return !sw.shape && p.sw[sw.id]; })[0];
+    var feel = W.switches.filter(function (sw) { return sw.shape && p.sw[sw.id]; })[0];
+    if (fresh || !p.tail) { p.tail = rand(c.idea.tail); p.ask = rand(c.idea.ask).replace(/^Can \{s\}/, 'Can they').replace('{s}', 'them'); p.plainSay = rand(c.meth.say).replace('{S}', cap(s)).replace('{s}', s); }
+    if (!how && !feel) {
+      if (fresh || !p.origS) { p.origS = fresh ? baseLine(p.shape, c, p.labels) : (p.origS || p.s); }
+      p.s = p.origS; return;
+    }
+    var say = how ? how[p.sw[how.id]].say.replace('{S}', cap(s)).replace('{s}', s) : p.plainSay;
+    var mode = feel ? p.sw[feel.id] : '';
+    if (mode === 'left') p.s = say + '. ' + cap(p.ask);
+    else if (mode === 'right') p.s = say + ': a study of ' + c.idea.noun + '.';
+    else p.s = say + (/^(and|in) /.test(p.tail) ? ', ' : ': ') + p.tail + '.';
+  }
+  function newFirst(p) {
+    var c = comboOf(p), ends = activeEnds(p), t, n = 0;
+    do {
+      if (ends.length && Math.random() < 0.4) t = rand(rand(ends).end.titles);
+      else t = firstLine(c);
+    } while (t === p.t && n++ < 20);
+    p.t = t;
+  }
+  function drawBench() {
+    var p = state.bench;
+    if (!p) {
+      $('benchWrap').innerHTML = '<p class="empty-bench">Nothing to work on yet. Go back to <button class="link" type="button" data-step="1">Find</button> and choose “Work on this” under a title you like.</p>';
+      return;
+    }
+    $('benchWrap').innerHTML =
+      '<div class="bench">' +
+        '<div class="edit-t" id="benchT" contenteditable="true" spellcheck="true" role="textbox" aria-label="Title">' + esc(p.t) + '</div>' +
+        '<div class="edit-s" id="benchS" contenteditable="true" spellcheck="true" role="textbox" aria-label="Subtitle">' + esc(p.s) + '</div>' +
+        '<p class="benchnote">Click into either line to change the words yourself.</p>' +
+        '<div class="swaps">' +
+          '<button class="btn small" type="button" id="swapT">Another first line</button>' +
+          '<button class="btn small" type="button" id="swapS">Another second line</button>' +
+        '</div>' +
+        '<div class="switches"><h3>Push it one way or the other</h3><p class="benchnote" style="margin-top:0">Each switch changes the second line. Felt and Thought can go with one other switch.</p>' +
+        W.switches.map(function (sw) {
+          var v = p.sw[sw.id] || '';
+          return '<div class="sw ' + (v ? 'active ' + v : '') + '"><span class="l">' + esc(sw.left.label) + '</span>' +
+            '<span class="seg" role="group" aria-label="' + esc(sw.left.label + ' or ' + sw.right.label) + '">' +
+            ['left', '', 'right'].map(function (pos) {
+              var name = pos === 'left' ? sw.left.label : pos === 'right' ? sw.right.label : 'Either';
+              return '<button type="button" data-sw="' + sw.id + '" data-pos="' + pos + '" aria-pressed="' + (v === pos) + '" aria-label="' + esc(name) + '" title="' + esc(name) + '"></button>';
+            }).join('') +
+            '</span><span class="r">' + esc(sw.right.label) + '</span></div>';
+        }).join('') + '</div>' +
+        '<div class="actions">' +
+          '<button class="btn primary" type="button" id="benchKeep">' + (isKept(p) ? 'Kept' : 'Keep this version') + '</button>' +
+          '<button class="btn" type="button" data-step="1">Back to more titles</button>' +
+          '<button class="btn" type="button" data-step="3">On to decide</button>' +
+        '</div>' +
+      '</div>';
+    $('benchT').addEventListener('input', function () { p.t = this.textContent.trim(); refreshKeep(); });
+    $('benchS').addEventListener('input', function () {
+      p.s = this.textContent.trim(); p.origS = p.s; p.sw = {}; refreshSwitches(); refreshKeep();
+    });
+  }
+  function refreshKeep() { var b = $('benchKeep'); if (b) b.textContent = isKept(state.bench) ? 'Kept' : 'Keep this version'; }
+  function refreshSwitches() {
+    var p = state.bench;
+    document.querySelectorAll('.sw').forEach(function (row, i) {
+      var sw = W.switches[i], v = p.sw[sw.id] || '';
+      row.className = 'sw ' + (v ? 'active ' + v : '');
+      row.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.pos === v); });
+    });
+  }
+  function showBench() {
+    var p = state.bench;
+    $('benchT').textContent = p.t; $('benchS').textContent = p.s;
+    refreshSwitches(); refreshKeep();
+  }
+
+  /* ---------- Stage 3: decide ---------- */
+  function drawDecide() {
+    $('keptList').innerHTML = state.kept.length ? state.kept.map(function (k, i) {
+      return '<li><div class="kt">' + esc(k.t) + '</div><div class="ks">' + esc(k.s) + '</div>' +
+        '<div class="ka"><button class="link go" type="button" data-use="' + i + '">Use as my starting point</button>' +
+        '<button class="link" type="button" data-rework="' + i + '">Work on it again</button>' +
+        '<button class="link" type="button" data-drop="' + i + '">Remove</button></div></li>';
+    }).join('') : '<li class="ks">Nothing kept yet. Press Keep under any title you like.</li>';
+    ['myTitle', 'mySub', 'q1', 'q2', 'q3'].forEach(function (id) { $(id).value = state.mine[id] || ''; });
+  }
+  function sheetHTML() {
+    var m = state.mine, d = new Date();
+    var date = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+    function a(id, q) { return '<h2>' + q + '</h2><div class="ans">' + esc(m[id] || '') + '</div>'; }
+    return '<div class="kicker">My working title · ' + date + '</div>' +
+      '<h1>' + esc(m.myTitle || 'Untitled, for now') + '</h1>' +
+      (m.mySub ? '<div class="subt">' + esc(m.mySub) + '</div>' : '') +
+      '<div class="wdtp">Where does this point?</div>' + a('q1', 'What will you photograph next?') + a('q2', 'What questions do you have?') + a('q3', 'Where will you get support?') +
+      (state.kept.length ? '<h2>Kept along the way</h2><ul>' + state.kept.map(function (k) { return '<li><b>' + esc(k.t) + '</b><br>' + esc(k.s) + '</li>'; }).join('') + '</ul>' : '') +
+      '<div class="foot">Made with Heading · PhotoPedagogy</div>';
+  }
+  function sheetText() {
+    var m = state.mine;
+    var lines = ['MY WORKING TITLE', (m.myTitle || 'Untitled, for now'), (m.mySub || ''), '', 'WHERE DOES THIS POINT?', '',
+      'What will you photograph next?', m.q1 || '', '', 'What questions do you have?', m.q2 || '', '', 'Where will you get support?', m.q3 || ''];
+    if (state.kept.length) { lines.push('', 'KEPT ALONG THE WAY'); state.kept.forEach(function (k) { lines.push(k.t, k.s, ''); }); }
+    return lines.join('\n');
+  }
+
+  /* ---------- Events ---------- */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.step) { go(+b.dataset.step); return; }
+    if (b.dataset.col) { toggle(b.dataset.col, b.dataset.id); return; }
+    if (b.dataset.dice) {
+      var list = W[b.dataset.dice], next;
+      do { next = rand(list).id; } while (state.pick[b.dataset.dice][0] === next && list.length > 1);
+      state.pick[b.dataset.dice] = [next]; drawCols(); return;
+    }
+    if (b.dataset.keep) {
+      var p = current[+b.dataset.keep]; keep(p);
+      var k = isKept(p); b.textContent = k ? 'Kept' : 'Keep'; b.closest('.pair').classList.toggle('kept', k); return;
+    }
+    if (b.dataset.work) { state.bench = JSON.parse(JSON.stringify(current[+b.dataset.work])); state.bench.origS = state.bench.s; state.bench.sw = {}; go(2); return; }
+    if (b.dataset.sw) {
+      var bp = state.bench, which = W.switches.filter(function (sw) { return sw.id === b.dataset.sw; })[0];
+      if (!which.shape && b.dataset.pos) W.switches.forEach(function (sw) { if (!sw.shape) delete bp.sw[sw.id]; });
+      if (b.dataset.pos) bp.sw[b.dataset.sw] = b.dataset.pos; else delete bp.sw[b.dataset.sw];
+      rebuildSecond(bp, false); showBench(); return;
+    }
+    if (b.id === 'swapT') { newFirst(state.bench); showBench(); return; }
+    if (b.id === 'swapS') { var q = state.bench, c = comboOf(q), s0 = q.s, n = 0;
+      do { if (!Object.keys(q.sw).length) q.shape = rand(['method+idea', 'ask', 'method', 'classic', 'wry', 'list']); rebuildSecond(q, true); } while (q.s === s0 && n++ < 20);
+      showBench(); return; }
+    if (b.id === 'benchKeep') { keep(state.bench); refreshKeep(); return; }
+    if (b.dataset.use) { var u = state.kept[+b.dataset.use]; state.mine.myTitle = u.t; state.mine.mySub = u.s; save(); drawDecide(); $('myTitle').focus(); return; }
+    if (b.dataset.rework) { state.bench = JSON.parse(JSON.stringify(state.kept[+b.dataset.rework])); state.bench.origS = state.bench.s; state.bench.sw = {}; go(2); return; }
+    if (b.dataset.drop) { state.kept.splice(+b.dataset.drop, 1); save(); drawCount(); drawDecide(); return; }
+    if (b.id === 'download') { $('sheet').innerHTML = sheetHTML(); $('sheetBox').classList.add('on'); $('printNow').focus(); return; }
+    if (b.id === 'printNow') {
+      try { window.print(); } catch (err) {}
+      return;
+    }
+    if (b.id === 'closeSheet') { $('sheetBox').classList.remove('on'); $('download').focus(); return; }
+    if (b.id === 'copyAll') {
+      var txt = sheetText(), btn = b;
+      var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy as text'; }, 1500); };
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).then(done, function () { window.prompt('Copy this:', txt); }); else window.prompt('Copy this:', txt);
+      return;
+    }
+    if (b.id === 'reset') {
+      if (!window.confirm('Clear everything you’ve kept and written, and start again?')) return;
+      state.kept = []; state.mine = {}; state.bench = null; state.pick = { subjects: [], methods: [], ideas: [] };
+      save(); drawCount(); drawCols(); $('results').innerHTML = ''; $('chosen').hidden = true; $('go').textContent = 'Show me some titles'; go(1);
+    }
+  });
+  $('go').addEventListener('click', function () { generate(false); });
+  $('surprise').addEventListener('click', function () {
+    COLS.forEach(function (c) { state.pick[c.key] = [rand(W[c.key]).id]; });
+    drawCols(); generate(false);
+  });
+  ['myTitle', 'mySub', 'q1', 'q2', 'q3'].forEach(function (id) {
+    $(id).addEventListener('input', function () { state.mine[id] = this.value; save(); });
+  });
+
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('sheetBox').classList.contains('on')) $('closeSheet').click(); });
+  load(); drawCount(); drawCols(); go(1);
+})();
+</script>
+</body>
+</html>
