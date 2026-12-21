@@ -355,7 +355,7 @@ footer a { color: var(--pink); text-decoration: none; }
     }).join(', ') + (word ? ', and the word <b>' + esc(word.toLowerCase()) + '</b>' : '') + ':';
 
     var labels = labelsFor(chosen);
-    var shapes = shuffle(['method+idea', 'ask', 'method+idea', 'ask', rand(['method', 'list', 'classic', 'wry'])]);
+    var shapes = shuffle(['method+idea', 'ask', 'method+idea', 'ask', rand(['method', 'classic', 'wry'])]);
     var used = {}, usedS = {}, out = [], tries = 0;
     lastSeen.forEach(function (t) { used[t] = true; });
     while (out.length < 5 && tries++ < 400) {
@@ -519,7 +519,7 @@ footer a { color: var(--pink); text-decoration: none; }
     }
     if (b.id === 'swapT') { newFirst(state.bench); showBench(); return; }
     if (b.id === 'swapS') { var q = state.bench, c = comboOf(q), s0 = q.s, n = 0;
-      do { if (!Object.keys(q.sw).length) q.shape = rand(['method+idea', 'ask', 'method', 'classic', 'wry', 'list']); rebuildSecond(q, true); } while (q.s === s0 && n++ < 20);
+      do { if (!Object.keys(q.sw).length) q.shape = rand(['method+idea', 'ask', 'method', 'classic', 'wry']); rebuildSecond(q, true); } while (q.s === s0 && n++ < 20);
       showBench(); return; }
     if (b.id === 'benchKeep') { keep(state.bench); refreshKeep(); return; }
     if (b.dataset.use) { var u = state.kept[+b.dataset.use]; state.mine.myTitle = u.t; state.mine.mySub = u.s; save(); drawDecide(); $('myTitle').focus(); return; }
