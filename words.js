@@ -158,12 +158,12 @@ window.WHERE = {
 
     { id: "memory", label: "Memory",
       gloss: "How photographs hold on to the past, and how they change it. Family albums, found photographs, archives.",
-      ask: ["What can photographs of {s} remember?", "Do photographs of {s} keep a memory, or replace it?"], tail: ["and what photographs remember", "and what gets forgotten"], noun: "memory", ways: ["memorials", "remembrance", "memorialisation", "nostalgia", "the family album", "relics", "the archive", "forgetting", "re-photographing"],
+      ask: ["What can photographs of {s} remember?", "Do photographs of {s} replace memory?"], tail: ["and what photographs remember", "and what gets forgotten"], noun: "memory", ways: ["memorials", "remembrance", "memorialisation", "nostalgia", "the family album", "relics", "the archive", "forgetting", "re-photographing"],
       titles: ["Half remembered", "From memory", "Forgotten lessons", "Before it had a name", "The album", "Holding on", "The desk drawer", "Sealed with a kiss", "Memento mori", "Memory box", "Time capsule", "The indecisive memento", "Shadows fixed forever"] },
 
     { id: "time", label: "Time",
       gloss: "What a photograph does to a moment: stopping it, stretching it, or showing it passing.",
-      ask: ["What does a photograph do to the time spent with {s}?", "Can a still photograph show {s} changing?"], tail: ["and what a photograph does to time", "and the time it takes to notice"], noun: "time", ways: ["mortality", "ephemerality", "waiting", "duration", "stillness", "memento mori", "the decisive moment", "ritual", "the Anthropocene"],
+      ask: ["What stays still among {s}?", "Can a still photograph show {s} changing?"], tail: ["and what a photograph does to time", "and the time it takes to notice"], noun: "time", ways: ["mortality", "ephemerality", "waiting", "duration", "stillness", "memento mori", "the decisive moment", "ritual", "the Anthropocene"],
       titles: ["In the meantime", "Borrowed time", "Later than you think", "Much later", "The long exposure", "Stopwatch", "Fractions", "Still moving", "Anticipation", "Split second", "Now and then", "Clocks for seeing", "Exposure time", "Stopping time", "A parcel of time", "The delayed rays of a star", "A year’s worth of dust", "Ongoing moments", "Still going"] },
 
     { id: "place", label: "Place and belonging",
@@ -173,7 +173,7 @@ window.WHERE = {
 
     { id: "identity", label: "Gender and identity",
       gloss: "How we’re seen and how we see ourselves. Femininity, masculinity, and everything between and beyond them.",
-      ask: ["What does a photograph of {s} say about who we are?", "Who are we expected to be among {s}?"], tail: ["and who we’re expected to be", "and the roles we play"], noun: "identity", ways: ["feminism", "the gaze", "masculinity", "self-image", "stereotypes", "status", "representation"],
+      ask: ["Who am I among {s}?", "Who are we expected to be among {s}?"], tail: ["and who we’re expected to be", "and the roles we play"], noun: "identity", ways: ["feminism", "the gaze", "masculinity", "self-image", "stereotypes", "status", "representation"],
       titles: ["Playing the part", "Who’s asking?", "Little women", "Boys don’t", "Dressing up", "Trying it on for size", "Body talk", "Under my skin", "The real me", "Great expectations", "Rules of the game", "Smash the patriarchy", "Taking up space"] },
 
     { id: "body", label: "The body",
@@ -183,12 +183,12 @@ window.WHERE = {
 
     { id: "ecology", label: "Ecology",
       gloss: "How people have shaped the natural world, and what’s being lost. Landscapes that were made, not found.",
-      ask: ["What grows back among {s}?", "What will be left of {s} in a hundred years?"], tail: ["and what’s being lost", "and what the land remembers"], noun: "ecology", ways: ["the Anthropocene", "extraction", "regeneration", "waste", "rewilding", "climate", "the altered landscape"],
+      ask: ["What grows back among {s}?", "What will be left of {s}?"], tail: ["and what’s being lost", "and what the land remembers"], noun: "ecology", ways: ["the Anthropocene", "extraction", "regeneration", "waste", "rewilding", "climate", "the altered landscape"],
       titles: ["Unseen roads", "Soft ground", "After the flood", "Weeds", "The undertow", "Constructed landscapes", "Edgelands", "The garden", "Food for thought", "The potting shed", "Slash and burn", "The warming world", "Regeneration", "Rewilding", "Allotments"] },
 
     { id: "light", label: "Light",
       gloss: "Light as the subject: shadows, reflections, the time of day.",
-      ask: ["What does light do to {s}?", "Can light be the real subject of a photograph of {s}?"], tail: ["in every kind of light", "and where the light falls"], noun: "light", ways: ["radiant energy", "shadow", "exposure", "darkness", "reflection", "the index", "the time of day"],
+      ask: ["What does light do to {s}?", "Where does the light fall on {s}?"], tail: ["in every kind of light", "and where the light falls"], noun: "light", ways: ["radiant energy", "shadow", "exposure", "darkness", "reflection", "the index", "the time of day"],
       titles: ["Darkness, backlit", "A change in the light", "The curtain edges", "Light works", "First light", "Dusk", "Before sunrise", "Shadowplay", "Falloff", "The surface of things", "Reflected glory", "The blue hour", "Equivalents", "Aubade", "Noticing the light", "Shadow catchers", "Light travels in straight lines", "A window on the world", "Magic", "Light left on the screen", "Shadows fixed forever"] },
 
     { id: "truth", label: "Truth and fiction",
@@ -203,7 +203,7 @@ window.WHERE = {
 
     { id: "meaning", label: "Meaning and context",
       gloss: "How photographs mean: what’s in them, how they’re made, and where and how they’re seen. Move a picture and its meaning moves too.",
-      ask: ["What do photographs of {s} mean, and to whom?", "What changes when photographs of {s} are seen somewhere else?"],
+      ask: ["What do photographs of {s} mean, and to whom?", "Where should photographs of {s} be seen?"],
       tail: ["and where the pictures are seen", "and how their meaning shifts"], noun: "meaning",
       ways: ["content","form","context","the frame","juxtaposition","sequence","captions","display","persuasion","circulation"],
       titles: ["In context","Out of context","Reading between the lines","Second reading","Depends who’s asking","Change of scene","Messages without a code"] },

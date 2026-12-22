@@ -337,7 +337,17 @@ footer a { color: var(--pink); text-decoration: none; }
   }
 
   /* The second line, before any switches are added */
+  /* Keeps second lines short: anything over MAXW words falls back to the method's phrase, then to plain "Photographing ..." */
+  var MAXW = 10;
+  function wc(x) { return x.split(/\s+/).filter(Boolean).length; }
   function baseLine(shape, c, labels) {
+    var line = baseLine0(shape, c, labels);
+    if (wc(line) <= MAXW) return line;
+    var s = c.s || readOf(c.subj);
+    for (var n = 0; n < 6; n++) { line = sayOf(c.meth, s) + '.'; if (wc(line) <= MAXW) return line; }
+    return 'Photographing ' + s + '.';
+  }
+  function baseLine0(shape, c, labels) {
     var s = c.s || readOf(c.subj);
     var say = sayOf(c.meth, s);
     var tail = rand(c.idea.tail);
