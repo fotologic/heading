@@ -757,7 +757,17 @@ footer a { color: var(--pink); text-decoration: none; }
     if (b.id === 'openBrowser') {
       /* the browser keeps separate storage, so the sheet travels in the address */
       var data = btoa(unescape(encodeURIComponent(JSON.stringify({ kept: state.kept, mine: state.mine }))));
-      window.open(location.origin + location.pathname + '#sheet=' + encodeURIComponent(data), '_blank');
+      var url = location.origin + location.pathname + '#sheet=' + encodeURIComponent(data);
+      var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      /* iPhones keep same-site links inside the home-screen app, so ask Safari directly; if that fails, copy the link */
+      var fallback = function () {
+        if (document.hidden) return;
+        var tell = function () { $('sheetHint').textContent = 'Link copied. Open Safari, paste it into the address bar and go: your sheet will open there, ready to print.'; b.textContent = 'Link copied'; };
+        if (navigator.clipboard) navigator.clipboard.writeText(url).then(tell, function () { window.prompt('Copy this link and paste it into Safari:', url); });
+        else window.prompt('Copy this link and paste it into Safari:', url);
+      };
+      if (ios && /^https:/.test(location.href)) { location.href = 'x-safari-' + url; setTimeout(fallback, 900); }
+      else { var w = window.open(url, '_blank'); if (!w) fallback(); }
       return;
     }
     if (b.id === 'printNow') {
