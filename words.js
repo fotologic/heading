@@ -103,7 +103,7 @@ window.WHERE = {
 
     { id: "portrait", label: "Environmental portraiture",
       gloss: "Photographing people out in the world. The location tells us something a studio couldn’t.",
-      say: ["Portraits among {s}", "People among {s}"], short: "Portraits in place",
+      say: ["Portraits and {s}", "People and {s}"], short: "Portraits in place",
       titles: ["Sitters", "In their element", "Where they stand", "At home", "Off camera", "Out and about", "Encounters", "Worlding", "This way, that way", "Hands together", "No smiling", "Over there"] },
 
     { id: "typology", label: "Typologies",
@@ -148,12 +148,12 @@ window.WHERE = {
 
     { id: "movement", label: "Movement",
       gloss: "Photographing things in motion, with blur, long exposures or a sequence of frames.",
-      say: ["{S} in motion", "{S} on the move", "Moving through {s}"], short: "Movement",
+      say: ["{S} in motion", "{S} on the move", "Movement and {s}"], short: "Movement",
       titles: ["Blur", "On the move", "Thirty seconds", "Not quite still", "Passing through", "Still moving", "Smudges", "In motion", "Gritty, grainy, blurry", "Streaks", "Light leaks", "Speed freak", "Timelapses", "Move it"] },
 
     { id: "walking", label: "Walking",
       gloss: "Making work on foot: drifting, following a route, mapping. The walk shapes the pictures as much as the camera does.",
-      say: ["Walking among {s}", "{S}, on foot", "Wandering among {s}", "Getting lost among {s}"], short: "Walking",
+      say: ["Walking and {s}", "{S}, on foot", "Wandering and {s}", "{S}, and getting lost"], short: "Walking",
       titles: ["On foot","The long way round","Detours","Off the map","Wandering","Route planner","Footnotes","Lost and found"] },
 
     { id: "close", label: "Close-up",
@@ -168,7 +168,7 @@ window.WHERE = {
 
     { id: "self", label: "Self-portraiture and performance",
       gloss: "Putting yourself in front of the camera, as yourself or as someone else.",
-      say: ["Putting myself among {s}", "Performing among {s}", "Myself among {s}"], short: "Self-portrait",
+      say: ["Self-portraits and {s}", "Performance and {s}", "Myself and {s}"], short: "Self-portrait",
       titles: ["Me, again", "Stand-in", "Self-timer", "Playing myself", "Me, myself and I", "Performing for the camera", "Pretending", "Dress-up", "Mirrors and windows", "Stepping out", "Who me?"] }
   ],
 
@@ -196,7 +196,7 @@ window.WHERE = {
 
     { id: "identity", label: "Gender and identity",
       gloss: "How we’re seen and how we see ourselves. Femininity, masculinity, and everything between and beyond them.",
-      ask: ["Who am I among {s}?"], tail: ["and identity", "and the roles we play"], noun: "identity", ways: ["feminism", "the gaze", "masculinity", "self-image", "stereotypes", "status", "representation"],
+      ask: ["{S}: who am I?"], tail: ["and identity", "and the roles we play"], noun: "identity", ways: ["feminism", "the gaze", "masculinity", "self-image", "stereotypes", "status", "representation"],
       titles: ["Playing the part", "Who’s asking?", "Little women", "Boys don’t", "Dressing up", "Trying it on for size", "Body talk", "Under my skin", "The real me", "Great expectations", "Rules of the game", "Smash the patriarchy", "Taking up space"] },
 
     { id: "body", label: "The body",
@@ -270,7 +270,7 @@ window.WHERE = {
 
   /* First lines with a gap. n = singular noun, N = plural noun */
   /* Ways of attending: can stand in for any method's phrase now and then */
-  attend: ["Noticing {s}", "Paying attention to {s}", "Elevating {s}", "Memorialising {s}", "Photographing {s} with respect", "Imagining {s}", "Reflecting on {s}", "Documenting {s}", "Concentrating on {s}", "Collecting {s}", "Wandering among {s}", "Moving through {s}", "Arranging {s}"],
+  attend: ["Noticing {s}", "Paying attention to {s}", "Elevating {s}", "Memorialising {s}", "Photographing {s} with respect", "Imagining {s}", "Reflecting on {s}", "Documenting {s}", "Concentrating on {s}", "Collecting {s}", "Arranging {s}"],
   /* Interrupt: one press at the end, ideally by someone else */
   interrupt: {
     /* Turn: replaces an opening -ing verb, or goes in front of the subtitle */

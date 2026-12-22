@@ -362,7 +362,12 @@ footer a { color: var(--pink); text-decoration: none; }
 
   /* ---------- Words ---------- */
   function ownWord() { return ''; }
-  function sayOf(meth, s) { var pool = (W.attend && Math.random() < 0.3) ? W.attend : meth.say; return rand(pool).replace('{S}', cap(s)).replace('{s}', s); }
+  function sayOf(meth, s) {
+    var pool = (W.attend && Math.random() < 0.3) ? W.attend : meth.say;
+    /* avoid "People and bins and recycling": skip 'X and {s}' phrases when the reading already has an "and" */
+    if (/ and /.test(s)) { var ok = pool.filter(function (t) { return !/ and \{s\}/.test(t); }); if (!ok.length) ok = W.attend.filter(function (t) { return !/ and \{s\}/.test(t); }); pool = ok; }
+    return rand(pool).replace('{S}', cap(s)).replace('{s}', s);
+  }
 
   function firstLine(c) {
     var src = weighted([['subj', 3], ['meth', 3], ['idea', 3], ['any', 2]]);
@@ -390,12 +395,16 @@ footer a { color: var(--pink); text-decoration: none; }
     var tail = rand(c.idea.tail);
     if (shape === 'classic' && / and |between/.test(s)) shape = 'method+idea';
     if (shape === 'classic' && /^(what|how|where|who|why|when) /i.test(s)) shape = 'method';
-    if (shape === 'method+idea' && say.indexOf(',') >= 0) return say + '.';
+    if (shape === 'method+idea' && (say.indexOf(',') >= 0 || / and /.test(say))) return say + '.';
     if (shape === 'method+idea') return say + (/^(and|in) /.test(tail) ? ', ' : ': ') + tail + '.';
-    if (shape === 'ask') return cap(rand(c.idea.ask).replace('{s}', s));
+    if (shape === 'ask') return cap(rand(c.idea.ask).replace('{S}', cap(s)).replace('{s}', s));
     if (shape === 'method') return say + '.';
     if (shape === 'list') return [c.subj.label, c.meth.short, c.idea.label].join(' | ');
-    if (shape === 'classic') return cap(s) + ' and ' + ((c.subj.think && !picsActive() && Math.random() < 0.4) ? rand(c.subj.think) : (c.noun || nounOf(c.idea))) + '.';
+    if (shape === 'classic') {
+      var pn = (c.subj.think && !picsActive() && Math.random() < 0.4) ? rand(c.subj.think) : (c.noun || nounOf(c.idea));
+      if (/ and /.test(pn)) return cap(s) + ': ' + pn + '.';
+      return cap(s) + ' and ' + pn + '.';
+    }
     return cap(s) + '. ' + cap(c.noun || nounOf(c.idea)) + ', mostly.';
   }
 
@@ -486,7 +495,7 @@ footer a { color: var(--pink); text-decoration: none; }
     var c = comboOf(p), s = c.s;
     var how = W.switches.filter(function (sw) { return !sw.shape && p.sw[sw.id]; })[0];
     var feel = W.switches.filter(function (sw) { return sw.shape && p.sw[sw.id]; })[0];
-    if (fresh || !p.tail) { p.tail = rand(c.idea.tail); p.ask = rand(c.idea.ask).replace(/^Can \{s\}/, 'Can they').replace('{s}', 'them'); p.plainSay = sayOf(c.meth, s); }
+    if (fresh || !p.tail) { p.tail = rand(c.idea.tail); p.ask = rand(c.idea.ask).replace(/^Can \{s\}/, 'Can they').replace(/^\{S\}: who am I\?$/, 'Who am I here?').replace('{s}', 'them'); p.plainSay = sayOf(c.meth, s); }
     if (!how && !feel) {
       if (fresh || !p.origS) { p.origS = fresh ? baseLine(p.shape, c, p.labels) : (p.origS || p.s); }
       p.s = p.origS; return;
