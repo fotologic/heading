@@ -54,6 +54,12 @@ button { font: inherit; cursor: pointer; }
 .chip:hover { border-color: #c9c3ba; }
 .chip[aria-pressed="true"] { background: var(--pink); border-color: var(--pink); color: #fff; }
 .gloss { margin-top: 12px; font-size: 14px; color: var(--soft); }
+.hist { margin-top: 10px; }
+.hist summary { cursor: pointer; color: var(--pink); font-weight: 700; font-size: 13px; list-style: none; }
+.hist summary::-webkit-details-marker { display: none; }
+.hist summary::after { content: ' +'; }
+.hist[open] summary::after { content: ' \2212'; }
+.hist p { margin-top: 6px; font-family: 'Cormorant Garamond', serif; font-size: 17px; line-height: 1.45; color: var(--text); }
 .gloss p + p { margin-top: 6px; }
 .gloss b { color: var(--text); }
 .gloss .ways { font-size: 13px; color: var(--muted); margin-top: 4px; }
@@ -300,7 +306,7 @@ footer a { color: var(--pink); text-decoration: none; }
           return '<button class="chip" type="button" data-col="' + c.key + '" data-id="' + e.id + '" aria-pressed="' + (state.pick[c.key].indexOf(e.id) >= 0) + '">' + esc(e.label) + '</button>';
         }).join('') + '</div>' +
         '<div class="gloss' + (sel.length ? '' : ' empty') + '">' +
-        (sel.length ? sel.map(function (e) { var ways = e.ways || (Array.isArray(e.s) ? e.s : null); return '<p>' + (sel.length > 1 ? '<b>' + esc(e.label) + '.</b> ' : '') + esc(e.gloss) + '</p>' + (ways ? '<p class="ways">Some ways in: ' + ways.map(esc).join(' · ') + '</p>' : '') + (e.think ? '<p class="ways">To think about: ' + e.think.map(esc).join(' · ') + '</p>' : ''); }).join('') : 'Choose one, or leave it to chance.') +
+        (sel.length ? sel.map(function (e) { var ways = e.ways || (Array.isArray(e.s) ? e.s : null); return '<p>' + (sel.length > 1 ? '<b>' + esc(e.label) + '.</b> ' : '') + esc(e.gloss) + '</p>' + (ways ? '<p class="ways">Some ways in: ' + ways.map(esc).join(' · ') + '</p>' : '') + (e.think ? '<p class="ways">To think about: ' + e.think.map(esc).join(' · ') + '</p>' : '') + (e.history ? '<details class="hist"><summary>Older than you think</summary><p>' + esc(e.history) + '</p></details>' : ''); }).join('') : 'Choose one, or leave it to chance.') +
         '</div></section>';
     }).join('');
   }

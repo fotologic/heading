@@ -6,6 +6,7 @@
   In "say" and "ask", {s} is replaced by that reading (or by what the student types).
   {S} is the same with a capital letter. Where there are several phrasings in [ ], one is chosen at random.
   Nouns are given as [singular, plural].
+  "history" is the short note on how long photographers have been drawn to each subject.
   "think" lists ideas to think about for each subject; they show under the subject and sometimes pair with it in a second line.
 */
 window.WHERE = {
@@ -14,6 +15,7 @@ window.WHERE = {
   subjects: [
     { id: "love", label: "Pastimes",
       gloss: "An activity, a hobby, a place or a thing you know and love. What you choose to do rather than what you have to do.",
+      history: "Photography began as a pastime itself. Its early practitioners were mostly wealthy amateurs with time to spare, and photographic societies sprang up across Britain from the 1850s. In 1871 Bank Holidays gave working people days off, and in 1888 the first Kodak put a camera in their hands, so holidays and seaside trips soon filled albums. Faster shutters let photographers freeze athletes mid-stride, and later generations photographed dance halls and subcultures from the inside. Photographs of leisure show what people do with their freedom, and quietly reveal who has the time and money to enjoy it.",
       s: ["the things I love doing", "what I do at weekends", "my free time", "the places I go to unwind", "the things I collect", "my hobbies", "team sports", "the music I listen to", "games", "cooking", "the gym", "dancing", "fishing trips", "clubs and societies", "the things I make", "my favourite places", "sport", "activities", "the groups I belong to", "the teams I support", "performing", "nights out", "entertainment"],
       think: ["leisure", "freedom", "passion", "pleasure", "self-expression", "allegiance", "identity", "belonging", "being social"],
       nouns: [["habit","habits"],["ritual","rituals"],["season","seasons"],["kit","kits"],["practice","practices"]],
@@ -21,6 +23,7 @@ window.WHERE = {
 
     { id: "everyday", label: "The everyday",
       gloss: "Things you walk past or use all the time. How does photographing them change what they mean for you and for others?",
+      history: "Some of the very first photographs show nothing remarkable: a view from an upstairs window, a broom propped in a doorway. Early exposures were so long that only still, ordinary things could be recorded, and the camera took in everything in front of it, the overlooked included. Photographers have returned to the unspectacular ever since, in books and magazines and, from the 1970s, in colour, which many critics then thought too commercial for art. The camera phone is the newest chapter of a very old interest: looking hard at what everyone else walks past.",
       s: ["ordinary things", "the overlooked", "things I use every day", "what I walk past", "daily routines", "small things", "the journey to school", "breakfast", "queues", "bins and recycling", "kitchen cupboards", "screens", "receipts and tickets", "waiting rooms", "the same view every day", "lost property", "pavements", "gutters", "fences", "waiting", "journeys", "the unspectacular", "abandoned things", "things out of place", "the unnoticed"],
       think: ["the mundane", "the ordinary and the extraordinary", "everydayness", "this-ness", "routine", "the liminal", "the undervalued", "the marginal", "who gets under-represented", "noticing", "attending to"],
       nouns: [["kettle","kettles"],["doorstep","doorsteps"],["puddle","puddles"],["receipt","receipts"],["bin","bins"],["bus stop","bus stops"]],
@@ -28,6 +31,7 @@ window.WHERE = {
 
     { id: "family", label: "Friends and family",
       gloss: "The people you’re closest to. You’re an insider with a privileged view. Intimacy brings responsibility.",
+      history: "Portraits were what most people wanted from photography from the start. By the 1860s there were studios on high streets all over Britain, and small card portraits were swapped and collected in albums. Cheap cameras at the end of the century made the family the most photographed subject there is. The family album tends to keep the happy version, birthdays and holidays. Photographers have often turned to what albums leave out, such as illness, ageing, arguments and boredom, using the privileged view that only someone close can have.",
       s: ["the people closest to me", "my family", "my friends", "the people I live with", "family rituals", "the people I grew up with", "grandparents", "brothers and sisters", "family celebrations", "mealtimes", "old family photographs", "pets", "the people who look after me", "friendships", "cousins", "family traditions", "special occasions", "parties", "celebrations", "the people I trust", "the company I keep", "the languages we speak at home"],
       think: ["portraiture", "eye contact", "closeness", "familiarity", "trust", "sharing", "heritage", "language", "culture", "being included", "love", "comfort", "safety", "being known", "being held", "what gets kept"],
       nouns: [["sister","sisters"],["cousin","cousins"],["grandmother","grandmothers"],["best friend","best friends"],["uncle","uncles"]],
@@ -35,6 +39,7 @@ window.WHERE = {
 
     { id: "street", label: "The street",
       gloss: "The unpredictable collision of bodies, movement, signs and transport in public places. How much permission do you need?",
+      history: "The street was a problem for early photographers. Exposures took minutes, so anything moving vanished: one of the earliest street views, made in Paris in 1838, shows a busy boulevard that looks empty apart from a man standing still to have his boots polished. Faster film and small handheld cameras, especially from the 1920s, let photographers work in crowds, often unnoticed. That raised questions about permission and privacy that have never been settled. Street photography has always been driven by chance encounters with strangers, and by the uneasy pleasure of watching people who don’t know they are being watched.",
       s: ["strangers in public", "the high street", "people on the move", "crowds", "street corners", "public life", "markets", "bus stops", "shop windows", "protests", "rush hour", "the streets at night", "signs and graffiti", "people waiting", "festivals", "pavements", "advertising", "public space", "encounters", "shops", "people watching"],
       think: ["anonymity", "observation", "presence", "confrontation", "encounter", "negotiation", "voyeurism", "the spectacular", "serendipity", "chance", "proximity and distance", "alienation", "confusion", "boredom", "noise", "getting lost", "commerce"],
       nouns: [["pavement","pavements"],["crossing","crossings"],["queue","queues"],["passer-by","passers-by"],["shop window","shop windows"]],
@@ -42,6 +47,7 @@ window.WHERE = {
 
     { id: "urban", label: "Urban landscape and architecture",
       gloss: "Buildings and the spaces between them. How places are made, used and changed.",
+      history: "Buildings were ideal subjects for early photography because they kept still. In 1851 the French government sent photographers to record the country’s historic monuments, and in 1875 a society was founded in London to photograph old buildings before they were demolished. From the start, photographing the city meant recording change: keeping a record of what was disappearing while celebrating what was going up. In the 1970s some photographers deliberately turned to car parks and industrial estates, places no one had thought worth a picture, and asked what they said about how we live.",
       s: ["the city’s buildings", "cityscapes", "in-between spaces", "stations", "car parks", "building sites", "barriers and fences", "parks and gardens", "urban trees", "infrastructure", "the edges of the city", "places in transition", "common ground", "housing estates", "bridges", "underpasses", "empty spaces", "rooftops", "playgrounds"],
       think: ["gentrification", "change and regeneration", "surveillance", "poverty and wealth", "common spaces", "transport", "commerce", "who the city is for"],
       nouns: [["stairwell","stairwells"],["car park","car parks"],["railing","railings"],["rooftop","rooftops"],["underpass","underpasses"]],
@@ -49,6 +55,7 @@ window.WHERE = {
 
     { id: "domestic", label: "The home",
       gloss: "Kitchens, bedrooms, hallways. What a home says about the people who live in it.",
+      history: "For a long time the home was too dark to photograph. Early materials needed bright daylight, so interiors were rare until flash powder arrived in the late 1880s. Flash took cameras into the homes of the poor, where reformers used photographs of overcrowded rooms to argue for better housing. Meanwhile magazines and advertising sold an ideal of the perfect home. Later photographers turned to their own rooms, mess and boredom included, and to what a home shows about family and class. Home is also where photographs have always lived, in albums and on mantelpieces.",
       s: ["rooms at home", "the kitchen table", "household objects", "what home looks like", "the things we keep", "shared spaces at home", "bedrooms", "windows", "the stairs", "bathroom cabinets", "washing and drying", "furniture", "clutter", "houseplants", "front doors", "other people’s homes", "food", "cooking", "mealtimes", "daily chores", "personal space", "what’s on display at home", "mess", "downtime"],
       think: ["being looked after", "warmth", "boredom", "ritual", "escape", "oppression", "togetherness", "order and mess", "display", "family"],
       nouns: [["kitchen","kitchens"],["hallway","hallways"],["curtain","curtains"],["sofa","sofas"],["landing","landings"]],
@@ -56,6 +63,7 @@ window.WHERE = {
 
     { id: "things", label: "Still life",
       gloss: "Objects, arranged or found, and what they say about the people who keep them, use them or throw them away.",
+      history: "Still life came to photography from painting, along with its flowers and skulls, the skulls a reminder that everything decays. It suited early photography because objects did not move during long exposures, and some of the earliest published photographs show shelves of china and glass arranged like a shop display. In the twentieth century still life went two ways: artists photographed ordinary objects close up as pure shape and light, while advertising learned to make products look irresistible. Choosing an object to photograph is still a way of asking what we value, and why.",
       s: ["the objects I own", "things on my desk", "things found on the ground", "what’s in my bag", "fruit and flowers", "packaging", "broken things", "things I can’t throw away", "souvenirs", "collections", "the contents of a drawer", "tools", "things that belonged to someone else", "food", "things arranged on a table", "rubbish", "gifts", "things on a windowsill"],
       think: ["value", "ownership", "memory", "mortality", "arrangement", "consumption", "the gift", "use and uselessness", "the meaning of things", "beauty", "touch", "display", "admiration", "keeping things close", "grouping", "the object and the thing"],
       nouns: [["cup","cups"],["bottle","bottles"],["box","boxes"],["key","keys"],["apple","apples"],["drawer","drawers"]],
@@ -63,6 +71,7 @@ window.WHERE = {
 
     { id: "nature", label: "Nature",
       gloss: "Trees, bodies, rocks, water and weather. Looking very closely at things nobody designed.",
+      history: "Nature was there at photography’s beginning. In the 1840s seaweeds were laid directly on light-sensitive paper to make what is often called the first book illustrated with photographs. Photographers soon followed scientists and surveyors across continents, and their views of mountains and rivers helped to sell land to settlers and tourists. In the 1920s close-ups of plants showed nature as sculpture and pattern. Landscape photographs carry ideas about beauty and ownership, and now about what we have done to the land and what is being lost.",
       s: ["the natural world", "trees", "weather", "water", "rocks and stones", "the plants that grow in cracks", "the sea", "rivers", "gardens", "insects", "birds", "clouds", "leaves", "the countryside", "wild places in the city", "the seasons", "flowers", "landscape", "forests", "wasteland", "paths", "views", "relics and ruins", "the edges of suburbia", "patterns in nature", "textures"],
       think: ["rhythm", "pattern", "texture", "perspective", "finding", "ownership", "restricted access", "common ground", "the pastoral", "history", "intervention", "movement"],
       nouns: [["leaf","leaves"],["shell","shells"],["stone","stones"],["root","roots"],["tree","trees"],["river","rivers"]],
@@ -70,6 +79,7 @@ window.WHERE = {
 
     { id: "fashion", label: "Fashion",
       gloss: "Clothes and how people wear them. What that shows or hides about who they are.",
+      history: "Clothes have been central to photography since the first portrait studios, where people dressed in their best to look the part. By the 1910s fashion magazines had begun to replace drawings with photographs, and fashion photography became a place where art and commerce met. Documentary photographers meanwhile recorded what ordinary people actually wore, from work clothes to the uniforms of subcultures. Clothes in photographs carry signals about class, gender, belonging and rebellion, which is why the same jacket can look completely different on a catwalk and on a street corner.",
       s: ["what people wear", "uniforms", "second-hand clothes", "getting dressed", "what my friends wear", "the clothes I keep", "school uniform", "trainers", "hair", "jewellery", "workwear", "charity shops", "my wardrobe", "street style", "make-up", "hand-me-downs", "subcultures", "shop displays", "music scenes", "bodies", "the latest trend", "vivid colours"],
       think: ["elegance", "style", "attraction", "tribe", "trend", "shape", "texture", "commerce", "selling"],
       nouns: [["coat","coats"],["uniform","uniforms"],["shoe","shoes"],["sleeve","sleeves"],["tie","ties"]],
