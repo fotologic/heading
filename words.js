@@ -2,7 +2,8 @@
   Heading: all the words the app uses.
   Edit freely. Keep the quotation marks and commas as they are.
 
-  In "say" and "ask", {s} is replaced by the subject (or by what the student types).
+  "s" is a list of ways of reading each subject; one is picked for each title.
+  In "say" and "ask", {s} is replaced by that reading (or by what the student types).
   {S} is the same with a capital letter. Where there are several phrasings in [ ], one is chosen at random.
   Nouns are given as [singular, plural].
 */
@@ -12,49 +13,49 @@ window.WHERE = {
   subjects: [
     { id: "love", label: "Free time",
       gloss: "An activity, a hobby, a place or a thing you know and love. What you choose to do rather than what you have to do.",
-      s: "the things I love doing",
+      s: ["the things I love doing", "what I do at weekends", "my free time", "the places I go to unwind", "the things I collect", "my hobbies", "team sports", "the music I listen to", "games", "cooking", "the gym", "dancing", "fishing trips", "clubs and societies", "the things I make", "my favourite places"],
       nouns: [["habit","habits"],["ritual","rituals"],["season","seasons"],["kit","kits"],["practice","practices"]],
       titles: ["By heart", "Practice", "Saturdays", "The long game", "Close up", "Weekends", "My time", "At liberty", "Invested", "When I can", "The joy factor", "Out of time", "Uninhibited"] },
 
     { id: "everyday", label: "The everyday",
       gloss: "Things you walk past or use all the time. How does photographing them change what they mean for you and for others?",
-      s: "ordinary things",
+      s: ["ordinary things", "the overlooked", "things I use every day", "what I walk past", "daily routines", "small things", "the journey to school", "breakfast", "queues", "bins and recycling", "kitchen cupboards", "screens", "receipts and tickets", "waiting rooms", "the same view every day", "lost property"],
       nouns: [["kettle","kettles"],["doorstep","doorsteps"],["puddle","puddles"],["receipt","receipts"],["bin","bins"],["bus stop","bus stops"]],
       titles: ["Nothing much", "The usual", "Things as they are", "Ordinary time", "Same as ever", "Most days", "The overlooked", "Missing, presumed unseen", "Repetitions", "Here, there and everywhere", "Something and nothing", "Never noticed, honest"] },
 
     { id: "family", label: "Friends and family",
       gloss: "The people you’re closest to. You’re an insider with a privileged view. Intimacy brings responsibility.",
-      s: "the people closest to me",
+      s: ["the people closest to me", "my family", "my friends", "the people I live with", "family rituals", "the people I grew up with", "grandparents", "brothers and sisters", "family celebrations", "mealtimes", "old family photographs", "pets", "the people who look after me", "friendships", "cousins", "family traditions"],
       nouns: [["sister","sisters"],["cousin","cousins"],["grandmother","grandmothers"],["best friend","best friends"],["uncle","uncles"]],
       titles: ["Next of kin", "Present company", "Family resemblance", "Our side", "Close relations", "Our space", "You and me", "We too", "Understandings", "Love language", "Sharing and caring", "Nurtured", "Growing up", "Family snaps", "Framing the family", "Not just a family affair"] },
 
     { id: "street", label: "The street",
       gloss: "The unpredictable collision of bodies, movement, signs and transport in public places. How much permission do you need?",
-      s: "strangers in public",
+      s: ["strangers in public", "the high street", "people on the move", "crowds", "street corners", "public life", "markets", "bus stops", "shop windows", "protests", "rush hour", "the streets at night", "signs and graffiti", "people waiting", "festivals", "pavements"],
       nouns: [["pavement","pavements"],["crossing","crossings"],["queue","queues"],["passer-by","passers-by"],["shop window","shop windows"]],
       titles: ["Request stop", "Excuse me", "Rush hour", "Everyone else", "Passing through", "Strange meeting", "Ghosts", "Shadowplay", "In transit", "Undercover", "Crossing place", "Moving on"] },
 
     { id: "urban", label: "Urban landscape and architecture",
       gloss: "Buildings and the spaces between them. How places are made, used and changed.",
-      s: "the city’s buildings",
+      s: ["the city’s buildings", "cityscapes", "in-between spaces", "stations", "car parks", "building sites", "barriers and fences", "parks and gardens", "urban trees", "infrastructure", "the edges of the city", "places in transition", "common ground", "housing estates", "bridges", "underpasses", "empty spaces", "rooftops", "playgrounds"],
       nouns: [["stairwell","stairwells"],["car park","car parks"],["railing","railings"],["rooftop","rooftops"],["underpass","underpasses"]],
       titles: ["No through road", "Planning permission", "Under construction", "The new estate", "Ground floor", "Common parts", "Thresholds", "On the periphery", "Town planning", "Edgelands", "Off road", "The corners", "Zebra crossing", "A room with a view"] },
 
     { id: "domestic", label: "Domestic space",
       gloss: "Kitchens, bedrooms, hallways. What a home says about the people who live in it.",
-      s: "rooms at home",
+      s: ["rooms at home", "the kitchen table", "household objects", "what home looks like", "the things we keep", "shared spaces at home", "bedrooms", "windows", "the stairs", "bathroom cabinets", "washing and drying", "furniture", "clutter", "houseplants", "front doors", "other people’s homes"],
       nouns: [["kitchen","kitchens"],["hallway","hallways"],["curtain","curtains"],["sofa","sofas"],["landing","landings"]],
       titles: ["Indoors", "Everything in its place", "House rules", "Lights off", "At home", "Inside out", "Wallpaper", "Washing up", "Taking out the rubbish", "Dinner time", "Alarm clocks", "Hoovering", "My mess", "Blocked drains"] },
 
     { id: "nature", label: "Natural forms",
       gloss: "Trees, bodies, rocks, water and weather. Looking very closely at things nobody designed.",
-      s: "the natural world",
+      s: ["the natural world", "trees", "weather", "water", "rocks and stones", "the plants that grow in cracks", "the sea", "rivers", "gardens", "insects", "birds", "clouds", "leaves", "the countryside", "wild places in the city", "the seasons", "flowers"],
       nouns: [["leaf","leaves"],["shell","shells"],["stone","stones"],["root","roots"],["tree","trees"],["river","rivers"]],
       titles: ["Unplanned", "Specimens", "Left to grow", "Overgrown", "Growth", "In season", "Under the microscope", "Hidden order", "Invisible forces", "Flows and folds", "From a distance", "Smooth to the touch", "Veins", "Liquidity", "Fogging", "Formations"] },
 
     { id: "fashion", label: "Fashion",
       gloss: "Clothes and how people wear them. What that shows or hides about who they are.",
-      s: "what people wear",
+      s: ["what people wear", "uniforms", "second-hand clothes", "getting dressed", "what my friends wear", "the clothes I keep", "school uniform", "trainers", "hair", "jewellery", "workwear", "charity shops", "my wardrobe", "street style", "make-up", "hand-me-downs", "subcultures"],
       nouns: [["coat","coats"],["uniform","uniforms"],["shoe","shoes"],["sleeve","sleeves"],["tie","ties"]],
       titles: ["Dress code", "Hand-me-downs", "Second skin", "Off the peg", "What I wore", "Uniform", "Skin deep", "Performance", "Catwalk", "Ambiguity", "On show", "Strike a pose", "Streetwear", "Tribes", "Tear sheet", "Against the backdrop", "Fashion victims", "The dressing-up box", "Not just a pretty face"] }
   ],
@@ -68,12 +69,12 @@ window.WHERE = {
 
     { id: "typology", label: "Typologies",
       gloss: "Photographing many examples of one kind of thing in exactly the same way, then showing them together so the differences appear.",
-      say: ["{S}, photographed the same way every time", "A catalogue of {s}"], short: "Typology",
+      say: ["{S}, photographed the same way every time", "A catalogue of {s}", "Collecting {s}", "Sorting {s}", "Putting {s} in order"], short: "Typology",
       titles: ["Same again", "The full set", "Catalogue", "Examples", "One of each", "Collections", "Filing system", "Behind glass", "Display strategy", "Countdown", "Tally sheet", "Patterns and templates", "Repetition and pattern"] },
 
     { id: "return", label: "Time and return",
       gloss: "Going back to the same place or person again and again, and letting the photographs show what changes.",
-      say: ["Returning to {s}, again and again", "{S}, photographed over a whole year"], short: "Time and return",
+      say: ["Returning to {s}, again and again", "{S}, photographed over a whole year", "{S}, repeated", "Going back over {s}"], short: "Time and return",
       titles: ["Again, again", "Every other day", "The second time", "Same time next week", "Still here", "Time after time", "Revisiting", "Déjà vu", "Come again?", "Passing time", "Always and forever", "Lost in time", "Clockwatching", "Ticking away"] },
 
     { id: "chance", label: "Chance and play",
@@ -88,12 +89,12 @@ window.WHERE = {
 
     { id: "studio", label: "The Studio",
       gloss: "Controlling the light, the background and the pose. You build the picture instead of finding it.",
-      say: ["Bringing {s} into the studio", "{S}, against a plain background"], short: "Studio",
+      say: ["Bringing {s} into the studio", "{S}, against a plain background", "Arranging {s}", "Constructing {s}"], short: "Studio",
       titles: ["Against a white wall", "Hold still", "Set pieces", "On the table", "Backdrop", "Reflectors", "Flash light", "Tethered", "Controlled chaos", "Dressing up", "The eyes", "High lights, low lights", "Raising the tripod", "Look this way"] },
 
     { id: "montage", label: "Montage and collage",
       gloss: "Cutting, layering and combining images until they say more than the sum of their parts.",
-      say: ["{S}, cut up and put back together", "Joining photographs of {s} until they say something new"], short: "Montage",
+      say: ["{S}, cut up and put back together", "Joining photographs of {s} until they say something new", "Arranging and rearranging {s}", "Constructing {s} from pieces"], short: "Montage",
       titles: ["Cut and paste", "Spare parts", "The joins", "Pieces", "Fragments", "Laid out", "Jigsaw", "Assembly", "Scissors and glue", "More than the sum of the parts", "From here and there", "Found photos", "Re-made", "Second hand pictures", "Press cuttings", "Some old, some borrowed, some new"] },
 
     { id: "text", label: "Image and text",
@@ -103,8 +104,13 @@ window.WHERE = {
 
     { id: "movement", label: "Movement",
       gloss: "Photographing things in motion, with blur, long exposures or a sequence of frames.",
-      say: ["{S} in motion", "{S}, photographed on the move"], short: "Movement",
+      say: ["{S} in motion", "{S}, photographed on the move", "Moving through {s}"], short: "Movement",
       titles: ["Blur", "On the move", "Thirty seconds", "Not quite still", "Passing through", "Still moving", "Smudges", "In motion", "Gritty, grainy, blurry", "Streaks", "Light leaks", "Speed freak", "Timelapses", "Move it"] },
+
+    { id: "walking", label: "Walking",
+      gloss: "Making work on foot: drifting, following a route, mapping. The walk shapes the pictures as much as the camera does.",
+      say: ["Walking among {s}", "{S}, found on foot", "Following a route through {s}", "Wandering among {s}", "Getting lost among {s}"], short: "Walking",
+      titles: ["On foot","The long way round","Detours","Off the map","Wandering","Route planner","Footnotes","Lost and found"] },
 
     { id: "abstract", label: "Abstraction",
       gloss: "Pattern, texture, shape and colour. What the subject is matters less than how it’s organised inside the frame.",
@@ -113,7 +119,7 @@ window.WHERE = {
 
     { id: "self", label: "Self-portraiture and performance",
       gloss: "Putting yourself in front of the camera, as yourself or as someone else.",
-      say: ["Putting myself among {s}", "Performing for the camera among {s}"], short: "Self-portrait",
+      say: ["Putting myself among {s}", "Performing for the camera among {s}", "Imagining myself among {s}"], short: "Self-portrait",
       titles: ["Me, again", "Stand-in", "Self-timer", "Playing myself", "Me, myself and I", "Performing for the camera", "Pretending", "Dress-up", "Mirrors and windows", "Stepping out", "Who me?"] }
   ],
 
@@ -121,53 +127,67 @@ window.WHERE = {
   ideas: [
     { id: "intimacy", label: "Intimacy",
       gloss: "Closeness between people, and between photographer and subject. How near can you get, and how near should you?",
-      ask: ["How close can I get to {s}?", "What does it mean to be close to {s}?"], tail: ["and the question of how close to get", "and the distance between us"], noun: "intimacy",
+      ask: ["How close can I get to {s}?", "What does it mean to be close to {s}?"], tail: ["and the question of how close to get", "and the distance between us"], noun: "intimacy", ways: ["consent", "trust", "closeness", "privacy", "disclosure", "exchange", "tenderness", "eye contact"],
       titles: ["Too close", "Barely touching", "Arm’s length", "Tokens of affection", "Within reach", "The approach", "Permission granted", "You, me, we", "Our own thing", "Who we are now", "What we want"] },
 
     { id: "memory", label: "Memory",
       gloss: "How photographs hold on to the past, and how they change it. Family albums, found photographs, archives.",
-      ask: ["What can photographs of {s} remember?", "Do photographs of {s} keep a memory, or replace it?"], tail: ["and what photographs remember", "and what gets forgotten"], noun: "memory",
+      ask: ["What can photographs of {s} remember?", "Do photographs of {s} keep a memory, or replace it?"], tail: ["and what photographs remember", "and what gets forgotten"], noun: "memory", ways: ["memorials", "remembrance", "memorialisation", "nostalgia", "the family album", "relics", "the archive", "forgetting", "re-photographing"],
       titles: ["Half remembered", "From memory", "Forgotten lessons", "Before it had a name", "The album", "Holding on", "The desk drawer", "Sealed with a kiss", "Memento mori", "Memory box", "Time capsule", "The indecisive memento", "Shadows fixed forever"] },
 
     { id: "time", label: "Time",
       gloss: "What a photograph does to a moment: stopping it, stretching it, or showing it passing.",
-      ask: ["What does a photograph do to the time spent with {s}?", "Can a still photograph show {s} changing?"], tail: ["and what a photograph does to time", "and the time it takes to notice"], noun: "time",
+      ask: ["What does a photograph do to the time spent with {s}?", "Can a still photograph show {s} changing?"], tail: ["and what a photograph does to time", "and the time it takes to notice"], noun: "time", ways: ["mortality", "ephemerality", "waiting", "duration", "stillness", "memento mori", "the decisive moment", "ritual", "the Anthropocene"],
       titles: ["In the meantime", "Borrowed time", "Later than you think", "Much later", "The long exposure", "Stopwatch", "Fractions", "Still moving", "Anticipation", "Split second", "Now and then", "Clocks for seeing", "Exposure time", "Stopping time", "A parcel of time", "The delayed rays of a star", "A year’s worth of dust", "Ongoing moments", "Still going"] },
 
     { id: "place", label: "Place and belonging",
       gloss: "Where you’re from, where you live now, and whether either feels like home.",
-      ask: ["Can {s} feel like home?", "What makes {s} feel like home?"], tail: ["and the question of where I belong", "and what makes a place feel like home"], noun: "belonging",
+      ask: ["Can {s} feel like home?", "What makes {s} feel like home?"], tail: ["and the question of where I belong", "and what makes a place feel like home"], noun: "belonging", ways: ["gentrification", "displacement", "home", "migration", "roots", "community", "the local"],
       titles: ["No place for me", "Outside the house", "Home, more or less", "Where I’m from", "The far side", "Shoes in the hall", "Homecoming", "The lights are on", "Dinnertime", "Welcoming"] },
 
     { id: "identity", label: "Gender and identity",
       gloss: "How we’re seen and how we see ourselves. Femininity, masculinity, and everything between and beyond them.",
-      ask: ["What does a photograph of {s} say about who we are?", "Who are we expected to be among {s}?"], tail: ["and who we’re expected to be", "and the roles we play"], noun: "identity",
+      ask: ["What does a photograph of {s} say about who we are?", "Who are we expected to be among {s}?"], tail: ["and who we’re expected to be", "and the roles we play"], noun: "identity", ways: ["feminism", "the gaze", "masculinity", "self-image", "stereotypes", "status", "representation"],
       titles: ["Playing the part", "Who’s asking?", "Little women", "Boys don’t", "Dressing up", "Trying it on for size", "Body talk", "Under my skin", "The real me", "Great expectations", "Rules of the game", "Smash the patriarchy", "Taking up space"] },
 
     { id: "body", label: "The body",
       gloss: "Bodies as they really are: ageing, resting, working, cared for.",
-      ask: ["Where is the body among {s}?", "How is the body shaped by {s}?"], tail: ["and the bodies that pass through", "and the people who look after it all"], noun: "the body",
+      ask: ["Where is the body among {s}?", "How is the body shaped by {s}?"], tail: ["and the bodies that pass through", "and the people who look after it all"], noun: "the body", ways: ["objectification", "care", "ageing", "labour", "performance", "rest", "touch"],
       titles: ["Bodies in time", "Resting", "Hold still", "Skin tone", "Fragile", "The tender touch", "Bedscapes", "Beauty spot", "Dog tired", "Relaxation", "Holding on"] },
 
     { id: "ecology", label: "Ecology",
       gloss: "How people have shaped the natural world, and what’s being lost. Landscapes that were made, not found.",
-      ask: ["What grows back among {s}?", "What will be left of {s} in a hundred years?"], tail: ["and what’s being lost", "and what the land remembers"], noun: "ecology",
+      ask: ["What grows back among {s}?", "What will be left of {s} in a hundred years?"], tail: ["and what’s being lost", "and what the land remembers"], noun: "ecology", ways: ["the Anthropocene", "extraction", "regeneration", "waste", "rewilding", "climate", "the altered landscape"],
       titles: ["Unseen roads", "Soft ground", "After the flood", "Weeds", "The undertow", "Constructed landscapes", "Edgelands", "The garden", "Food for thought", "The potting shed", "Slash and burn", "The warming world", "Regeneration", "Rewilding", "Allotments"] },
 
     { id: "light", label: "Light",
       gloss: "Light as the subject: shadows, reflections, the time of day.",
-      ask: ["What does light do to {s}?", "Can light be the real subject of a photograph of {s}?"], tail: ["in every kind of light", "and where the light falls"], noun: "light",
+      ask: ["What does light do to {s}?", "Can light be the real subject of a photograph of {s}?"], tail: ["in every kind of light", "and where the light falls"], noun: "light", ways: ["radiant energy", "shadow", "exposure", "darkness", "reflection", "the index", "the time of day"],
       titles: ["Darkness, backlit", "A change in the light", "The curtain edges", "Light works", "First light", "Dusk", "Before sunrise", "Shadowplay", "Falloff", "The surface of things", "Reflected glory", "The blue hour", "Equivalents", "Aubade", "Noticing the light", "Shadow catchers", "Light travels in straight lines", "A window on the world", "Magic", "Light left on the screen", "Shadows fixed forever"] },
 
     { id: "truth", label: "Truth and fiction",
       gloss: "Photographs look true. What happens when you stage, edit or invent?",
-      ask: ["Can a photograph of {s} lie?", "How much of a photograph of {s} is invented?"], tail: ["true stories and invented ones", "and how much of it is true"], noun: "truth and fiction",
+      ask: ["Can a photograph of {s} lie?", "How much of a photograph of {s} is invented?"], tail: ["true stories and invented ones", "and how much of it is true"], noun: "truth and fiction", ways: ["indeterminacy", "ambiguity", "evidence", "manipulation", "staging", "authenticity", "half-truths", "belief"],
       titles: ["Almost true", "Fabrications", "A version of events", "The decoy", "Some of the truth", "The grey area", "Documentary uncertainty", "Double vision", "Believable fictions", "Seeing isn’t believing", "Doubt", "Unreliable facts", "Documentary style", "Snapshot lies", "Photographs are illusions", "Photography is slippery", "Signs that don’t say what they mean"] },
 
     { id: "power", label: "Power and visibility",
       gloss: "Who gets photographed, who does the photographing, and who is left out.",
-      ask: ["Who gets to photograph {s}?", "Who is missing from photographs of {s}?"], tail: ["and who gets left out", "and who decides what gets seen"], noun: "visibility",
-      titles: ["The embargo", "Without a witness", "Who’s counting", "Out of the picture", "Permission", "Power games", "Coercion", "The other side of the fence", "Out of shot", "Unrepresented", "The polling station", "Protest shots", "Have your say", "Who holds the power?", "The cold-hearted eye", "Powerful weapon", "Balancing the scales", "Use at your peril", "Surface values"] }
+      ask: ["Who gets to photograph {s}?", "Who is missing from photographs of {s}?"], tail: ["and who gets left out", "and who decides what gets seen"], noun: "visibility", ways: ["politics", "democracy", "protest", "surveillance", "propaganda", "status", "display", "persuasion", "social justice", "gentrification", "exchange"],
+      titles: ["The embargo", "Without a witness", "Who’s counting", "Out of the picture", "Permission", "Power games", "Coercion", "The other side of the fence", "Out of shot", "Unrepresented", "The polling station", "Protest shots", "Have your say", "Who holds the power?", "The cold-hearted eye", "Powerful weapon", "Balancing the scales", "Use at your peril", "Surface values"] },
+
+    { id: "meaning", label: "Meaning and context",
+      gloss: "How photographs mean: what’s in them, how they’re made, and where and how they’re seen. Move a picture and its meaning moves too.",
+      ask: ["What do photographs of {s} mean, and to whom?", "What changes when photographs of {s} are seen somewhere else?"],
+      tail: ["and where the pictures are seen", "and how their meaning shifts"], noun: "meaning",
+      ways: ["content","form","context","the frame","juxtaposition","sequence","captions","display","persuasion","circulation"],
+      titles: ["In context","Out of context","Reading between the lines","Second reading","Depends who’s asking","Change of scene","Messages without a code"] },
+
+    { id: "unsayable", label: "What can’t be said",
+      gloss: "The things words fail at: silence, absence, wonder, the feeling a photograph gives you that you can’t explain.",
+      ask: ["What can’t be said about {s}?", "What is missing from photographs of {s}?"],
+      tail: ["and what can’t be put into words", "and what stays unsaid"], noun: "the unsayable",
+      ways: ["the ineffable","silence","absence","wonder","the uncanny","the unseen","the punctum","grief"],
+      titles: ["Lost for words","Unspoken","Nothing to add","Speechless","The quiet part","Beyond words","Something and nothing"] }
   ],
 
   /* Stage 2 switches. Each end REPLACES the "how" half of the second line with its own "say".
@@ -195,5 +215,18 @@ window.WHERE = {
   anything: ["A minor key", "The end of the beginning", "Not solving but moving", "What remains unsaid", "Somewhere near the middle", "The rest is guesswork", "Nearly visible", "In no particular order", "What nobody asked", "A hunch", "Five words for the sea", "Still to come", "Of no fixed shape", "The trouble with endings", "A slow turning", "Only in passing", "Afterwards", "An open secret", "Exposure", "Developing", "Negative", "Positive", "In the frame", "Point of view", "Off camera", "Wide angle", "Depth of field", "Close up", "Second look", "Taken", "Overexposed", "Grain", "Focus", "Common ground", "Making do", "Small change", "Standing room", "Holding pattern", "Second nature", "Fair weather", "Lost property", "Nothing to see here", "Make yourself at home", "Mind how you go", "Keeping up appearances", "Back to back", "For the record", "On the surface", "Taking place", "Settling in", "Plain sight", "Room to breathe", "Getting on", "Making a scene", "A perfect tangle", "Pushing the boundaries", "Life lessons", "After the taking", "This, not that", "Why this, and not that?", "Where to place the edges", "Eyes wide shut", "Running themes", "New ways of looking", "At war with the obvious", "Where does the frame fall?", "A sentence without grammar", "Messages without a code", "Smacks of trouble", "Keep going", "Less is more (more or less)", "Plenty of context for thought"],
 
   /* First lines with a gap. n = singular noun, N = plural noun */
+  /* Ways of attending: can stand in for any method's phrase now and then */
+  attend: ["Noticing {s}", "Paying attention to {s}", "Elevating {s}", "Memorialising {s}", "Photographing {s} with respect", "Imagining {s}", "Reflecting on {s}", "Documenting {s}", "Concentrating on {s}", "Collecting {s}", "Wandering among {s}", "Moving through {s}", "Arranging {s}"],
+  /* Interrupt: one press at the end, ideally by someone else */
+  interrupt: {
+    /* Turn: replaces an opening -ing verb, or goes in front of the subtitle */
+    turns: ["Forgetting", "Mistaking", "Overhearing", "Hiding", "Inventing", "Waiting for", "Losing", "Dreaming of", "Misremembering", "Rehearsing", "Mourning", "Guarding", "Leaving", "Disguising", "Rescuing", "Getting lost in", "Listening to", "Pretending to be"],
+    /* Swap: a word in the heading is replaced with one of these */
+    marvels: ["weather", "sleep", "strangers", "birds", "doorways", "the sea", "shadows", "rain", "mirrors", "the night bus", "lost gloves", "windows", "dreams", "smoke", "dogs", "the river", "fog", "the last train", "puddles", "echoes", "clocks", "keys", "staircases", "the wind", "laundry", "snow", "the moon", "waiting", "small hours", "lost property"],
+    /* Invert: if one of these words appears, it becomes its opposite */
+    opposites: { "home": "elsewhere", "away": "home", "crowds": "empty rooms", "crowd": "nobody", "day": "night", "night": "day", "light": "darkness", "darkness": "light", "inside": "outside", "outside": "inside", "presence": "absence", "absence": "presence", "remember": "forget", "remembering": "forgetting", "memory": "forgetting", "memories": "things forgotten", "belonging": "not belonging", "city": "countryside", "countryside": "city", "together": "alone", "alone": "together", "family": "strangers", "friends": "strangers", "public": "private", "private": "public", "still": "moving", "noise": "silence", "silence": "noise", "new": "old", "old": "new", "found": "lost", "lost": "found", "near": "far", "visible": "hidden", "hidden": "visible", "seen": "unseen", "everyday": "once in a lifetime", "ordinary": "marvellous", "truth": "fiction", "true": "invented", "life": "afterlife", "people": "nobody", "summer": "winter", "winter": "summer", "morning": "evening", "evening": "morning", "open": "closed", "full": "empty", "empty": "full", "here": "elsewhere", "now": "then", "local": "faraway", "growth": "decay", "beginning": "ending", "body": "ghost", "bodies": "ghosts", "faces": "backs of heads", "familiar": "strange" },
+    /* Rule: added to the end of the subtitle */
+    rules: ["Only after dark.", "Without showing a face.", "From knee height.", "On a single roll of film.", "Only what's reflected.", "Within a hundred steps of home.", "As if seen for the first time.", "As if you'd been asked to forget it.", "Only in the rain.", "Through a window.", "At the hour when nobody is there.", "Only what's left behind.", "As if it were a dream you half remember.", "In the time it takes to boil a kettle.", "Only from behind.", "As someone who has never been here.", "Only what you can see from where you sleep.", "Without leaving the bus."]
+  },
   gaps: ["The last {n}","{N}, again","Without the {n}","The same {n}","The other {n}","Another {n}"]
 };
