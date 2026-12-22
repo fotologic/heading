@@ -297,7 +297,7 @@ footer a { color: var(--pink); text-decoration: none; }
   <div class="sheetbar">
     <button class="btn primary" type="button" id="printNow">Print or save as PDF</button>
     <button class="btn" type="button" id="closeSheet">Close</button>
-    <small>On an iPad, use the share button in the print window to save it to Files or Google Drive.</small>
+    <small id="sheetHint">On an iPad, use the share button in the print window to save it to Files or Google Drive.</small>
   </div>
   <div id="sheet"></div>
 </div>
@@ -586,6 +586,14 @@ footer a { color: var(--pink); text-decoration: none; }
     drawIntr();
   }
 
+  function standalone() { return window.navigator.standalone === true || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches); }
+  function shareSheet(btn) {
+    var txt = sheetText(), title = (state.mine.myTitle || 'My working title') + ' (Heading)';
+    var copied = function () { var o = btn.textContent; btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = o; }, 1500); };
+    if (navigator.share) { navigator.share({ title: title, text: txt }).catch(function () {}); return; }
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(copied, function () { window.prompt('Copy this:', txt); }); else window.prompt('Copy this:', txt);
+  }
+
   /* ---------- Interrupt ---------- */
   var STOP = 'a an the of and or but in on at to for with from by as into onto among through over under about between my our your their his her its me we you they i it this that these those is are was be been what how where who why when which there here not no just only very more most some any every all one two own same other again still now then'.split(' ');
   var KINDS = { swap: 'One word swapped', turn: 'The verb turned', invert: 'Turned inside out', rule: 'A rule added' };
@@ -735,8 +743,17 @@ footer a { color: var(--pink); text-decoration: none; }
     if (b.id === 'intrTake') { var xi = state.mine.intr; xi.before = { t: state.mine.myTitle || '', s: state.mine.mySub || '' }; xi.taken = true; xi.left = false; state.mine.myTitle = xi.t; state.mine.mySub = xi.s; save(); drawDecide(); return; }
     if (b.id === 'intrLeave') { state.mine.intr.left = true; save(); drawIntr(); return; }
     if (b.id === 'intrUndo') { var xu = state.mine.intr; state.mine.myTitle = xu.before.t; state.mine.mySub = xu.before.s; xu.taken = false; xu.left = true; save(); drawDecide(); return; }
-    if (b.id === 'download') { $('sheet').innerHTML = sheetHTML(); $('sheetBox').classList.add('on'); $('printNow').focus(); return; }
+    if (b.id === 'download') {
+      $('sheet').innerHTML = sheetHTML(); $('sheetBox').classList.add('on');
+      /* Phones won't print from a web app saved to the home screen, so offer Share there instead */
+      if (standalone()) {
+        $('printNow').textContent = navigator.share ? 'Share my sheet' : 'Copy my sheet';
+        $('sheetHint').textContent = 'Printing doesn’t work when Heading is opened from the home screen. Share your sheet to Notes, Mail or Files, or open Heading in Safari or Chrome to print it.';
+      }
+      $('printNow').focus(); return;
+    }
     if (b.id === 'printNow') {
+      if (standalone()) { shareSheet(b); return; }
       try { window.print(); } catch (err) {}
       return;
     }
