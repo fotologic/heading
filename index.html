@@ -328,7 +328,7 @@ footer a { color: var(--pink); text-decoration: none; }
   function sayOf(meth, s) { var pool = (W.attend && Math.random() < 0.3) ? W.attend : meth.say; return rand(pool).replace('{S}', cap(s)).replace('{s}', s); }
 
   function firstLine(c) {
-    var src = weighted([['gap', 1], ['subj', 3], ['meth', 3], ['idea', 3], ['any', 2]]);
+    var src = weighted([['subj', 3], ['meth', 3], ['idea', 3], ['any', 2]]);
     if (src === 'gap') { var n = rand(c.subj.nouns); return cap(rand(W.gaps).replace('{n}', n[0]).replace('{N}', n[1])); }
     if (src === 'subj') return rand(c.subj.titles);
     if (src === 'meth') return rand(c.meth.titles);
@@ -353,6 +353,7 @@ footer a { color: var(--pink); text-decoration: none; }
     var tail = rand(c.idea.tail);
     if (shape === 'classic' && / and |between/.test(s)) shape = 'method+idea';
     if (shape === 'classic' && /^(what|how|where|who|why|when) /i.test(s)) shape = 'method';
+    if (shape === 'method+idea' && say.indexOf(',') >= 0) return say + '.';
     if (shape === 'method+idea') return say + (/^(and|in) /.test(tail) ? ', ' : ': ') + tail + '.';
     if (shape === 'ask') return cap(rand(c.idea.ask).replace('{s}', s));
     if (shape === 'method') return say + '.';
@@ -400,7 +401,7 @@ footer a { color: var(--pink); text-decoration: none; }
     }).join(', ') + (word ? ', and the word <b>' + esc(word.toLowerCase()) + '</b>' : '') + ':';
 
     var labels = labelsFor(chosen);
-    var shapes = shuffle(['method+idea', 'ask', 'method+idea', 'ask', (Math.random() < 0.03 ? 'wry' : rand(['method', 'classic']))]);
+    var shapes = shuffle(['method', 'classic', 'method+idea', 'ask', (Math.random() < 0.03 ? 'wry' : rand(['method', 'classic', 'method+idea']))]);
     var used = {}, usedS = {}, out = [], tries = 0;
     lastSeen.forEach(function (t) { used[t] = true; });
     while (out.length < 5 && tries++ < 400) {
@@ -693,7 +694,10 @@ footer a { color: var(--pink); text-decoration: none; }
   });
   $('go').addEventListener('click', function () { generate(false); });
   $('surprise').addEventListener('click', function () {
-    COLS.forEach(function (c) { state.pick[c.key] = [rand(W[c.key]).id]; });
+    /* Keeps whatever the student has chosen and surprises the rest; if all three are chosen, changes one */
+    var empty = COLS.filter(function (c) { return !state.pick[c.key].length; });
+    var toFill = empty.length ? empty : [rand(COLS)];
+    toFill.forEach(function (c) { var cur = state.pick[c.key][0], next; do { next = rand(W[c.key]).id; } while (next === cur && W[c.key].length > 1); state.pick[c.key] = [next]; });
     drawCols(); generate(false);
   });
   ['myTitle', 'mySub', 'q1', 'q2', 'q3'].forEach(function (id) {
