@@ -395,7 +395,7 @@ footer a { color: var(--pink); text-decoration: none; }
     if (shape === 'ask') return cap(rand(c.idea.ask).replace('{s}', s));
     if (shape === 'method') return say + '.';
     if (shape === 'list') return [c.subj.label, c.meth.short, c.idea.label].join(' | ');
-    if (shape === 'classic') return cap(s) + ' and ' + ((c.subj.think && Math.random() < 0.4) ? rand(c.subj.think) : (c.noun || nounOf(c.idea))) + '.';
+    if (shape === 'classic') return cap(s) + ' and ' + ((c.subj.think && !picsActive() && Math.random() < 0.4) ? rand(c.subj.think) : (c.noun || nounOf(c.idea))) + '.';
     return cap(s) + '. ' + cap(c.noun || nounOf(c.idea)) + ', mostly.';
   }
 
@@ -417,10 +417,16 @@ footer a { color: var(--pink); text-decoration: none; }
   /* One combination of choices: picks one from each column (or chance) */
   function nounOf(idea) { return rand([idea.noun].concat(idea.ways || [])); }
   function readOf(subj) { return Array.isArray(subj.s) ? rand(subj.s) : subj.s; }
+  /* When the choices came from photographs, the titles lean on what's in those photographs */
+  var fromPics = null;
+  function picsActive() { return fromPics && fromPics.key === JSON.stringify(state.pick) ? fromPics : null; }
   function combo(chosen) {
     var subj = rand(chosen.subjects);
     var idea = rand(chosen.ideas);
-    return { subj: subj, meth: rand(chosen.methods), idea: idea, s: readOf(subj), noun: nounOf(idea) };
+    var fp = picsActive();
+    var s = fp && Math.random() < 0.75 ? rand(fp.s) : readOf(subj);
+    var noun = fp && Math.random() < 0.6 ? rand(fp.ideas) : nounOf(idea);
+    return { subj: subj, meth: rand(chosen.methods), idea: idea, s: s, noun: noun };
   }
 
   /* ---------- Stage 1: titles ---------- */
@@ -433,7 +439,8 @@ footer a { color: var(--pink); text-decoration: none; }
     });
     var word = '';
     $('chosen').hidden = false;
-    $('chosen').innerHTML = 'For ' + COLS.map(function (c) {
+    var fp = picsActive();
+    $('chosen').innerHTML = (fp ? 'From ' + fp.names.map(function (n) { return '<b>' + esc(n) + '</b>'; }).join(' and ') + '’s photograph' + (fp.names.length > 1 ? 's' : '') + '. ' : '') + 'For ' + COLS.map(function (c) {
       return chosen[c.key].map(function (e) { return '<b>' + esc(e.label) + '</b>'; }).join(' and ') + (auto[c.key] ? ' (chance)' : '');
     }).join(', ') + (word ? ', and the word <b>' + esc(word.toLowerCase()) + '</b>' : '') + ':';
 
@@ -792,7 +799,10 @@ footer a { color: var(--pink); text-decoration: none; }
       if (p.method && pick.methods.indexOf(p.method) < 0) pick.methods.push(p.method);
       if (p.idea && pick.ideas.indexOf(p.idea) < 0) pick.ideas.push(p.idea);
     });
-    state.pick = pick; drawCols(); generate(false);
+    state.pick = pick;
+    fromPics = { key: JSON.stringify(pick), names: [], s: [], ideas: [] };
+    galSel.forEach(function (i) { var p = G.pictures[i]; fromPics.names.push(p.name); fromPics.s = fromPics.s.concat(p.s || []); fromPics.ideas = fromPics.ideas.concat(p.ideas || []); });
+    drawCols(); generate(false);
     $('closeGallery').click();
     var out = $('chosen'); if (out) out.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
