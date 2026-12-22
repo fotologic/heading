@@ -17,7 +17,7 @@
 :root { --pink: #CB216E; --pink-soft: #fbe9f0; --text: #1c1c1a; --soft: #4a4741; --muted: #7a766f; --faint: #9a9690; --border: #e4e0da; --bg: #f6f4ef; --card: #fff; }
 html { -webkit-text-size-adjust: 100%; }
 body { background: var(--bg); color: var(--text); font-family: 'Quicksand', sans-serif; font-size: 15px; line-height: 1.5; font-weight: 500; }
-.wrap { max-width: 1100px; margin: 0 auto; padding: 24px 22px 40px; }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 56px 22px 64px; }
 .serif { font-family: 'Cormorant Garamond', serif; font-weight: 600; }
 button { font: inherit; cursor: pointer; }
 :focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
@@ -36,11 +36,11 @@ button { font: inherit; cursor: pointer; }
 .steps button[aria-current="step"] .n { background: #fff; color: var(--pink); }
 .steps .count { font-size: 11px; background: var(--pink-soft); color: var(--pink); border-radius: 999px; padding: 1px 7px; margin-left: 6px; }
 .steps button[aria-current="step"] .count { background: rgba(255,255,255,.25); color: #fff; }
-.lead { color: var(--soft); max-width: 44em; margin-top: 22px; font-size: 16px; }
+.lead { color: var(--soft); max-width: 44em; margin-top: 36px; font-size: 16px; }
 .stage { display: none; } .stage.on { display: block; }
 
 /* Stage 1 */
-.cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 20px; }
+.cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px; }
 .col { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px 16px 14px; }
 .colhead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
 .colhead h2 { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; }
@@ -72,8 +72,8 @@ input[type=text], textarea { font: inherit; font-size: 15px; padding: 9px 12px; 
 .row small { color: var(--muted); }
 .actions { margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; }
 .textlink { background: none; border: 0; padding: 0; color: var(--pink); font-weight: 700; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-.frompic { margin-top: 14px; }
-.gallery { margin-top: 18px; background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
+.frompic { margin-top: 22px; }
+.gallery { margin-top: 30px; background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
 .gal-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
 .gal-head h2 { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; }
 .gal-lead { color: var(--soft); margin-top: 8px; font-size: 15px; max-width: 44em; }
@@ -766,7 +766,7 @@ footer a { color: var(--pink); text-decoration: none; }
           (p.method ? '<dt>Made with</dt><dd>' + esc(label('methods', p.method)) + '</dd>' : '') +
           '<dt>Might be about</dt><dd class="ideas">' + p.ideas.map(esc).join(' · ') + '</dd></dl>' +
           '<p class="one">One way of looking at it. Yours may be different, and that’s worth noticing.</p>'
-        : '<p class="q">What do you think this photograph is about? Not what it shows: what it’s about.</p>' +
+        : '<p class="q">What can you see? Now, what ideas come to mind?</p>' +
           '<div class="actions" style="margin-top:14px"><button class="btn small" type="button" id="galReveal">Some ways of looking at it</button></div>') +
       '</div>';
   }
