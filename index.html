@@ -71,6 +71,30 @@ button { font: inherit; cursor: pointer; }
 input[type=text], textarea { font: inherit; font-size: 15px; padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: var(--text); width: 100%; }
 .row small { color: var(--muted); }
 .actions { margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; }
+.textlink { background: none; border: 0; padding: 0; color: var(--pink); font-weight: 700; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.frompic { margin-top: 14px; }
+.gallery { margin-top: 18px; background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
+.gal-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.gal-head h2 { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; }
+.gal-lead { color: var(--soft); margin-top: 8px; font-size: 15px; max-width: 44em; }
+.gal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; margin-top: 18px; }
+.gal-grid button { padding: 0; border: 0; background: var(--border); border-radius: 8px; overflow: hidden; aspect-ratio: 1; cursor: pointer; outline: 3px solid transparent; outline-offset: 2px; transition: outline-color .15s, opacity .15s; }
+.gal-grid button img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.gal-grid button[aria-pressed="true"] { outline-color: var(--pink); }
+.gal-grid.full button[aria-pressed="false"] { opacity: .45; }
+.gal-card { margin-top: 22px; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 24px; align-items: start; }
+.gal-card img { width: 100%; max-height: 62vh; object-fit: contain; background: var(--bg); border-radius: 8px; }
+.gal-card .who { font-size: 13px; color: var(--muted); margin-top: 6px; }
+.gal-card .q { font-family: 'Cormorant Garamond', serif; font-size: 22px; line-height: 1.25; }
+.gal-card dl { margin-top: 14px; }
+.gal-card dt { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: var(--faint); margin-top: 12px; }
+.gal-card dd { margin: 2px 0 0; font-size: 15px; }
+.gal-card dd.ideas { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 19px; }
+.gal-card .one { font-size: 13px; color: var(--muted); margin-top: 14px; }
+.gal-actions { margin-top: 20px; align-items: center; }
+.gal-actions .btn[disabled] { opacity: .4; cursor: default; }
+.gal-credit { margin-top: 18px; font-size: 12px; color: var(--muted); max-width: 52em; }
+@media (max-width: 720px) { .gal-card { grid-template-columns: 1fr; } }
 .btn { font-weight: 700; font-size: 15px; border-radius: 999px; padding: 10px 20px; border: 1px solid var(--pink); background: transparent; color: var(--pink); }
 .btn.primary { background: var(--pink); color: #fff; }
 .btn.small { font-size: 13px; padding: 6px 14px; }
@@ -201,6 +225,18 @@ footer a { color: var(--pink); text-decoration: none; }
   <!-- 1 FIND -->
   <section class="stage" id="stage1">
     <p class="lead">Select from each column, or let chance decide. Use the app to generate some possible project titles. A few words can help you get going or reflect on progress. They can also help you near the end, when you need to draw everything together. Some titles will be absurd. But look again. An odd phrase might be revealing. Keep the ones that help you get back to work.</p>
+    <p class="frompic"><button type="button" class="textlink" id="openGallery">Or start from a photograph</button></p>
+    <section class="gallery" id="gallery" hidden>
+      <div class="gal-head">
+        <h2>Start from a photograph</h2>
+        <button type="button" class="textlink" id="closeGallery">Back to the columns</button>
+      </div>
+      <p class="gal-lead">These were made by students a few years ahead of you. Choose one or two that hold your attention. Look for a while before you read anything about them.</p>
+      <div class="gal-grid" id="galGrid"></div>
+      <div class="gal-card" id="galCard" hidden></div>
+      <div class="actions gal-actions"><button class="btn primary" type="button" id="useGallery" disabled>Use these for my titles</button><span class="note" id="galCount"></span></div>
+      <p class="gal-credit" id="galCredit"></p>
+    </section>
     <div class="cols" id="cols"></div>
     <div class="actions">
       <button class="btn primary" type="button" id="go">Show me some titles</button>
@@ -259,6 +295,7 @@ footer a { color: var(--pink); text-decoration: none; }
 </div>
 
 <script src="words.js"></script>
+<script src="gallery.js"></script>
 <script>
 (function () {
   var W = window.WHERE;
@@ -702,6 +739,62 @@ footer a { color: var(--pink); text-decoration: none; }
   });
   ['myTitle', 'mySub', 'q1', 'q2', 'q3'].forEach(function (id) {
     $(id).addEventListener('input', function () { state.mine[id] = this.value; save(); });
+  });
+
+
+  /* ---------- Gallery: start from a photograph ---------- */
+  var G = window.GALLERY || { pictures: [] }, galSel = [], galShown = null, galOpen = {};
+  function label(key, id) { var e = id && find(key, id); return e ? e.label : ''; }
+  function drawGallery() {
+    var grid = $('galGrid');
+    if (!grid.childElementCount) {
+      grid.innerHTML = G.pictures.map(function (p, i) {
+        return '<button type="button" data-pic="' + i + '" aria-pressed="false" title="' + esc(p.name + ', ' + p.year) + '"><img src="' + esc(p.file.replace('gallery/', 'gallery/t/')) + '" alt="Photograph by ' + esc(p.name) + '" loading="lazy"></button>';
+      }).join('');
+      $('galCredit').textContent = G.credit || '';
+    }
+    [].forEach.call(grid.children, function (b) { b.setAttribute('aria-pressed', galSel.indexOf(+b.dataset.pic) >= 0 ? 'true' : 'false'); });
+    grid.classList.toggle('full', galSel.length >= 2);
+    $('useGallery').disabled = !galSel.length;
+    $('galCount').textContent = galSel.length ? galSel.length + ' of 2 chosen' : '';
+    var card = $('galCard');
+    if (galShown === null) { card.hidden = true; return; }
+    var p = G.pictures[galShown]; card.hidden = false;
+    card.innerHTML = '<div><img src="' + esc(p.file) + '" alt="Photograph by ' + esc(p.name) + '"><div class="who">' + esc(p.name) + ', ' + p.year + '</div></div><div>' +
+      (galOpen[galShown]
+        ? '<dl><dt>A photograph of</dt><dd>' + esc(label('subjects', p.subject)) + '</dd>' +
+          (p.method ? '<dt>Made with</dt><dd>' + esc(label('methods', p.method)) + '</dd>' : '') +
+          '<dt>Might be about</dt><dd class="ideas">' + p.ideas.map(esc).join(' · ') + '</dd></dl>' +
+          '<p class="one">One way of looking at it. Yours may be different, and that’s worth noticing.</p>'
+        : '<p class="q">What do you think this photograph is about? Not what it shows: what it’s about.</p>' +
+          '<div class="actions" style="margin-top:14px"><button class="btn small" type="button" id="galReveal">Some ways of looking at it</button></div>') +
+      '</div>';
+  }
+  $('openGallery').addEventListener('click', function () { $('gallery').hidden = false; this.parentNode.hidden = true; drawGallery(); $('gallery').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  $('closeGallery').addEventListener('click', function () { $('gallery').hidden = true; $('openGallery').parentNode.hidden = false; });
+  $('gallery').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-pic]');
+    if (b) {
+      var i = +b.dataset.pic, at = galSel.indexOf(i);
+      if (at >= 0) { galSel.splice(at, 1); galShown = galSel.length ? galSel[galSel.length - 1] : null; }
+      else { if (galSel.length >= 2) galSel.shift(); galSel.push(i); galShown = i; }
+      drawGallery();
+      if (galShown !== null && window.innerWidth < 720) $('galCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    if (e.target.id === 'galReveal') { galOpen[galShown] = true; drawGallery(); }
+  });
+  $('useGallery').addEventListener('click', function () {
+    var pick = { subjects: [], methods: [], ideas: [] };
+    galSel.forEach(function (i) {
+      var p = G.pictures[i];
+      if (p.subject && pick.subjects.indexOf(p.subject) < 0) pick.subjects.push(p.subject);
+      if (p.method && pick.methods.indexOf(p.method) < 0) pick.methods.push(p.method);
+      if (p.idea && pick.ideas.indexOf(p.idea) < 0) pick.ideas.push(p.idea);
+    });
+    state.pick = pick; drawCols(); generate(false);
+    $('closeGallery').click();
+    var out = $('chosen'); if (out) out.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('sheetBox').classList.contains('on')) $('closeSheet').click(); });
