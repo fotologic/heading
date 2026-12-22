@@ -163,7 +163,7 @@ window.WHERE = {
 
     { id: "time", label: "Time",
       gloss: "What a photograph does to a moment: stopping it, stretching it, or showing it passing.",
-      ask: ["Can a photograph show {s} changing?"], tail: ["and time", "and time passing"], noun: "time", ways: ["mortality", "ephemerality", "waiting", "duration", "stillness", "memento mori", "the decisive moment", "ritual", "the Anthropocene"],
+      ask: ["Can a photograph show {s} changing?"], tail: ["and time", "and time passing"], noun: "time", ways: ["mortality", "ephemerality", "waiting", "duration", "stillness", "memento mori", "the (in)decisive moment", "ritual", "the Anthropocene"],
       titles: ["In the meantime", "Borrowed time", "Later than you think", "Much later", "The long exposure", "Stopwatch", "Fractions", "Still moving", "Anticipation", "Split second", "Now and then", "Clocks for seeing", "Exposure time", "Stopping time", "A parcel of time", "The delayed rays of a star", "A year’s worth of dust", "Ongoing moments", "Still going"] },
 
     { id: "place", label: "Place and belonging",
