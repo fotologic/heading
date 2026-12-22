@@ -296,6 +296,7 @@ footer a { color: var(--pink); text-decoration: none; }
 <div id="sheetBox" role="dialog" aria-modal="true" aria-label="Your sheet">
   <div class="sheetbar">
     <button class="btn primary" type="button" id="printNow">Print or save as PDF</button>
+    <button class="btn" type="button" id="openBrowser" hidden>Open in browser to print</button>
     <button class="btn" type="button" id="closeSheet">Close</button>
     <small id="sheetHint">On an iPad, use the share button in the print window to save it to Files or Google Drive.</small>
   </div>
@@ -748,9 +749,16 @@ footer a { color: var(--pink); text-decoration: none; }
       /* Phones won't print from a web app saved to the home screen, so offer Share there instead */
       if (standalone()) {
         $('printNow').textContent = navigator.share ? 'Share my sheet' : 'Copy my sheet';
-        $('sheetHint').textContent = 'Printing doesn’t work when Heading is opened from the home screen. Share your sheet to Notes, Mail or Files, or open Heading in Safari or Chrome to print it.';
+        $('sheetHint').textContent = 'Printing doesn’t work when Heading is opened from the home screen. Share your sheet, or open it in the browser to print it or save it as a PDF.';
+        $('openBrowser').hidden = false;
       }
       $('printNow').focus(); return;
+    }
+    if (b.id === 'openBrowser') {
+      /* the browser keeps separate storage, so the sheet travels in the address */
+      var data = btoa(unescape(encodeURIComponent(JSON.stringify({ kept: state.kept, mine: state.mine }))));
+      window.open(location.origin + location.pathname + '#sheet=' + encodeURIComponent(data), '_blank');
+      return;
     }
     if (b.id === 'printNow') {
       if (standalone()) { shareSheet(b); return; }
@@ -842,7 +850,15 @@ footer a { color: var(--pink); text-decoration: none; }
   });
 
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('sheetBox').classList.contains('on')) $('closeSheet').click(); });
-  load(); drawCount(); drawCols(); go(1);
+  load();
+  var fromHash = null;
+  if (location.hash.indexOf('#sheet=') === 0) {
+    try { fromHash = JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(location.hash.slice(7)))))); } catch (e) { fromHash = null; }
+    history.replaceState(null, '', location.pathname);
+    if (fromHash) { state.kept = fromHash.kept || []; state.mine = fromHash.mine || {}; save(); }
+  }
+  drawCount(); drawCols(); go(1);
+  if (fromHash) { go(3); $('download').click(); }
 })();
 </script>
 </body>
