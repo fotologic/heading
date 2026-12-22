@@ -29,7 +29,7 @@ window.GALLERY = {
     {"file": "gallery/tia-sharpe.jpg", "name": "Tia Sharpe", "year": 2021, "subject": "fashion", "method": null, "idea": null, "ideas": ["adornment", "value"], "s": ["rings", "hands", "the colour red"]},
     {"file": "gallery/tiger-omar-ali-young.jpg", "name": "Tiger Omar Ali-Young", "year": 2021, "subject": "street", "method": "text", "idea": "meaning", "ideas": ["chance", "meaning and context"], "s": ["signs", "graffiti", "words in the street"]},
     {"file": "gallery/toby-williams.jpg", "name": "Toby Williams", "year": 2017, "subject": "urban", "method": null, "idea": "power", "ideas": ["hostile architecture", "security", "who the city is for"], "s": ["anti-climb spikes", "fences and railings", "tower blocks"]},
-    {"file": "gallery/wren-de-lima.jpg", "name": "Wren De Lima", "year": 2024, "subject": "me", "method": "abstract", "idea": "identity", "ideas": ["identity", "the digital image"], "s": ["shadows", "digital noise", "silhouettes"]},
+    {"file": "gallery/wren-de-lima.jpg", "name": "Wren De Lima", "year": 2024, "subject": "me", "method": "layer", "idea": "unsayable", "ideas": ["a psychological state", "sound", "interference"], "s": ["shadows", "digital noise", "silhouettes"]},
     {"file": "gallery/yasmine-abbott-smith.jpg", "name": "Yasmine Abbott-Smith", "year": 2022, "subject": "family", "method": "portrait", "idea": "power", "ideas": ["the gaze", "self-presentation"], "s": ["friends at night", "portraits by flash", "posing"]}
   ]
 };
