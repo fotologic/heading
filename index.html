@@ -300,7 +300,7 @@ footer a { color: var(--pink); text-decoration: none; }
           return '<button class="chip" type="button" data-col="' + c.key + '" data-id="' + e.id + '" aria-pressed="' + (state.pick[c.key].indexOf(e.id) >= 0) + '">' + esc(e.label) + '</button>';
         }).join('') + '</div>' +
         '<div class="gloss' + (sel.length ? '' : ' empty') + '">' +
-        (sel.length ? sel.map(function (e) { var ways = e.ways || (Array.isArray(e.s) ? e.s : null); return '<p>' + (sel.length > 1 ? '<b>' + esc(e.label) + '.</b> ' : '') + esc(e.gloss) + '</p>' + (ways ? '<p class="ways">Some ways in: ' + ways.map(esc).join(' · ') + '</p>' : ''); }).join('') : 'Choose one, or leave it to chance.') +
+        (sel.length ? sel.map(function (e) { var ways = e.ways || (Array.isArray(e.s) ? e.s : null); return '<p>' + (sel.length > 1 ? '<b>' + esc(e.label) + '.</b> ' : '') + esc(e.gloss) + '</p>' + (ways ? '<p class="ways">Some ways in: ' + ways.map(esc).join(' · ') + '</p>' : '') + (e.think ? '<p class="ways">To think about: ' + e.think.map(esc).join(' · ') + '</p>' : ''); }).join('') : 'Choose one, or leave it to chance.') +
         '</div></section>';
     }).join('');
   }
@@ -335,7 +335,7 @@ footer a { color: var(--pink); text-decoration: none; }
     if (shape === 'ask') return cap(rand(c.idea.ask).replace('{s}', s));
     if (shape === 'method') return say + '.';
     if (shape === 'list') return [c.subj.label, c.meth.short, c.idea.label].join(' | ');
-    if (shape === 'classic') return cap(s) + ' and ' + (c.noun || nounOf(c.idea)) + '.';
+    if (shape === 'classic') return cap(s) + ' and ' + ((c.subj.think && Math.random() < 0.4) ? rand(c.subj.think) : (c.noun || nounOf(c.idea))) + '.';
     return cap(s) + '. ' + cap(c.noun || nounOf(c.idea)) + ', mostly.';
   }
 

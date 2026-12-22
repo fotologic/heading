@@ -6,56 +6,72 @@
   In "say" and "ask", {s} is replaced by that reading (or by what the student types).
   {S} is the same with a capital letter. Where there are several phrasings in [ ], one is chosen at random.
   Nouns are given as [singular, plural].
+  "think" lists ideas to think about for each subject; they show under the subject and sometimes pair with it in a second line.
 */
 window.WHERE = {
 
   /* Column 1: what you photograph */
   subjects: [
-    { id: "love", label: "Free time",
+    { id: "love", label: "Pastimes",
       gloss: "An activity, a hobby, a place or a thing you know and love. What you choose to do rather than what you have to do.",
-      s: ["the things I love doing", "what I do at weekends", "my free time", "the places I go to unwind", "the things I collect", "my hobbies", "team sports", "the music I listen to", "games", "cooking", "the gym", "dancing", "fishing trips", "clubs and societies", "the things I make", "my favourite places"],
+      s: ["the things I love doing", "what I do at weekends", "my free time", "the places I go to unwind", "the things I collect", "my hobbies", "team sports", "the music I listen to", "games", "cooking", "the gym", "dancing", "fishing trips", "clubs and societies", "the things I make", "my favourite places", "sport", "activities", "the groups I belong to", "the teams I support", "performing", "nights out", "entertainment"],
+      think: ["leisure", "freedom", "passion", "pleasure", "self-expression", "allegiance", "identity", "belonging", "being social"],
       nouns: [["habit","habits"],["ritual","rituals"],["season","seasons"],["kit","kits"],["practice","practices"]],
       titles: ["By heart", "Practice", "Saturdays", "The long game", "Close up", "Weekends", "My time", "At liberty", "Invested", "When I can", "The joy factor", "Out of time", "Uninhibited"] },
 
     { id: "everyday", label: "The everyday",
       gloss: "Things you walk past or use all the time. How does photographing them change what they mean for you and for others?",
-      s: ["ordinary things", "the overlooked", "things I use every day", "what I walk past", "daily routines", "small things", "the journey to school", "breakfast", "queues", "bins and recycling", "kitchen cupboards", "screens", "receipts and tickets", "waiting rooms", "the same view every day", "lost property"],
+      s: ["ordinary things", "the overlooked", "things I use every day", "what I walk past", "daily routines", "small things", "the journey to school", "breakfast", "queues", "bins and recycling", "kitchen cupboards", "screens", "receipts and tickets", "waiting rooms", "the same view every day", "lost property", "pavements", "gutters", "fences", "waiting", "journeys", "the unspectacular", "abandoned things", "things out of place", "the unnoticed"],
+      think: ["the mundane", "the ordinary and the extraordinary", "everydayness", "this-ness", "routine", "the liminal", "the undervalued", "the marginal", "who gets under-represented", "noticing", "attending to"],
       nouns: [["kettle","kettles"],["doorstep","doorsteps"],["puddle","puddles"],["receipt","receipts"],["bin","bins"],["bus stop","bus stops"]],
       titles: ["Nothing much", "The usual", "Things as they are", "Ordinary time", "Same as ever", "Most days", "The overlooked", "Missing, presumed unseen", "Repetitions", "Here, there and everywhere", "Something and nothing", "Never noticed, honest"] },
 
     { id: "family", label: "Friends and family",
       gloss: "The people you’re closest to. You’re an insider with a privileged view. Intimacy brings responsibility.",
-      s: ["the people closest to me", "my family", "my friends", "the people I live with", "family rituals", "the people I grew up with", "grandparents", "brothers and sisters", "family celebrations", "mealtimes", "old family photographs", "pets", "the people who look after me", "friendships", "cousins", "family traditions"],
+      s: ["the people closest to me", "my family", "my friends", "the people I live with", "family rituals", "the people I grew up with", "grandparents", "brothers and sisters", "family celebrations", "mealtimes", "old family photographs", "pets", "the people who look after me", "friendships", "cousins", "family traditions", "special occasions", "parties", "celebrations", "the people I trust", "the company I keep", "the languages we speak at home"],
+      think: ["portraiture", "eye contact", "closeness", "familiarity", "trust", "sharing", "heritage", "language", "culture", "being included", "love", "comfort", "safety", "being known", "being held", "what gets kept"],
       nouns: [["sister","sisters"],["cousin","cousins"],["grandmother","grandmothers"],["best friend","best friends"],["uncle","uncles"]],
       titles: ["Next of kin", "Present company", "Family resemblance", "Our side", "Close relations", "Our space", "You and me", "We too", "Understandings", "Love language", "Sharing and caring", "Nurtured", "Growing up", "Family snaps", "Framing the family", "Not just a family affair"] },
 
     { id: "street", label: "The street",
       gloss: "The unpredictable collision of bodies, movement, signs and transport in public places. How much permission do you need?",
-      s: ["strangers in public", "the high street", "people on the move", "crowds", "street corners", "public life", "markets", "bus stops", "shop windows", "protests", "rush hour", "the streets at night", "signs and graffiti", "people waiting", "festivals", "pavements"],
+      s: ["strangers in public", "the high street", "people on the move", "crowds", "street corners", "public life", "markets", "bus stops", "shop windows", "protests", "rush hour", "the streets at night", "signs and graffiti", "people waiting", "festivals", "pavements", "advertising", "public space", "encounters", "shops", "people watching"],
+      think: ["anonymity", "observation", "presence", "confrontation", "encounter", "negotiation", "voyeurism", "the spectacular", "serendipity", "chance", "proximity and distance", "alienation", "confusion", "boredom", "noise", "getting lost", "commerce"],
       nouns: [["pavement","pavements"],["crossing","crossings"],["queue","queues"],["passer-by","passers-by"],["shop window","shop windows"]],
       titles: ["Request stop", "Excuse me", "Rush hour", "Everyone else", "Passing through", "Strange meeting", "Ghosts", "Shadowplay", "In transit", "Undercover", "Crossing place", "Moving on"] },
 
     { id: "urban", label: "Urban landscape and architecture",
       gloss: "Buildings and the spaces between them. How places are made, used and changed.",
       s: ["the city’s buildings", "cityscapes", "in-between spaces", "stations", "car parks", "building sites", "barriers and fences", "parks and gardens", "urban trees", "infrastructure", "the edges of the city", "places in transition", "common ground", "housing estates", "bridges", "underpasses", "empty spaces", "rooftops", "playgrounds"],
+      think: ["gentrification", "change and regeneration", "surveillance", "poverty and wealth", "common spaces", "transport", "commerce", "who the city is for"],
       nouns: [["stairwell","stairwells"],["car park","car parks"],["railing","railings"],["rooftop","rooftops"],["underpass","underpasses"]],
       titles: ["No through road", "Planning permission", "Under construction", "The new estate", "Ground floor", "Common parts", "Thresholds", "On the periphery", "Town planning", "Edgelands", "Off road", "The corners", "Zebra crossing", "A room with a view"] },
 
-    { id: "domestic", label: "Domestic space",
+    { id: "domestic", label: "The home",
       gloss: "Kitchens, bedrooms, hallways. What a home says about the people who live in it.",
-      s: ["rooms at home", "the kitchen table", "household objects", "what home looks like", "the things we keep", "shared spaces at home", "bedrooms", "windows", "the stairs", "bathroom cabinets", "washing and drying", "furniture", "clutter", "houseplants", "front doors", "other people’s homes"],
+      s: ["rooms at home", "the kitchen table", "household objects", "what home looks like", "the things we keep", "shared spaces at home", "bedrooms", "windows", "the stairs", "bathroom cabinets", "washing and drying", "furniture", "clutter", "houseplants", "front doors", "other people’s homes", "food", "cooking", "mealtimes", "daily chores", "personal space", "what’s on display at home", "mess", "downtime"],
+      think: ["being looked after", "warmth", "boredom", "ritual", "escape", "oppression", "togetherness", "order and mess", "display", "family"],
       nouns: [["kitchen","kitchens"],["hallway","hallways"],["curtain","curtains"],["sofa","sofas"],["landing","landings"]],
       titles: ["Indoors", "Everything in its place", "House rules", "Lights off", "At home", "Inside out", "Wallpaper", "Washing up", "Taking out the rubbish", "Dinner time", "Alarm clocks", "Hoovering", "My mess", "Blocked drains"] },
 
-    { id: "nature", label: "Natural forms",
+    { id: "things", label: "Still life",
+      gloss: "Objects, arranged or found, and what they say about the people who keep them, use them or throw them away.",
+      s: ["the objects I own", "things on my desk", "things found on the ground", "what’s in my bag", "fruit and flowers", "packaging", "broken things", "things I can’t throw away", "souvenirs", "collections", "the contents of a drawer", "tools", "things that belonged to someone else", "food", "things arranged on a table", "rubbish", "gifts", "things on a windowsill"],
+      think: ["value", "ownership", "memory", "mortality", "arrangement", "consumption", "the gift", "use and uselessness", "the meaning of things", "beauty", "touch", "display", "admiration", "keeping things close", "grouping", "the object and the thing"],
+      nouns: [["cup","cups"],["bottle","bottles"],["box","boxes"],["key","keys"],["apple","apples"],["drawer","drawers"]],
+      titles: ["Still life", "Nature morte", "Arrangement", "Objects of affection", "Pocket contents", "Bottom drawer", "Belongings", "Bric-a-brac", "Hold on to this", "Fruit bowl", "Leftovers", "Keepsakes", "Lost and found", "Table manners"] },
+
+    { id: "nature", label: "Nature",
       gloss: "Trees, bodies, rocks, water and weather. Looking very closely at things nobody designed.",
-      s: ["the natural world", "trees", "weather", "water", "rocks and stones", "the plants that grow in cracks", "the sea", "rivers", "gardens", "insects", "birds", "clouds", "leaves", "the countryside", "wild places in the city", "the seasons", "flowers"],
+      s: ["the natural world", "trees", "weather", "water", "rocks and stones", "the plants that grow in cracks", "the sea", "rivers", "gardens", "insects", "birds", "clouds", "leaves", "the countryside", "wild places in the city", "the seasons", "flowers", "landscape", "forests", "wasteland", "paths", "views", "relics and ruins", "the edges of suburbia", "patterns in nature", "textures"],
+      think: ["rhythm", "pattern", "texture", "perspective", "finding", "ownership", "restricted access", "common ground", "the pastoral", "history", "intervention", "movement"],
       nouns: [["leaf","leaves"],["shell","shells"],["stone","stones"],["root","roots"],["tree","trees"],["river","rivers"]],
       titles: ["Unplanned", "Specimens", "Left to grow", "Overgrown", "Growth", "In season", "Under the microscope", "Hidden order", "Invisible forces", "Flows and folds", "From a distance", "Smooth to the touch", "Veins", "Liquidity", "Fogging", "Formations"] },
 
     { id: "fashion", label: "Fashion",
       gloss: "Clothes and how people wear them. What that shows or hides about who they are.",
-      s: ["what people wear", "uniforms", "second-hand clothes", "getting dressed", "what my friends wear", "the clothes I keep", "school uniform", "trainers", "hair", "jewellery", "workwear", "charity shops", "my wardrobe", "street style", "make-up", "hand-me-downs", "subcultures"],
+      s: ["what people wear", "uniforms", "second-hand clothes", "getting dressed", "what my friends wear", "the clothes I keep", "school uniform", "trainers", "hair", "jewellery", "workwear", "charity shops", "my wardrobe", "street style", "make-up", "hand-me-downs", "subcultures", "shop displays", "music scenes", "bodies", "the latest trend", "vivid colours"],
+      think: ["elegance", "style", "attraction", "tribe", "trend", "shape", "texture", "commerce", "selling"],
       nouns: [["coat","coats"],["uniform","uniforms"],["shoe","shoes"],["sleeve","sleeves"],["tie","ties"]],
       titles: ["Dress code", "Hand-me-downs", "Second skin", "Off the peg", "What I wore", "Uniform", "Skin deep", "Performance", "Catwalk", "Ambiguity", "On show", "Strike a pose", "Streetwear", "Tribes", "Tear sheet", "Against the backdrop", "Fashion victims", "The dressing-up box", "Not just a pretty face"] }
   ],
