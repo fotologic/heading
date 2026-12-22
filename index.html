@@ -770,7 +770,7 @@ footer a { color: var(--pink); text-decoration: none; }
     card.innerHTML = '<div><img src="' + esc(p.file) + '" alt="Photograph by ' + esc(p.name) + '"><div class="who">' + esc(p.name) + ', ' + p.year + (p.note ? ' (' + esc(p.note) + ')' : '') + '</div></div><div>' +
       (galOpen[galShown]
         ? '<dl><dt>A photograph of</dt><dd>' + esc(label('subjects', p.subject)) + '</dd>' +
-          (p.method ? '<dt>Made with</dt><dd>' + esc(label('methods', p.method)) + '</dd>' : '') +
+          (p.method ? '<dt>How it was made</dt><dd>' + esc(label('methods', p.method)) + '</dd>' : '') +
           '<dt>Might be about</dt><dd class="ideas">' + p.ideas.map(esc).join(' · ') + '</dd></dl>' +
           '<p class="one">One way of looking at it. Yours may be different, and that’s worth noticing.</p>'
         : '<p class="q">What can you see? Now, what ideas come to mind?</p>' +
