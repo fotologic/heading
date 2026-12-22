@@ -37,6 +37,14 @@ window.WHERE = {
       nouns: [["sister","sisters"],["cousin","cousins"],["grandmother","grandmothers"],["best friend","best friends"],["uncle","uncles"]],
       titles: ["Next of kin", "Present company", "Family resemblance", "Our side", "Close relations", "Our space", "You and me", "We too", "Understandings", "Love language", "Sharing and caring", "Nurtured", "Growing up", "Family snaps", "Framing the family", "Not just a family affair"] },
 
+    { id: "me", label: "The self",
+      gloss: "You, as subject. How you see yourself, how others see you, and the gap between the two.",
+      history: "Photography’s first staged picture was a self-portrait. In 1840 one of the medium’s inventors photographed himself as a drowned man, in protest at being overlooked, so the photographic self began as a fiction. Victorian sitters posed in studios with props that told the world who they hoped to be. Automatic photo booths, from the 1920s, let people photograph themselves cheaply and in private, and pull faces. Later photographers performed other selves for the camera, trying on roles to show how identity is made. The front-facing phone camera made the self the most photographed subject of all, which leaves the old question of what a self-portrait can honestly show.",
+      s: ["my face", "my reflection", "my shadow", "my hands", "my body", "how I see myself", "how others see me", "my moods", "my habits", "my bedroom", "my belongings", "my handwriting", "who I used to be", "who I want to be", "my name", "my selfies", "my heritage", "a day in my life"],
+      think: ["identity", "self-image", "the gaze", "performance", "privacy", "authenticity", "vulnerability", "the selfie", "self-presentation", "the inner life", "growing up"],
+      nouns: [["mirror","mirrors"],["face","faces"]],
+      titles: ["Mirror, mirror", "Self-evident", "Not quite me", "Who’s asking?", "Second person", "Likeness", "Under my skin", "Hard to say", "Me, again", "In my own words", "Self-possessed", "Reflections", "Halfway to someone else", "Stand-in"] },
+
     { id: "street", label: "The street",
       gloss: "The unpredictable collision of bodies, movement, signs and transport in public places. How much permission do you need?",
       history: "The street was a problem for early photographers. Exposures took minutes, so anything moving vanished: one of the earliest street views, made in Paris in 1838, shows a busy boulevard that looks empty apart from a man standing still to have his boots polished. Faster film and small handheld cameras, especially from the 1920s, let photographers work in crowds, often unnoticed. That raised questions about permission and privacy that have never been settled. Street photography has always been driven by chance encounters with strangers, and by the uneasy pleasure of watching people who don’t know they are being watched.",
@@ -123,6 +131,11 @@ window.WHERE = {
       say: ["Cutting up {s}", "Collages of {s}", "Rearranging {s}"], short: "Montage",
       titles: ["Cut and paste", "Spare parts", "The joins", "Pieces", "Fragments", "Laid out", "Jigsaw", "Assembly", "Scissors and glue", "More than the sum of the parts", "From here and there", "Found photos", "Re-made", "Second hand pictures", "Press cuttings", "Some old, some borrowed, some new"] },
 
+    { id: "layer", label: "Layering",
+      gloss: "Multiple exposures and projection: one image laid over another, in the camera or by projecting onto walls, objects and people.",
+      say: ["{S}, layered", "{S}, double exposed", "Projecting onto {s}", "{S}, one image over another"], short: "Layering",
+      titles: ["Double exposure", "Overlay", "Ghosts", "Superimposed", "Two at once", "Projections", "Second sight", "Transparency", "Afterimage", "Seeing double", "Layer by layer"] },
+
     { id: "text", label: "Image and text",
       gloss: "Putting words with your photographs, whether captions, found text or your own writing, and watching each change the other.",
       say: ["{S}, in pictures and words", "Writing about {s}"], short: "Image and text",
@@ -137,6 +150,11 @@ window.WHERE = {
       gloss: "Making work on foot: drifting, following a route, mapping. The walk shapes the pictures as much as the camera does.",
       say: ["Walking among {s}", "{S}, on foot", "Wandering among {s}", "Getting lost among {s}"], short: "Walking",
       titles: ["On foot","The long way round","Detours","Off the map","Wandering","Route planner","Footnotes","Lost and found"] },
+
+    { id: "close", label: "Close-up",
+      gloss: "Getting near: details, textures and things too small to notice. Scale changes what a thing seems to be.",
+      say: ["{S}, close up", "Details of {s}", "Getting close to {s}"], short: "Close-up",
+      titles: ["Up close", "In detail", "Closer still", "Magnified", "Grain", "The small print", "Under the lens", "Within reach", "Too close for comfort", "Fine detail", "Near enough"] },
 
     { id: "abstract", label: "Abstraction",
       gloss: "Pattern, texture, shape and colour. What the subject is matters less than how it’s organised inside the frame.",
@@ -195,6 +213,11 @@ window.WHERE = {
       gloss: "Photographs look true. What happens when you stage, edit or invent?",
       ask: ["Can a photograph of {s} lie?"], tail: ["true stories and invented ones", "and truth"], noun: "truth and fiction", ways: ["indeterminacy", "ambiguity", "evidence", "manipulation", "staging", "authenticity", "half-truths", "belief"],
       titles: ["Almost true", "Fabrications", "A version of events", "The decoy", "Some of the truth", "The grey area", "Documentary uncertainty", "Double vision", "Believable fictions", "Seeing isn’t believing", "Doubt", "Unreliable facts", "Documentary style", "Snapshot lies", "Photographs are illusions", "Photography is slippery", "Signs that don’t say what they mean"] },
+
+    { id: "knowing", label: "Seeing and knowing",
+      gloss: "Photography as a way of finding things out: observation, evidence and measurement, and how much the person looking changes what is seen.",
+      ask: ["What can a photograph of {s} prove?"], tail: ["and observation", "and evidence"], noun: "observation", ways: ["observation", "analysis", "objectivity and subjectivity", "evidence", "measurement", "the scientific image", "the specimen", "chemical reactions", "the record", "classification"],
+      titles: ["Field notes", "Observations", "Under the microscope", "Specimen", "Exhibit A", "Control", "The experiment", "Lab conditions", "Proof", "Hypothesis", "Results may vary", "Fair test", "Sample size"] },
 
     { id: "power", label: "Power and visibility",
       gloss: "Who gets photographed, who does the photographing, and who is left out.",
