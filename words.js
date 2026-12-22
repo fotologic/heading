@@ -96,6 +96,11 @@ window.WHERE = {
 
   /* Column 2: how you work */
   methods: [
+    { id: "documentary", label: "Documentary style",
+      gloss: "Straight, unstaged photographs of the world as it is, made with care for form. A record that is also a picture.",
+      say: ["Documenting {s}", "{S}, as found", "A record of {s}", "{S}, straight"], short: "Documentary style",
+      titles: ["As found", "On record", "Matter of fact", "Fly on the wall", "Field work", "Witness", "Day in, day out", "The facts of the matter", "Nothing added", "In plain view", "Straight photography"] },
+
     { id: "portrait", label: "Environmental portraiture",
       gloss: "Photographing people out in the world. The location tells us something a studio couldn’t.",
       say: ["Portraits among {s}", "People among {s}"], short: "Portraits in place",
@@ -231,8 +236,8 @@ window.WHERE = {
       ways: ["content","form","context","the frame","juxtaposition","sequence","captions","display","persuasion","circulation"],
       titles: ["In context","Out of context","Reading between the lines","Second reading","Depends who’s asking","Change of scene","Messages without a code"] },
 
-    { id: "unsayable", label: "What can’t be said",
-      gloss: "The things words fail at: silence, absence, wonder, the feeling a photograph gives you that you can’t explain.",
+    { id: "unsayable", label: "The ineffable",
+      gloss: "Ineffable means too great or too strange to be put into words. Silence, absence, wonder: the feeling a photograph gives you that you can’t explain.",
       ask: ["What can’t be said about {s}?"],
       tail: ["and what stays unsaid", "and silence"], noun: "the unsayable",
       ways: ["the ineffable","silence","absence","wonder","the uncanny","the unseen","the punctum","grief"],

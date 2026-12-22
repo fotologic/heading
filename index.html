@@ -801,7 +801,7 @@ footer a { color: var(--pink); text-decoration: none; }
     });
     state.pick = pick;
     fromPics = { key: JSON.stringify(pick), names: [], s: [], ideas: [] };
-    galSel.forEach(function (i) { var p = G.pictures[i]; fromPics.names.push(p.name); fromPics.s = fromPics.s.concat(p.s || []); fromPics.ideas = fromPics.ideas.concat(p.ideas || []); });
+    galSel.forEach(function (i) { var p = G.pictures[i]; fromPics.names.push(p.name); fromPics.s = fromPics.s.concat(p.s || []); fromPics.ideas = fromPics.ideas.concat(p.ideas || [], p.more || []); });
     drawCols(); generate(false);
     $('closeGallery').click();
     var out = $('chosen'); if (out) out.scrollIntoView({ behavior: 'smooth', block: 'start' });
