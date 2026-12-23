@@ -540,9 +540,9 @@ footer a { color: var(--pink); text-decoration: none; }
       '<p class="tgroup-h">Borrowed terms</p><div class="frags">' + bor.map(fragB).join('') + '</div></div></div>' +
       '<div class="bpanel composer"><h3>Your heading</h3>' +
       '<div class="cline"><label for="cT">Title</label><div id="cT" contenteditable="true" spellcheck="true" role="textbox" data-ph="Tap a title, or type"></div></div>' +
-      '<div class="cline"><label for="cS">Subtitle</label><div id="cS" contenteditable="true" spellcheck="true" role="textbox" data-ph="Use a seed, or type"></div></div>' +
+      '<div class="cline"><label for="cS">Subtitle</label><div id="cS" contenteditable="true" spellcheck="true" role="textbox" data-ph="Use a seed, or type. Optional"></div></div>' +
       '<p class="ctest">Now take it seriously for a minute: what’s the first photograph you’d make?</p>' +
-      '<div class="cacts"><button class="btn primary small" type="button" id="cKeep">Keep</button><button class="btn small" type="button" id="cWork">Work on this →</button><button class="link" type="button" id="cClear">Clear</button><span class="note" id="cMsg"></span></div></div>';
+      '<div class="cacts"><button class="btn primary small" type="button" id="cKeep">Keep</button><button class="btn small" type="button" id="cSwap" title="Swap title and subtitle">⇅ Swap</button><button class="btn small" type="button" id="cWork">Work on this →</button><button class="link" type="button" id="cClear">Clear</button><span class="note" id="cMsg"></span></div></div>';
     $('cT').textContent = keepT; $('cS').textContent = keepS;
     drawSeeds();
   }
@@ -827,6 +827,7 @@ footer a { color: var(--pink); text-decoration: none; }
     if (b.classList.contains('alt')) { seeds[+b.dataset.sd].b[+b.dataset.bk].v = b.dataset.v; drawSeeds(); return; }
     if (b.dataset.useseed) { $('cS').textContent = seedText(seeds[+b.dataset.useseed]); return; }
     if (b.dataset.title) { $('cT').textContent = b.dataset.title; return; }
+    if (b.id === 'cSwap') { var st = $('cT').textContent; $('cT').textContent = $('cS').textContent; $('cS').textContent = st; return; }
     if (b.id === 'cClear') { $('cT').textContent = ''; $('cS').textContent = ''; return; }
     if (b.id === 'cKeep') { var cp = composed(); if (!cp) { $('cT').focus(); return; } if (!isKept(cp)) keep(cp); $('cMsg').textContent = 'Kept'; setTimeout(function () { if ($('cMsg')) $('cMsg').textContent = ''; }, 1400); return; }
     if (b.id === 'cWork') { var cw = composed(); if (!cw) { $('cT').focus(); return; } state.bench = cw; state.bench.origS = cw.s; go(2); return; }
