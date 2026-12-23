@@ -202,6 +202,7 @@ textarea { min-height: 72px; resize: vertical; }
 .intr-t { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 26px; line-height: 1.1; margin-top: 6px; }
 .intr-s { color: var(--soft); font-size: 15px; margin-top: 4px; }
 .intr mark { background: var(--pink-soft); color: inherit; padding: 0 2px; border-radius: 3px; }
+.intr-ans { width: 100%; margin-top: 12px; font: inherit; font-size: 15px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; background: #fff; color: var(--text); resize: vertical; }
 .intr-was { color: var(--muted); font-size: 13px; margin-top: 8px; }
 #sheet .intrs { margin-top: 10px; font-size: 13px; color: #7a766f; }
 
@@ -749,7 +750,6 @@ footer a { color: var(--pink); text-decoration: none; }
 
   /* ---------- Interrupt ---------- */
   var STOP = 'a an the of and or but in on at to for with from by as into onto among through over under about between my our your their his her its me we you they i it this that these those is are was be been what how where who why when which there here not no just only very more most some any every all one two own same other again still now then'.split(' ');
-  var KINDS = { swap: 'One word swapped', turn: 'The verb turned', invert: 'Turned inside out', rule: 'A rule added' };
   function lc(x) { return x.charAt(0).toLowerCase() + x.slice(1); }
   function matchCase(old, neu) { return /^[A-Z]/.test(old) ? cap(neu) : neu; }
   var NOUNISH = 'the a an my our your their his her its every each of in on at among through and with from without about this that these those some no another'.split(' ');
@@ -775,64 +775,41 @@ footer a { color: var(--pink); text-decoration: none; }
       var l = w.toLowerCase().replace(/[’']s$/, ''); return l.length > 3 && STOP.indexOf(l) < 0 && !/ing$|ly$/.test(l);
     });
   }
+  /* The thing being photographed, if a known reading appears in the title (or failing that the subtitle): "car parks" */
+  function subjectIn(text) {
+    var low = ' ' + text.toLowerCase().replace(/[^a-z\u00c0-\u024f' -]/g, ' ') + ' ', best = '';
+    var all = [].concat.apply([], W.subjects.map(function (e) { return Array.isArray(e.s) ? e.s : [e.s]; }));
+    if (window.GALLERY) GALLERY.pictures.forEach(function (p) { all = all.concat(p.s || []); });
+    all.forEach(function (r) { if (r && r.length > best.length && low.indexOf(' ' + r.toLowerCase() + ' ') >= 0) best = r; });
+    return best;
+  }
   function interrupt(t, s) {
-    var I = W.interrupt, ops = [], lead = /^(Paying attention to|Putting myself among|Imagining myself among|Getting lost among|Going back over|Concentrating on|Reflecting on|Wandering among|Walking among|Moving through|Returning to|Letting chance choose among|Bringing|Following a route through|[A-Z][a-z]+ing(?: (?:to|on|among|through|over|with|for|at|of|about))?)\s+/;
-    var hasOpp = function (text) { return (text.match(/[A-Za-z]+/g) || []).some(function (w) { return I.opposites.hasOwnProperty(w.toLowerCase()); }); };
-    if (s && !/\?\s*$/.test(s)) ops.push('turn');
-    if (swapWords(t).length || swapWords(s).length) ops.push('swap', 'swap');
-    if (hasOpp(t + ' ' + s)) ops.push('invert', 'invert');
-    ops.push('rule', 'rule');
-    var op = rand(ops), out = { t: t, s: s, kind: op, hit: '' };
-    if (op === 'turn') {
-      var v = rand(I.turns), m = s.match(lead);
-      if (m) out.s = v + ' ' + s.slice(m[0].length); else out.s = v + ' ' + lc(s);
-      out.hit = v;
-    } else if (op === 'swap') {
-      var inT = swapWords(t), inS = swapWords(s), pool = inS.length && (!inT.length || Math.random() < 0.6) ? 's' : 't';
-      var word = rand(pool === 's' ? inS : inT), neu = rand(I.marvels), re = new RegExp('(^|[^A-Za-z])' + word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![A-Za-z])');
-      var before = out[pool].slice(0, out[pool].search(re) + 1), pw = ((before.match(/([A-Za-z]+)\s*$/) || [])[1] || '').toLowerCase();
-      if (pw && !/^(at|in|on|into|through|among|with|from|by|of|to|under|over|about|after|before|without|and|or|like|as)$/.test(pw)) neu = neu.replace(/^the /, '');
-      var rep = matchCase(word, neu);
-      out[pool] = out[pool].replace(re, function (all, pre) { return pre + rep; }).replace(/\b(the|my|a|an|our|their|his|her) (the|a) /i, '$1 ');
-      out.hit = rep;
-    } else if (op === 'invert') {
-      var done = false;
-      ['s', 't'].forEach(function (k) {
-        if (done) return;
-        out[k] = out[k].replace(/[A-Za-z]+/g, function (w) {
-          if (done || !I.opposites.hasOwnProperty(w.toLowerCase())) return w;
-          done = true; out.hit = matchCase(w, I.opposites[w.toLowerCase()]); return out.hit;
-        });
-      });
-    } else {
-      var rule = rand(I.rules); out.s = s ? s.replace(/[.\s]*$/, '') + (/\?$/.test(s.trim()) ? ' ' : '. ') + rule : rule; out.hit = rule;
-      if (s && !/\?$/.test(s.trim())) out.s = s.replace(/[.\s]*$/, '') + '. ' + rule;
-    }
-    return out;
+    var I = W.interrupt, subj = subjectIn(t) || subjectIn(s), r = Math.random(), kind;
+    if (subj && I.about && I.about.length) kind = r < 0.45 ? 'about' : r < 0.7 ? 'practical' : 'quizzical';
+    else kind = r < 0.45 ? 'practical' : 'quizzical';
+    var q = rand(I[kind]);
+    if (kind === 'about') q = q.replace('…', subj);
+    return { q: q, kind: kind, subj: subj, answer: '' };
   }
   function marked(text, hit) {
     var e = esc(text), h = esc(hit); var i = hit ? e.indexOf(h) : -1;
     return i < 0 ? e : e.slice(0, i) + '<mark>' + h + '</mark>' + e.slice(i + h.length);
   }
+  function intrKind(x) { return x.kind === 'about' ? 'About ' + x.subj : x.kind === 'practical' ? 'A practical question' : 'A suggestion'; }
   function drawIntr() {
-    var m = state.mine, x = m.intr, box = $('intr'); if (!box) return;
+    var m = state.mine, x = m.intr && m.intr.q ? m.intr : null, box = $('intr'); if (!box) return;
     var credit = '<p class="note">An idea from <a href="https://perfectjump89.com/archive" target="_blank" rel="noopener">Will Nicholls</a>.</p>';
     if (!x) {
       box.innerHTML = '<h3 class="wdtp-h" style="margin-top:0">Interrupt</h3>' +
-        '<p class="sub" style="margin:6px 0 12px;color:var(--muted);font-size:14px">Hand this to someone else and let them press it. It changes something in your title, once. You decide what to do with it.</p>' +
-        '<button class="btn" type="button" id="intrGo">Interrupt my title</button>' + credit;
+        '<p class="sub" style="margin:6px 0 12px;color:var(--muted);font-size:14px">Hand this to someone else and let them press it. It asks you one question about your project, once. Answer it or don’t: it goes on your sheet either way.</p>' +
+        '<button class="btn" type="button" id="intrGo">Interrupt me</button>' + credit;
       return;
     }
-    box.innerHTML = '<div class="intr-out"><div class="intr-kind">Interrupted · ' + KINDS[x.kind] + '</div>' +
-      '<div class="intr-t">' + marked(x.t || 'Untitled, for now', x.hit) + '</div>' +
-      (x.s ? '<div class="intr-s">' + marked(x.s, x.hit) + '</div>' : '') +
-      (x.taken ? '<p class="intr-was">You took it. Before: <i>' + esc(x.before.t || '') + (x.before.s ? ' / ' + esc(x.before.s) : '') + '</i></p>' +
-        '<div class="actions" style="margin-top:10px"><button class="btn small" type="button" id="intrUndo">Go back to mine</button></div>'
-       : (x.left ? '<p class="intr-was">You said no thanks. It stays on your sheet anyway.</p>' +
-        '<div class="actions" style="margin-top:10px"><button class="btn small" type="button" id="intrTake">Take it after all</button></div>'
-       : '<div class="actions" style="margin-top:12px"><button class="btn small primary" type="button" id="intrTake">Take it</button><button class="btn small" type="button" id="intrLeave">No thanks</button></div>' +
-        '<p class="note">Or take one word and rewrite the rest yourself.</p>')) +
+    box.innerHTML = '<div class="intr-out"><div class="intr-kind">Interrupted · ' + esc(intrKind(x)) + '</div>' +
+      '<div class="intr-t">' + esc(x.q) + '</div>' +
+      '<textarea id="intrAns" class="intr-ans" rows="2" placeholder="Your answer, if you have one">' + esc(x.answer || '') + '</textarea>' +
       '</div>' + credit;
+    $('intrAns').addEventListener('input', function () { state.mine.intr.answer = this.value; save(); });
   }
   function sheetHTML() {
     var m = state.mine, d = new Date();
@@ -846,11 +823,10 @@ footer a { color: var(--pink); text-decoration: none; }
       '<div class="foot">Made with Heading · PhotoPedagogy</div>';
   }
   function intrNote(m) {
-    var x = m.intr; if (!x) return '';
-    var line = (x.taken ? x.before.t + (x.before.s ? ' / ' + x.before.s : '') : x.t + (x.s ? ' / ' + x.s : ''));
-    return x.taken ? 'Taken from an interruption (' + KINDS[x.kind].toLowerCase() + '). Before: ' + line : 'Interrupted by: ' + line + ' (declined)';
+    var x = m.intr; if (!x || !x.q) return '';
+    return 'Interrupted by: ' + x.q + ((x.answer || '').trim() ? '\nMy answer: ' + x.answer.trim() : '');
   }
-  function intrLine(m) { var n = intrNote(m); return n ? '<div class="intrs">' + esc(n) + '</div>' : ''; }
+  function intrLine(m) { var n = intrNote(m); return n ? '<div class="intrs">' + esc(n).replace(/\n/g, '<br>') + '</div>' : ''; }
   function sheetText() {
     var m = state.mine;
     var lines = ['MY WORKING TITLE', (m.myTitle || 'Untitled, for now'), (m.mySub || ''), intrNote(m), '', 'WHERE DOES THIS POINT?', '',
@@ -898,12 +874,9 @@ footer a { color: var(--pink); text-decoration: none; }
     if (b.dataset.drop) { state.kept.splice(+b.dataset.drop, 1); save(); drawCount(); drawDecide(); return; }
     if (b.id === 'intrGo') {
       var mt = (state.mine.myTitle || '').trim(), ms = (state.mine.mySub || '').trim();
-      if (!mt && !ms) { $('myTitle').focus(); b.textContent = 'Write your title first'; setTimeout(function () { b.textContent = 'Interrupt my title'; }, 1600); return; }
+      if (!mt && !ms) { $('myTitle').focus(); b.textContent = 'Write your title first'; setTimeout(function () { b.textContent = 'Interrupt me'; }, 1600); return; }
       state.mine.intr = interrupt(mt, ms); save(); drawIntr(); return;
     }
-    if (b.id === 'intrTake') { var xi = state.mine.intr; xi.before = { t: state.mine.myTitle || '', s: state.mine.mySub || '' }; xi.taken = true; xi.left = false; state.mine.myTitle = xi.t; state.mine.mySub = xi.s; save(); drawDecide(); return; }
-    if (b.id === 'intrLeave') { state.mine.intr.left = true; save(); drawIntr(); return; }
-    if (b.id === 'intrUndo') { var xu = state.mine.intr; state.mine.myTitle = xu.before.t; state.mine.mySub = xu.before.s; xu.taken = false; xu.left = true; save(); drawDecide(); return; }
     if (b.id === 'download') {
       $('sheet').innerHTML = sheetHTML(); $('sheetBox').classList.add('on');
       /* Phones won't print from a web app saved to the home screen, so offer Share there instead */
