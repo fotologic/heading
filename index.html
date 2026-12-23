@@ -44,6 +44,14 @@ button { font: inherit; cursor: pointer; }
 .steps button[aria-current="step"] .n { background: #fff; color: var(--pink); }
 .steps .count { font-size: 11px; background: var(--pink-soft); color: var(--pink); border-radius: 999px; padding: 1px 7px; margin-left: 6px; }
 .steps button[aria-current="step"] .count { background: rgba(255,255,255,.25); color: #fff; }
+.introrow { display: flex; align-items: center; gap: 40px; margin-top: 36px; }
+.introrow .lead { margin-top: 0; }
+.introlinks { margin-top: 14px; font-size: 15px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
+.introlinks a { color: var(--pink); font-weight: 700; text-underline-offset: 3px; }
+.introlinks .sep { color: var(--faint); }
+.homecompass { flex: none; width: 112px; height: 112px; }
+.homecompass .needle { transform-origin: 60px 52px; transform-box: view-box; transform: rotate(18deg); }
+@media (max-width: 760px) { .homecompass, .introlinks .sep { display: none; } .introlinks { flex-direction: column; gap: 8px; } }
 .lead { color: var(--soft); max-width: 44em; margin-top: 36px; font-size: 16px; }
 .stage { display: none; } .stage.on { display: block; }
 
@@ -260,9 +268,22 @@ footer a { color: var(--pink); text-decoration: none; }
 
   <!-- 1 FIND -->
   <section class="stage" id="stage1">
-    <p class="lead">Choose from each column, or leave it to chance. Heading gives you a few plain lines to start from. Change them one word at a time until something makes you laugh or makes you curious, then ask what you’d photograph first. Some of what you make will be daft. That’s often the way in.</p>
-    <p class="aboutlink"><a href="about.html">Why play with words? About Heading</a></p>
-    <p class="frompic"><button type="button" class="textlink" id="openGallery">Or start from a photograph</button></p>
+    <div class="introrow">
+      <div class="introtext">
+        <p class="lead">Choose from each column, or leave it to chance. Heading gives you a few plain lines to start from. Change them one word at a time until something makes you laugh or makes you curious, then ask what you’d photograph first. Some of what you make will be daft. That’s often the way in.</p>
+        <p class="introlinks"><a href="about.html">Why play with words? About Heading</a><span class="sep" aria-hidden="true">·</span><button type="button" class="textlink" id="openGallery">Or start from a photograph</button></p>
+      </div>
+      <svg class="homecompass" viewBox="0 0 120 120" aria-hidden="true">
+        <rect x="6" y="6" width="108" height="108" rx="6" fill="#fff" stroke="#3A3A40" stroke-width="3"/>
+        <circle cx="60" cy="52" r="30" fill="none" stroke="#3A3A40" stroke-width="3"/>
+        <g class="needle" id="homeNeedle">
+          <path d="M60 26 L67 52 L53 52 Z" fill="#D02070" stroke="#3A3A40" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M60 78 L67 52 L53 52 Z" fill="#F7DEDE" stroke="#3A3A40" stroke-width="2.2" stroke-linejoin="round"/>
+        </g>
+        <circle cx="60" cy="52" r="3" fill="#3A3A40"/>
+        <rect x="24" y="92" width="72" height="8" rx="4" fill="#3A3A40"/>
+      </svg>
+    </div>
     <section class="gallery" id="gallery" hidden>
       <div class="gal-head">
         <h2>Start from a photograph</h2>
@@ -477,7 +498,18 @@ footer a { color: var(--pink); text-decoration: none; }
   }
 
   /* ---------- Stage 1: titles ---------- */
+  /* The compass needle swings and settles at a new angle each time words are dealt */
+  var needleAt = 18;
+  function wobble() {
+    var n = $('homeNeedle'); if (!n || !n.getBoundingClientRect().width) return;
+    var next; do { next = 6 + Math.round(Math.random() * 28); } while (Math.abs(next - needleAt) < 6);
+    var a = needleAt, d = next - a; needleAt = next;
+    if (!n.animate || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { n.style.transform = 'rotate(' + next + 'deg)'; return; }
+    n.animate([a, a + d * 1.5 + 9, a + d * 0.55 - 7, a + d * 1.18 + 3, a + d * 0.9 - 1.5, next].map(function (v) { return { transform: 'rotate(' + v + 'deg)' }; }),
+      { duration: 1500, easing: 'cubic-bezier(.3,.6,.3,1)', fill: 'forwards' });
+  }
   function generate(allRandom) {
+    wobble();
     var chosen = {}, auto = {};
     COLS.forEach(function (c) {
       var ids = allRandom ? [] : state.pick[c.key];
@@ -899,7 +931,7 @@ footer a { color: var(--pink); text-decoration: none; }
     if (b.id === 'reset') {
       if (!window.confirm('Clear everything you’ve kept and written, and start again?')) return;
       state.kept = []; state.mine = {}; state.bench = null; state.pick = { subjects: [], methods: [], ideas: [] };
-      save(); drawCount(); drawCols(); $('results').innerHTML = ''; $('chosen').hidden = true; $('go').textContent = 'Show me some titles'; go(1);
+      save(); drawCount(); drawCols(); $('results').innerHTML = ''; $('chosen').hidden = true; $('go').textContent = 'Show me some words'; go(1);
     }
   });
   $('go').addEventListener('click', function () { generate(false); });
