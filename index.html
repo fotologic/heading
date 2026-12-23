@@ -730,6 +730,11 @@ footer a { color: var(--pink); text-decoration: none; }
         '<button class="link" type="button" data-rework="' + i + '">Work on it again</button>' +
         '<button class="link" type="button" data-drop="' + i + '">Remove</button></div></li>';
     }).join('') : '<li class="ks">Nothing kept yet. Press Keep under any title you like.</li>';
+    /* Arriving with nothing written yet: start from the heading on the bench, or the last one kept */
+    if (!(state.mine.myTitle || '').trim() && !(state.mine.mySub || '').trim()) {
+      var from = state.bench || state.kept[state.kept.length - 1];
+      if (from) { state.mine.myTitle = from.t === 'Untitled, for now' ? '' : from.t; state.mine.mySub = from.s || ''; save(); }
+    }
     ['myTitle', 'mySub', 'q1', 'q2', 'q3'].forEach(function (id) { $(id).value = state.mine[id] || ''; });
     drawIntr();
   }
