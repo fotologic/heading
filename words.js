@@ -2,12 +2,11 @@
   Heading: all the words the app uses.
   Edit freely. Keep the quotation marks and commas as they are.
 
-  "s" is a list of ways of reading each subject; one is picked for each title.
-  In "say" and "ask", {s} is replaced by that reading (or by what the student types).
-  {S} is the same with a capital letter. Where there are several phrasings in [ ], one is chosen at random.
-  Nouns are given as [singular, plural].
+  "s" lists things to photograph for each subject; they fill the gaps in the seed lines.
+  "think" lists ideas to think about for each subject; with each idea's "ways", they are the idea words in the seeds.
   "history" is the short note on how long photographers have been drawn to each subject.
-  "think" lists ideas to think about for each subject; they show under the subject and sometimes pair with it in a second line.
+  "verbs" (methods) come first in the verb seed; "titles" feed the title tray, with one from "anything" each time.
+  In the tray and interrupt lists, … marks the gap where a thing or idea goes.
 */
 window.WHERE = {
 
@@ -18,7 +17,6 @@ window.WHERE = {
       history: "Photography began as a pastime itself. Its early practitioners were mostly wealthy amateurs with time to spare, and photographic societies sprang up across Britain from the 1850s. In 1871 Bank Holidays gave working people days off, and in 1888 the first Kodak put a camera in their hands, so holidays and seaside trips soon filled albums. Faster shutters let photographers freeze athletes mid-stride, and later generations photographed dance halls and subcultures from the inside. Photographs of leisure show what people do with their freedom, and quietly reveal who has the time and money to enjoy it.",
       s: ["the things I love doing", "what I do at weekends", "my free time", "the places I go to unwind", "the things I collect", "my hobbies", "team sports", "the music I listen to", "games", "cooking", "the gym", "dancing", "fishing trips", "clubs and societies", "the things I make", "my favourite places", "sport", "activities", "the groups I belong to", "the teams I support", "performing", "nights out", "entertainment"],
       think: ["leisure", "freedom", "passion", "pleasure", "self-expression", "allegiance", "identity", "belonging", "being social"],
-      nouns: [["habit","habits"],["ritual","rituals"],["season","seasons"],["kit","kits"],["practice","practices"]],
       titles: ["By heart", "Practice", "Saturdays", "The long game", "Close up", "Weekends", "My time", "At liberty", "Invested", "When I can", "The joy factor", "Out of time", "Uninhibited"] },
 
     { id: "everyday", label: "The everyday",
@@ -26,7 +24,6 @@ window.WHERE = {
       history: "Some of the very first photographs show nothing remarkable: a view from an upstairs window, a broom propped in a doorway. Early exposures were so long that only still, ordinary things could be recorded, and the camera took in everything in front of it, the overlooked included. Photographers have returned to the unspectacular ever since, in books and magazines and, from the 1970s, in colour, which many critics then thought too commercial for art. The camera phone is the newest chapter of a very old interest: looking hard at what everyone else walks past.",
       s: ["ordinary things", "the overlooked", "things I use every day", "what I walk past", "daily routines", "small things", "the journey to school", "breakfast", "queues", "bins and recycling", "kitchen cupboards", "screens", "receipts and tickets", "waiting rooms", "the same view every day", "lost property", "pavements", "gutters", "fences", "waiting", "journeys", "the unspectacular", "abandoned things", "things out of place", "the unnoticed"],
       think: ["the mundane", "the ordinary and the extraordinary", "everydayness", "this-ness", "routine", "the liminal", "the undervalued", "the marginal", "who gets under-represented", "noticing", "attending to"],
-      nouns: [["kettle","kettles"],["doorstep","doorsteps"],["puddle","puddles"],["receipt","receipts"],["bin","bins"],["bus stop","bus stops"]],
       titles: ["Nothing much", "The usual", "Things as they are", "Ordinary time", "Same as ever", "Most days", "The overlooked", "Missing, presumed unseen", "Repetitions", "Here, there and everywhere", "Something and nothing", "Never noticed, honest"] },
 
     { id: "family", label: "Friends and family",
@@ -34,7 +31,6 @@ window.WHERE = {
       history: "Portraits were what most people wanted from photography from the start. By the 1860s there were studios on high streets all over Britain, and small card portraits were swapped and collected in albums. Cheap cameras at the end of the century made the family the most photographed subject there is. The family album tends to keep the happy version, birthdays and holidays. Photographers have often turned to what albums leave out, such as illness, ageing, arguments and boredom, using the privileged view that only someone close can have.",
       s: ["the people closest to me", "my family", "my friends", "the people I live with", "family rituals", "the people I grew up with", "grandparents", "brothers and sisters", "family celebrations", "mealtimes", "old family photographs", "the people who look after me", "friendships", "cousins", "family traditions", "special occasions", "parties", "celebrations", "the people I trust", "the company I keep", "the languages we speak at home"],
       think: ["portraiture", "eye contact", "closeness", "familiarity", "trust", "sharing", "heritage", "language", "culture", "being included", "love", "comfort", "safety", "being known", "being held", "what gets kept"],
-      nouns: [["sister","sisters"],["cousin","cousins"],["grandmother","grandmothers"],["best friend","best friends"],["uncle","uncles"]],
       titles: ["Next of kin", "Present company", "Family resemblance", "Our side", "Close relations", "Our space", "You and me", "We too", "Understandings", "Love language", "Sharing and caring", "Nurtured", "Growing up", "Family snaps", "Framing the family", "Not just a family affair"] },
 
     { id: "me", label: "The self",
@@ -42,7 +38,6 @@ window.WHERE = {
       history: "Photography’s first staged picture was a self-portrait. In 1840 one of the medium’s inventors photographed himself as a drowned man, in protest at being overlooked, so the photographic self began as a fiction. Victorian sitters posed in studios with props that told the world who they hoped to be. Automatic photo booths, from the 1920s, let people photograph themselves cheaply and in private, and pull faces. Later photographers performed other selves for the camera, trying on roles to show how identity is made. The front-facing phone camera made the self the most photographed subject of all, which leaves the old question of what a self-portrait can honestly show.",
       s: ["my face", "my reflection", "my shadow", "my hands", "my body", "how I see myself", "how others see me", "my moods", "my habits", "my bedroom", "my belongings", "my handwriting", "who I used to be", "who I want to be", "my name", "my selfies", "my heritage", "a day in my life"],
       think: ["identity", "self-image", "the gaze", "performance", "privacy", "authenticity", "vulnerability", "the selfie", "self-presentation", "the inner life", "growing up"],
-      nouns: [["mirror","mirrors"],["face","faces"]],
       titles: ["Mirror, mirror", "Self-evident", "Not quite me", "Who’s asking?", "Second person", "Likeness", "Under my skin", "Hard to say", "Me, again", "In my own words", "Self-possessed", "Reflections", "Halfway to someone else", "Stand-in"] },
 
     { id: "street", label: "The street",
@@ -50,7 +45,6 @@ window.WHERE = {
       history: "The street was a problem for early photographers. Exposures took minutes, so anything moving vanished: one of the earliest street views, made in Paris in 1838, shows a busy boulevard that looks empty apart from a man standing still to have his boots polished. Faster film and small handheld cameras, especially from the 1920s, let photographers work in crowds, often unnoticed. That raised questions about permission and privacy that have never been settled. Street photography has always been driven by chance encounters with strangers, and by the uneasy pleasure of watching people who don’t know they are being watched.",
       s: ["strangers in public", "the high street", "people on the move", "crowds", "street corners", "public life", "markets", "bus stops", "shop windows", "protests", "rush hour", "the streets at night", "signs and graffiti", "people waiting", "festivals", "pavements", "advertising", "public space", "encounters", "shops", "people watching"],
       think: ["anonymity", "observation", "presence", "confrontation", "encounter", "negotiation", "voyeurism", "the spectacular", "serendipity", "chance", "proximity and distance", "alienation", "confusion", "boredom", "noise", "getting lost", "commerce"],
-      nouns: [["pavement","pavements"],["crossing","crossings"],["queue","queues"],["passer-by","passers-by"],["shop window","shop windows"]],
       titles: ["Request stop", "Excuse me", "Rush hour", "Everyone else", "Passing through", "Strange meeting", "Ghosts", "Shadowplay", "In transit", "Undercover", "Crossing place", "Moving on"] },
 
     { id: "urban", label: "Urban landscape and architecture",
@@ -58,7 +52,6 @@ window.WHERE = {
       history: "Buildings were ideal subjects for early photography because they kept still. In 1851 the French government sent photographers to record the country’s historic monuments, and in 1875 a society was founded in London to photograph old buildings before they were demolished. From the start, photographing the city meant recording change: keeping a record of what was disappearing while celebrating what was going up. In the 1970s some photographers deliberately turned to car parks and industrial estates, places no one had thought worth a picture, and asked what they said about how we live.",
       s: ["the city’s buildings", "cityscapes", "in-between spaces", "stations", "car parks", "building sites", "barriers and fences", "parks and gardens", "urban trees", "infrastructure", "the edges of the city", "places in transition", "common ground", "housing estates", "bridges", "underpasses", "empty spaces", "rooftops", "playgrounds"],
       think: ["gentrification", "change and regeneration", "surveillance", "poverty and wealth", "common spaces", "transport", "commerce", "who the city is for"],
-      nouns: [["stairwell","stairwells"],["car park","car parks"],["railing","railings"],["rooftop","rooftops"],["underpass","underpasses"]],
       titles: ["No through road", "Planning permission", "Under construction", "The new estate", "Ground floor", "Common parts", "Thresholds", "On the periphery", "Town planning", "Edgelands", "Off road", "The corners", "Zebra crossing", "A room with a view"] },
 
     { id: "domestic", label: "The home",
@@ -66,7 +59,6 @@ window.WHERE = {
       history: "For a long time the home was too dark to photograph. Early materials needed bright daylight, so interiors were rare until flash powder arrived in the late 1880s. Flash took cameras into the homes of the poor, where reformers used photographs of overcrowded rooms to argue for better housing. Meanwhile magazines and advertising sold an ideal of the perfect home. Later photographers turned to their own rooms, mess and boredom included, and to what a home shows about family and class. Home is also where photographs have always lived, in albums and on mantelpieces.",
       s: ["rooms at home", "the kitchen table", "household objects", "what home looks like", "the things we keep", "shared spaces at home", "bedrooms", "windows", "the stairs", "bathroom cabinets", "washing and drying", "furniture", "clutter", "houseplants", "front doors", "other people’s homes", "food", "cooking", "mealtimes", "daily chores", "personal space", "what’s on display at home", "mess", "downtime"],
       think: ["being looked after", "warmth", "boredom", "ritual", "escape", "oppression", "togetherness", "order and mess", "display", "family"],
-      nouns: [["kitchen","kitchens"],["hallway","hallways"],["curtain","curtains"],["sofa","sofas"],["landing","landings"]],
       titles: ["Indoors", "Everything in its place", "House rules", "Lights off", "At home", "Inside out", "Wallpaper", "Washing up", "Taking out the rubbish", "Dinner time", "Alarm clocks", "Hoovering", "My mess", "Blocked drains"] },
 
     { id: "things", label: "Still life",
@@ -74,7 +66,6 @@ window.WHERE = {
       history: "Still life came to photography from painting, along with its flowers and skulls, the skulls a reminder that everything decays. It suited early photography because objects did not move during long exposures, and some of the earliest published photographs show shelves of china and glass arranged like a shop display. In the twentieth century still life went two ways: artists photographed ordinary objects close up as pure shape and light, while advertising learned to make products look irresistible. Choosing an object to photograph is still a way of asking what we value, and why.",
       s: ["the objects I own", "things on my desk", "things found on the ground", "what’s in my bag", "packaging", "broken things", "things I can’t throw away", "souvenirs", "collections", "the contents of a drawer", "tools", "things that belonged to someone else", "food", "things arranged on a table", "rubbish", "gifts", "things on a windowsill"],
       think: ["value", "ownership", "memory", "mortality", "arrangement", "consumption", "the gift", "use and uselessness", "the meaning of things", "beauty", "touch", "display", "admiration", "keeping things close", "grouping", "the object and the thing"],
-      nouns: [["cup","cups"],["bottle","bottles"],["box","boxes"],["key","keys"],["apple","apples"],["drawer","drawers"]],
       titles: ["Still life", "Nature morte", "Arrangement", "Objects of affection", "Pocket contents", "Bottom drawer", "Belongings", "Bric-a-brac", "Hold on to this", "Fruit bowl", "Leftovers", "Keepsakes", "Lost and found", "Table manners"] },
 
     { id: "nature", label: "Nature",
@@ -82,7 +73,6 @@ window.WHERE = {
       history: "Nature was there at photography’s beginning. In the 1840s seaweeds were laid directly on light-sensitive paper to make what is often called the first book illustrated with photographs. Photographers soon followed scientists and surveyors across continents, and their views of mountains and rivers helped to sell land to settlers and tourists. In the 1920s close-ups of plants showed nature as sculpture and pattern. Landscape photographs carry ideas about beauty and ownership, and now about what we have done to the land and what is being lost.",
       s: ["the natural world", "trees", "weather", "water", "names carved into trees and stones", "the plants that grow in cracks", "the sea", "rivers", "gardens", "birds", "the countryside", "wild places in the city", "the seasons", "landscape", "forests", "wasteland", "paths", "views", "relics and ruins", "the edges of suburbia", "patterns in nature", "textures"],
       think: ["rhythm", "pattern", "texture", "perspective", "finding", "ownership", "restricted access", "common ground", "the pastoral", "history", "intervention", "movement"],
-      nouns: [["leaf","leaves"],["shell","shells"],["stone","stones"],["root","roots"],["tree","trees"],["river","rivers"]],
       titles: ["Unplanned", "Specimens", "Left to grow", "Overgrown", "Growth", "In season", "Under the microscope", "Hidden order", "Invisible forces", "Flows and folds", "From a distance", "Smooth to the touch", "Veins", "Liquidity", "Fogging", "Formations"] },
 
     { id: "fashion", label: "Fashion",
@@ -90,193 +80,141 @@ window.WHERE = {
       history: "Clothes have been central to photography since the first portrait studios, where people dressed in their best to look the part. By the 1910s fashion magazines had begun to replace drawings with photographs, and fashion photography became a place where art and commerce met. Documentary photographers meanwhile recorded what ordinary people actually wore, from work clothes to the uniforms of subcultures. Clothes in photographs carry signals about class, gender, belonging and rebellion, which is why the same jacket can look completely different on a catwalk and on a street corner.",
       s: ["what people wear", "uniforms", "second-hand clothes", "getting dressed", "what my friends wear", "the clothes I keep", "school uniform", "trainers", "hair", "jewellery", "workwear", "charity shops", "my wardrobe", "street style", "make-up", "hand-me-downs", "subcultures", "shop displays", "music scenes", "bodies", "the latest trend", "vivid colours"],
       think: ["elegance", "style", "attraction", "tribe", "trend", "shape", "texture", "commerce", "selling"],
-      nouns: [["coat","coats"],["uniform","uniforms"],["shoe","shoes"],["sleeve","sleeves"],["tie","ties"]],
       titles: ["Dress code", "Hand-me-downs", "Second skin", "Off the peg", "What I wore", "Uniform", "Skin deep", "Performance", "Catwalk", "Ambiguity", "On show", "Strike a pose", "Streetwear", "Tribes", "Tear sheet", "Against the backdrop", "Fashion victims", "The dressing-up box", "Not just a pretty face"] }
   ],
 
   /* Column 2: how you work */
   methods: [
     { id: "documentary", label: "Documentary style",
-      gloss: "Straight, unstaged photographs of the world as it is, made with care for form. A record that is also a picture.",
-      say: ["Documenting {s}", "{S}, as found", "A record of {s}", "{S}, straight"], verbs: ["Documenting", "Recording", "Observing", "Analysing", "Noticing", "Framing"], short: "Documentary style",
+      gloss: "Straight, unstaged photographs of the world as it is, made with care for form. A record that is also a picture.", verbs: ["Documenting", "Recording", "Observing", "Analysing", "Noticing", "Framing"], short: "Documentary style",
       titles: ["As found", "On record", "Matter of fact", "Fly on the wall", "Field work", "Witness", "Day in, day out", "The facts of the matter", "Nothing added", "In plain view", "Straight photography"] },
 
     { id: "portrait", label: "Environmental portraiture",
-      gloss: "Photographing people out in the world. The location tells us something a studio couldn’t.",
-      say: ["Portraits and {s}", "People and {s}"], verbs: ["Meeting", "Portraying", "Sitting with", "Encountering", "Respecting", "Collaborating with", "Negotiating with"], short: "Portraits in place",
+      gloss: "Photographing people out in the world. The location tells us something a studio couldn’t.", verbs: ["Meeting", "Portraying", "Sitting with", "Encountering", "Respecting", "Collaborating with", "Negotiating with"], short: "Portraits in place",
       titles: ["Sitters", "In their element", "Where they stand", "At home", "Off camera", "Out and about", "Encounters", "Worlding", "This way, that way", "Hands together", "No smiling", "Over there"] },
 
     { id: "typology", label: "Typologies",
-      gloss: "Photographing many examples of one kind of thing in exactly the same way, then showing them together so the differences appear.",
-      say: ["A catalogue of {s}", "Collecting {s}", "Sorting {s}", "{S}, one by one"], verbs: ["Collecting", "Cataloguing", "Sorting", "Comparing", "Displaying", "Arranging"], short: "Typology",
+      gloss: "Photographing many examples of one kind of thing in exactly the same way, then showing them together so the differences appear.", verbs: ["Collecting", "Cataloguing", "Sorting", "Comparing", "Displaying", "Arranging"], short: "Typology",
       titles: ["Same again", "The full set", "Catalogue", "Examples", "One of each", "Collections", "Filing system", "Behind glass", "Display strategy", "Countdown", "Tally sheet", "Patterns and templates", "Repetition and pattern"] },
 
     { id: "return", label: "Time and return",
-      gloss: "Going back to the same place or person again and again, and letting the photographs show what changes.",
-      say: ["Returning to {s}", "{S}, over a year", "{S}, again and again", "Going back to {s}"], verbs: ["Revisiting", "Returning to", "Repeating", "Noticing", "Waiting for"], short: "Time and return",
+      gloss: "Going back to the same place or person again and again, and letting the photographs show what changes.", verbs: ["Revisiting", "Returning to", "Repeating", "Noticing", "Waiting for"], short: "Time and return",
       titles: ["Again, again", "Every other day", "The second time", "Same time next week", "Still here", "Time after time", "Revisiting", "Déjà vu", "Come again?", "Passing time", "Always and forever", "Lost in time", "Clockwatching", "Ticking away"] },
 
     { id: "chance", label: "Chance and play",
-      gloss: "Setting yourself rules or playing games and allowing them to help make the pictures. You’ll find things you couldn’t have planned.",
-      say: ["{S}, by chance", "Playing with {s}"], verbs: ["Playing with", "Gambling on", "Embracing", "Risking", "Wondering about", "Imagining", "Attempting", "Accepting"], short: "Chance procedures",
+      gloss: "Setting yourself rules or playing games and allowing them to help make the pictures. You’ll find things you couldn’t have planned.", verbs: ["Playing with", "Gambling on", "Embracing", "Risking", "Wondering about", "Imagining", "Attempting", "Accepting"], short: "Chance procedures",
       titles: ["Heads or tails", "House rules", "Pick a card", "Left to chance", "Rules of the game", "Undecided", "A roll of the dice", "Freedom and constraint", "Unpredictable", "Viewfinders", "The cards", "Sleight of hand", "Chance-sent things", "Serendipity", "Shooting from the hip", "A cast of the dice", "Playing games, breaking the rules", "More or less", "Surprise, surprise"] },
 
     { id: "darkroom", label: "Darkroom experiments",
-      gloss: "Working with light-sensitive materials and chemistry: photograms, chemigrams, enlargements and mistakes worth keeping.",
-      say: ["{S}, in the darkroom", "Photograms of {s}", "{S}, printed by hand"], verbs: ["Developing", "Printing", "Drawing with light on", "Dealing with", "Observing the effects of", "Experimenting with"], short: "Darkroom",
+      gloss: "Working with light-sensitive materials and chemistry: photograms, chemigrams, enlargements and mistakes worth keeping.", verbs: ["Developing", "Printing", "Drawing with light on", "Dealing with", "Observing the effects of", "Experimenting with"], short: "Darkroom",
       titles: ["Safelight", "Fixed", "Contact", "Wet prints", "Under the enlarger", "Focus finding", "The cutting room", "Lights out", "Atmosphere", "Developing", "Hanging up to dry", "The right filter", "Stop bath", "Chemical reactions", "Happy accidents"] },
 
     { id: "studio", label: "The Studio",
-      gloss: "Controlling the light, the background and the pose. You build the picture instead of finding it.",
-      say: ["{S} in the studio", "Arranging {s}", "Constructing {s}"], verbs: ["Staging", "Arranging", "Lighting", "Adjusting", "Judging", "Controlling"], short: "Studio",
+      gloss: "Controlling the light, the background and the pose. You build the picture instead of finding it.", verbs: ["Staging", "Arranging", "Lighting", "Adjusting", "Judging", "Controlling"], short: "Studio",
       titles: ["Against a white wall", "Hold still", "Set pieces", "On the table", "Backdrop", "Reflectors", "Flash light", "Tethered", "Controlled chaos", "Dressing up", "The eyes", "High lights, low lights", "Raising the tripod", "Look this way"] },
 
     { id: "montage", label: "Montage and collage",
-      gloss: "Cutting, layering and combining images until they say more than the sum of their parts.",
-      say: ["Cutting up {s}", "Collages of {s}", "Rearranging {s}"], verbs: ["Cutting up", "Reassembling", "Combining", "Juxtaposing", "Swapping", "Arranging", "Experimenting with"], short: "Montage",
+      gloss: "Cutting, layering and combining images until they say more than the sum of their parts.", verbs: ["Cutting up", "Reassembling", "Combining", "Juxtaposing", "Swapping", "Arranging", "Experimenting with"], short: "Montage",
       titles: ["Cut and paste", "Spare parts", "The joins", "Pieces", "Fragments", "Laid out", "Jigsaw", "Assembly", "Scissors and glue", "More than the sum of the parts", "From here and there", "Found photos", "Re-made", "Second hand pictures", "Press cuttings", "Some old, some borrowed, some new"] },
 
     { id: "layer", label: "Layering",
-      gloss: "Multiple exposures and projection: one image laid over another, in the camera or by projecting onto walls, objects and people.",
-      say: ["{S}, layered", "{S}, double exposed", "Projecting onto {s}", "{S}, one image over another"], verbs: ["Layering", "Projecting onto", "Superimposing", "Combining", "Multiplying", "Adjusting", "Editing"], short: "Layering",
+      gloss: "Multiple exposures and projection: one image laid over another, in the camera or by projecting onto walls, objects and people.", verbs: ["Layering", "Projecting onto", "Superimposing", "Combining", "Multiplying", "Adjusting", "Editing"], short: "Layering",
       titles: ["Double exposure", "Overlay", "Ghosts", "Superimposed", "Two at once", "Projections", "Second sight", "Transparency", "Afterimage", "Seeing double", "Layer by layer"] },
 
     { id: "text", label: "Image and text",
-      gloss: "Putting words with your photographs, whether captions, found text or your own writing, and watching each change the other.",
-      say: ["{S}, in pictures and words", "Writing about {s}"], verbs: ["Writing about", "Captioning", "Naming", "Editing", "Juxtaposing", "Changing", "Affecting"], short: "Image and text",
+      gloss: "Putting words with your photographs, whether captions, found text or your own writing, and watching each change the other.", verbs: ["Writing about", "Captioning", "Naming", "Editing", "Juxtaposing", "Changing", "Affecting"], short: "Image and text",
       titles: ["Small print", "Caption required", "Some of the wrong words", "Footnotes", "In other words", "See it, say it", "This is not a pipe", "Misleading statements", "Typophoto", "One thing or another", "Photo stories", "Photopoetry"] },
 
     { id: "movement", label: "Movement",
-      gloss: "Photographing things in motion, with blur, long exposures or a sequence of frames.",
-      say: ["{S} in motion", "{S} on the move", "Movement and {s}"], verbs: ["Following", "Chasing", "Blurring", "Waiting for", "Anticipating", "Describing"], short: "Movement",
+      gloss: "Photographing things in motion, with blur, long exposures or a sequence of frames.", verbs: ["Following", "Chasing", "Blurring", "Waiting for", "Anticipating", "Describing"], short: "Movement",
       titles: ["Blur", "On the move", "Thirty seconds", "Not quite still", "Passing through", "Still moving", "Smudges", "In motion", "Gritty, grainy, blurry", "Streaks", "Light leaks", "Speed freak", "Timelapses", "Move it"] },
 
     { id: "walking", label: "Walking",
-      gloss: "Making work on foot: drifting, following a route, mapping. The walk shapes the pictures as much as the camera does.",
-      say: ["Walking and {s}", "{S}, on foot", "Wandering and {s}", "{S}, and getting lost"], verbs: ["Walking through", "Wandering through", "Mapping", "Getting lost in", "Discovering", "Becoming aware of"], short: "Walking",
+      gloss: "Making work on foot: drifting, following a route, mapping. The walk shapes the pictures as much as the camera does.", verbs: ["Walking through", "Wandering through", "Mapping", "Getting lost in", "Discovering", "Becoming aware of"], short: "Walking",
       titles: ["On foot","The long way round","Detours","Off the map","Wandering","Route planner","Footnotes","Lost and found"] },
 
     { id: "close", label: "Close-up",
-      gloss: "Getting near: details, textures and things too small to notice. Scale changes what a thing seems to be.",
-      say: ["{S}, close up", "Details of {s}", "Getting close to {s}"], verbs: ["Getting close to", "Magnifying", "Examining", "Analysing", "Observing", "Objectifying"], short: "Close-up",
+      gloss: "Getting near: details, textures and things too small to notice. Scale changes what a thing seems to be.", verbs: ["Getting close to", "Magnifying", "Examining", "Analysing", "Observing", "Objectifying"], short: "Close-up",
       titles: ["Up close", "In detail", "Closer still", "Magnified", "Grain", "The small print", "Under the lens", "Within reach", "Too close for comfort", "Fine detail", "Near enough"] },
 
     { id: "abstract", label: "Abstraction",
-      gloss: "Pattern, texture, shape and colour. What the subject is matters less than how it’s organised inside the frame.",
-      say: ["{S}, as shape and colour", "Abstracting {s}"], verbs: ["Abstracting", "Flattening", "Reducing", "Mystifying", "Obscuring", "Obfuscating", "Disrupting", "Compressing", "Framing"], short: "Abstraction",
+      gloss: "Pattern, texture, shape and colour. What the subject is matters less than how it’s organised inside the frame.", verbs: ["Abstracting", "Flattening", "Reducing", "Mystifying", "Obscuring", "Obfuscating", "Disrupting", "Compressing", "Framing"], short: "Abstraction",
       titles: ["Surfaces", "Out of shape", "Close enough", "Edges", "Out of focus", "Lining up", "Diagonals", "Shapeshifting", "Form factor", "Structures", "Parallel lines", "Colour chart", "Flattening", "Negative space", "Harmony and discord", "Tonal variations", "Flat against the window", "The view from here", "Landscapes undone", "Photographs are flat", "Apocalyptic wallpaper", "A field of non-colour", "The indecisive moment", "Inward, outward"] },
 
     { id: "self", label: "Self-portraiture and performance",
-      gloss: "Putting yourself in front of the camera, as yourself or as someone else.",
-      say: ["Self-portraits and {s}", "Performance and {s}", "Myself and {s}"], verbs: ["Performing", "Becoming", "Playing", "Displaying", "Fictionalising", "Claiming", "Projecting"], short: "Self-portrait",
+      gloss: "Putting yourself in front of the camera, as yourself or as someone else.", verbs: ["Performing", "Becoming", "Playing", "Displaying", "Fictionalising", "Claiming", "Projecting"], short: "Self-portrait",
       titles: ["Me, again", "Stand-in", "Self-timer", "Playing myself", "Me, myself and I", "Performing for the camera", "Pretending", "Dress-up", "Mirrors and windows", "Stepping out", "Who me?"] }
   ],
 
   /* Column 3: what it’s about */
   ideas: [
     { id: "intimacy", label: "Intimacy",
-      gloss: "Closeness between people, and between photographer and subject. How near can you get, and how near should you?",
-      ask: ["How close can I get to {s}?"], tail: ["and closeness", "and the distance between us"], noun: "intimacy", ways: ["consent", "trust", "closeness", "privacy", "disclosure", "exchange", "tenderness", "eye contact"],
+      gloss: "Closeness between people, and between photographer and subject. How near can you get, and how near should you?", noun: "intimacy", ways: ["consent", "trust", "closeness", "privacy", "disclosure", "exchange", "tenderness", "eye contact", "the distance between us"],
       titles: ["Too close", "Barely touching", "Arm’s length", "Tokens of affection", "Within reach", "The approach", "Permission granted", "You, me, we", "Our own thing", "Who we are now", "What we want"] },
 
     { id: "memory", label: "Memory",
-      gloss: "How photographs hold on to the past, and how they change it. Family albums, found photographs, archives.",
-      ask: ["What do photographs of {s} remember?"], tail: ["and memory", "and what gets forgotten"], noun: "memory", ways: ["memorials", "remembrance", "memorialisation", "nostalgia", "the family album", "relics", "the archive", "forgetting", "re-photographing"],
+      gloss: "How photographs hold on to the past, and how they change it. Family albums, found photographs, archives.", noun: "memory", ways: ["memorials", "remembrance", "memorialisation", "nostalgia", "the family album", "relics", "the archive", "forgetting", "re-photographing", "what gets forgotten"],
       titles: ["Half remembered", "From memory", "Forgotten lessons", "Before it had a name", "The album", "Holding on", "The desk drawer", "Sealed with a kiss", "Memento mori", "Memory box", "Time capsule", "The indecisive memento", "Shadows fixed forever"] },
 
     { id: "time", label: "Time",
-      gloss: "What a photograph does to a moment: stopping it, stretching it, or showing it passing.",
-      ask: ["Can a photograph show {s} changing?"], tail: ["and time", "and time passing"], noun: "time", ways: ["mortality", "ephemerality", "waiting", "duration", "stillness", "memento mori", "the (in)decisive moment", "ritual", "the Anthropocene"],
+      gloss: "What a photograph does to a moment: stopping it, stretching it, or showing it passing.", noun: "time", ways: ["mortality", "ephemerality", "waiting", "duration", "stillness", "memento mori", "the (in)decisive moment", "ritual", "the Anthropocene", "time passing"],
       titles: ["In the meantime", "Borrowed time", "Later than you think", "Much later", "The long exposure", "Stopwatch", "Fractions", "Still moving", "Anticipation", "Split second", "Now and then", "Clocks for seeing", "Exposure time", "Stopping time", "A parcel of time", "The delayed rays of a star", "A year’s worth of dust", "Ongoing moments", "Still going"] },
 
     { id: "place", label: "Place and belonging",
-      gloss: "Where you’re from, where you live now, and whether either feels like home.",
-      ask: ["Can {s} feel like home?"], tail: ["and belonging", "and home"], noun: "belonging", ways: ["gentrification", "displacement", "home", "migration", "roots", "community", "the local"],
+      gloss: "Where you’re from, where you live now, and whether either feels like home.", noun: "belonging", ways: ["gentrification", "displacement", "home", "migration", "roots", "community", "the local"],
       titles: ["No place for me", "Outside the house", "Home, more or less", "Where I’m from", "The far side", "Shoes in the hall", "Homecoming", "The lights are on", "Dinnertime", "Welcoming"] },
 
     { id: "identity", label: "Gender and identity",
-      gloss: "How we’re seen and how we see ourselves. Femininity, masculinity, and everything between and beyond them.",
-      ask: ["{S}: who am I?"], tail: ["and identity", "and the roles we play"], noun: "identity", ways: ["feminism", "the gaze", "masculinity", "self-image", "stereotypes", "status", "representation"],
+      gloss: "How we’re seen and how we see ourselves. Femininity, masculinity, and everything between and beyond them.", noun: "identity", ways: ["feminism", "the gaze", "masculinity", "self-image", "stereotypes", "status", "representation", "the roles we play"],
       titles: ["Playing the part", "Who’s asking?", "Little women", "Boys don’t", "Dressing up", "Trying it on for size", "Body talk", "Under my skin", "The real me", "Great expectations", "Rules of the game", "Smash the patriarchy", "Taking up space"] },
 
     { id: "body", label: "The body",
-      gloss: "Bodies as they really are: ageing, resting, working, cared for.",
-      ask: ["Where is the body in {s}?"], tail: ["and the body", "and bodies"], noun: "the body", ways: ["objectification", "care", "ageing", "labour", "performance", "rest", "touch"],
+      gloss: "Bodies as they really are: ageing, resting, working, cared for.", noun: "the body", ways: ["objectification", "care", "ageing", "labour", "performance", "rest", "touch"],
       titles: ["Bodies in time", "Resting", "Hold still", "Skin tone", "Fragile", "The tender touch", "Bedscapes", "Beauty spot", "Dog tired", "Relaxation", "Holding on"] },
 
     { id: "ecology", label: "Ecology",
-      gloss: "How people have shaped the natural world, and what’s being lost. Landscapes that were made, not found.",
-      ask: ["What will be left of {s}?"], tail: ["and what’s being lost", "and ecology"], noun: "ecology", ways: ["the Anthropocene", "extraction", "regeneration", "waste", "rewilding", "climate", "the altered landscape"],
+      gloss: "How people have shaped the natural world, and what’s being lost. Landscapes that were made, not found.", noun: "ecology", ways: ["the Anthropocene", "extraction", "regeneration", "waste", "rewilding", "climate", "the altered landscape", "what’s being lost"],
       titles: ["Unseen roads", "Soft ground", "After the flood", "Weeds", "The undertow", "Constructed landscapes", "Edgelands", "The garden", "Food for thought", "The potting shed", "Slash and burn", "The warming world", "Regeneration", "Rewilding", "Allotments"] },
 
     { id: "light", label: "Light",
-      gloss: "Light as the subject: shadows, reflections, the time of day.",
-      ask: ["What does light do to {s}?"], tail: ["in every kind of light", "and light"], noun: "light", ways: ["radiant energy", "shadow", "exposure", "darkness", "reflection", "the index", "the time of day"],
+      gloss: "Light as the subject: shadows, reflections, the time of day.", noun: "light", ways: ["radiant energy", "shadow", "exposure", "darkness", "reflection", "the index", "the time of day"],
       titles: ["Darkness, backlit", "A change in the light", "The curtain edges", "Light works", "First light", "Dusk", "Before sunrise", "Shadowplay", "Falloff", "The surface of things", "Reflected glory", "The blue hour", "Equivalents", "Aubade", "Noticing the light", "Shadow catchers", "Light travels in straight lines", "A window on the world", "Magic", "Light left on the screen", "Shadows fixed forever"] },
 
     { id: "truth", label: "Truth and fiction",
-      gloss: "Photographs look true. What happens when you stage, edit or invent?",
-      ask: ["Can a photograph of {s} lie?"], tail: ["true stories and invented ones", "and truth"], noun: "truth and fiction", ways: ["indeterminacy", "ambiguity", "evidence", "manipulation", "staging", "authenticity", "half-truths", "belief"],
+      gloss: "Photographs look true. What happens when you stage, edit or invent?", noun: "truth and fiction", ways: ["indeterminacy", "ambiguity", "evidence", "manipulation", "staging", "authenticity", "half-truths", "belief"],
       titles: ["Almost true", "Fabrications", "A version of events", "The decoy", "Some of the truth", "The grey area", "Documentary uncertainty", "Double vision", "Believable fictions", "Seeing isn’t believing", "Doubt", "Unreliable facts", "Documentary style", "Snapshot lies", "Photographs are illusions", "Photography is slippery", "Signs that don’t say what they mean"] },
 
     { id: "knowing", label: "Seeing and knowing",
-      gloss: "Photography as a way of finding things out: observation, evidence and measurement, and how much the person looking changes what is seen.",
-      ask: ["What can a photograph of {s} prove?"], tail: ["and observation", "and evidence"], noun: "observation", ways: ["observation", "analysis", "objectivity and subjectivity", "evidence", "measurement", "the scientific image", "the specimen", "chemical reactions", "the record", "classification"],
+      gloss: "Photography as a way of finding things out: observation, evidence and measurement, and how much the person looking changes what is seen.", noun: "observation", ways: ["observation", "analysis", "objectivity and subjectivity", "evidence", "measurement", "the scientific image", "the specimen", "chemical reactions", "the record", "classification"],
       titles: ["Field notes", "Observations", "Under the microscope", "Specimen", "Exhibit A", "Control", "The experiment", "Lab conditions", "Proof", "Hypothesis", "Results may vary", "Fair test", "Sample size"] },
 
     { id: "power", label: "Power and visibility",
-      gloss: "Who gets photographed, who does the photographing, and who is left out.",
-      ask: ["Who gets to photograph {s}?", "Who is missing from photographs of {s}?"], tail: ["and who gets left out", "and power"], noun: "visibility", ways: ["politics", "democracy", "protest", "surveillance", "propaganda", "status", "display", "persuasion", "social justice", "gentrification", "exchange"],
+      gloss: "Who gets photographed, who does the photographing, and who is left out.", noun: "visibility", ways: ["politics", "democracy", "protest", "surveillance", "propaganda", "status", "display", "persuasion", "social justice", "gentrification", "exchange", "who gets left out"],
       titles: ["The embargo", "Without a witness", "Who’s counting", "Out of the picture", "Permission", "Power games", "Coercion", "The other side of the fence", "Out of shot", "Unrepresented", "The polling station", "Protest shots", "Have your say", "Who holds the power?", "The cold-hearted eye", "Powerful weapon", "Balancing the scales", "Use at your peril", "Surface values"] },
 
     { id: "meaning", label: "Meaning and context",
-      gloss: "How photographs mean: what’s in them, how they’re made, and where and how they’re seen. Move a picture and its meaning moves too.",
-      ask: ["What do photographs of {s} mean?"],
-      tail: ["and meaning", "and context"], noun: "meaning",
+      gloss: "How photographs mean: what’s in them, how they’re made, and where and how they’re seen. Move a picture and its meaning moves too.", noun: "meaning",
       ways: ["content","form","context","the frame","juxtaposition","sequence","captions","display","persuasion","circulation"],
       titles: ["In context","Out of context","Reading between the lines","Second reading","Depends who’s asking","Change of scene","Messages without a code"] },
 
     { id: "unsayable", label: "The ineffable",
-      gloss: "Ineffable means too great or too strange to be put into words. Silence, absence, wonder: the feeling a photograph gives you that you can’t explain.",
-      ask: ["What can’t be said about {s}?"],
-      tail: ["and what stays unsaid", "and silence"], noun: "the unsayable",
-      ways: ["the ineffable","silence","absence","wonder","the uncanny","the unseen","the punctum","grief"],
+      gloss: "Ineffable means too great or too strange to be put into words. Silence, absence, wonder: the feeling a photograph gives you that you can’t explain.", noun: "the unsayable",
+      ways: ["the ineffable","silence","absence","wonder","the uncanny","the unseen","the punctum","grief", "what stays unsaid"],
       titles: ["Lost for words","Unspoken","Nothing to add","Speechless","The quiet part","Beyond words","Something and nothing"] }
   ],
 
   /* Stage 2 switches. Each end REPLACES the "how" half of the second line with its own "say".
      Only one of these can be on at a time, except Felt/Thought, which changes the kind of line:
      Felt turns it into a question, Thought into a short statement of what it studies. */
-  switches: [
-    { id: "snap",
-      left:  { label: "Snapshot", say: "Snapshots of {s}", titles: ["Point and shoot","Off the cuff","Snapshots"] },
-      right: { label: "Composed", say: "Carefully composed photographs of {s}", titles: ["Measured","Set square","Hold still"] } },
-    { id: "plan",
-      left:  { label: "Instinctive", say: "{S}, photographed on impulse", titles: ["Gut feeling","On a whim","Without thinking"] },
-      right: { label: "Planned", say: "{S}, photographed to a plan", titles: ["The plan","Rehearsal","Shot list"] } },
-    { id: "feel", shape: true,
-      left:  { label: "Felt", titles: ["Close to home","Tender","Feelings, mostly"] },
-      right: { label: "Thought", titles: ["Working it out","A proposition","In theory"] } },
-    { id: "medium",
-      left:  { label: "Film", say: "{S}, on film", titles: ["Thirty-six frames","Latent","Undeveloped"] },
-      right: { label: "Digital", say: "{S}, on a phone", titles: ["Camera roll","Delete later","Storage full"] } },
-    { id: "colour",
-      left:  { label: "Colour", say: "{S}, in colour", titles: ["True colours","Local colour","Off-white"] },
-      right: { label: "Black and white", say: "{S}, in black and white", titles: ["Black and white","Grey areas","Monochrome"] } }
-  ],
-
   /* Titles that could belong to almost anything */
   anything: ["A minor key", "The end of the beginning", "Not solving but moving", "What remains unsaid", "Somewhere near the middle", "The rest is guesswork", "Nearly visible", "In no particular order", "What nobody asked", "A hunch", "Five words for the sea", "Still to come", "Of no fixed shape", "The trouble with endings", "A slow turning", "Only in passing", "Afterwards", "An open secret", "Exposure", "Developing", "Negative", "Positive", "In the frame", "Point of view", "Off camera", "Wide angle", "Depth of field", "Close up", "Second look", "Taken", "Overexposed", "Grain", "Focus", "Common ground", "Making do", "Small change", "Standing room", "Holding pattern", "Second nature", "Fair weather", "Lost property", "Nothing to see here", "Make yourself at home", "Mind how you go", "Keeping up appearances", "Back to back", "For the record", "On the surface", "Taking place", "Settling in", "Plain sight", "Room to breathe", "Getting on", "Making a scene", "A perfect tangle", "Pushing the boundaries", "Life lessons", "After the taking", "This, not that", "Why this, and not that?", "Where to place the edges", "Eyes wide shut", "Running themes", "New ways of looking", "At war with the obvious", "Where does the frame fall?", "A sentence without grammar", "Messages without a code", "Smacks of trouble", "Keep going", "Less is more (more or less)", "Plenty of context for thought"],
 
-  /* First lines with a gap. n = singular noun, N = plural noun */
-  /* Ways of attending: can stand in for any method's phrase now and then */
-  attend: ["Noticing {s}", "Paying attention to {s}", "Elevating {s}", "Memorialising {s}", "Photographing {s} with respect", "Imagining {s}", "Reflecting on {s}", "Documenting {s}", "Concentrating on {s}", "Collecting {s}", "Arranging {s}"],
   /* Interrupt: one press at the end, ideally by someone else */
   /* Word tray (stage 1, mockup): lists students build their own subtitles from */
   tray: {
-    verbs: ["Noticing", "Attending to", "Finding", "Paying attention to", "Observing", "Looking at", "Looking again at", "Re-seeing", "Analysing", "Investigating", "Documenting", "Recording", "Capturing", "Collecting", "Cataloguing", "Mapping", "Following", "Revisiting", "Listening to", "Measuring", "Framing", "Staging", "Arranging", "Constructing", "Imagining", "Questioning", "Challenging", "Celebrating", "Mourning", "Elevating", "Embracing", "Playing with", "Getting close to", "Searching for", "Inventing", "Hiding", "Making", "Reconstructing", "Considering", "Returning to", "Picturing"],
-    questions: ["Why photograph …?", "Why look at …?", "What is missing from …?", "Who gets to photograph …?", "What does light do to …?", "What happens to … when no one is looking?", "When is it not OK to photograph …?", "How close can I get to …?", "Who are … for?", "What can’t be said about …?", "Are … worth a second look?", "What can … teach us about photography?", "What happens when I photograph …?", "How does photography help me to notice …?", "What can photography teach us about …?", "How does photography change my relationship to …?"],
-    descriptions: ["A study of …", "A record of …", "A journey into …", "An inside look at …", "The ethics of …", "The politics of …", "The poetry of …", "The art of …", "The role of …", "The other side of …", "The search for …", "Photographic strategies for …", "An attempt to photograph …", "Capturing the essence of …", "Wondering about …", "An analysis of …", "Peeling back the surface of …", "An engagement with …"],
+    verbs: ["Noticing", "Attending to", "Finding", "Paying attention to", "Observing", "Looking at", "Looking again at", "Re-seeing", "Analysing", "Investigating", "Documenting", "Recording", "Capturing", "Collecting", "Cataloguing", "Mapping", "Following", "Revisiting", "Listening to", "Measuring", "Framing", "Staging", "Arranging", "Constructing", "Imagining", "Questioning", "Challenging", "Celebrating", "Mourning", "Elevating", "Embracing", "Playing with", "Getting close to", "Searching for", "Inventing", "Hiding", "Making", "Reconstructing", "Considering", "Returning to", "Picturing", "Memorialising", "Reflecting on", "Concentrating on"],
+    questions: ["Why photograph …?", "Why look at …?", "What is missing from …?", "Who gets to photograph …?", "What does light do to …?", "What happens to … when no one is looking?", "When is it not OK to photograph …?", "How close can I get to …?", "Who are … for?", "What can’t be said about …?", "Are … worth a second look?", "What can … teach us about photography?", "What happens when I photograph …?", "How does photography help me to notice …?", "What can photography teach us about …?", "How does photography change my relationship to …?", "What do photographs of … remember?", "Can a photograph show … changing?", "Can … feel like home?", "Where is the body in …?", "What will be left of …?", "What can a photograph of … prove?", "Who is missing from photographs of …?", "What do photographs of … mean?"],
+    descriptions: ["A study of …", "A record of …", "A journey into …", "An inside look at …", "The ethics of …", "The politics of …", "The poetry of …", "The art of …", "The role of …", "The other side of …", "The search for …", "Photographic strategies for …", "An attempt to photograph …", "Capturing the essence of …", "Wondering about …", "An analysis of …", "Peeling back the surface of …", "An engagement with …", "A catalogue of …"],
     quotations: ["“Only five minutes every day are interesting. I want to show the rest.” Hans-Peter Feldmann", "“The camera is an instrument that teaches people how to see without a camera.” Dorothea Lange", "“I photograph to find out what something will look like photographed.” Garry Winogrand", "“A photograph is a secret about a secret.” Diane Arbus", "“To photograph is to appropriate the thing photographed.” Susan Sontag"],
     statements: ["Photographs can hurt", "Nothing is ordinary", "The camera is never neutral", "Every picture leaves something out", "Seeing isn’t believing", "Photography is theft", "Photographs start with everything", "Photographs deal in surfaces", "Photographs can’t tell stories", "Photographs organise chaos", "Photographs are commodities", "Photographs are inadequate and overwhelming"],
     borrowed: ["Terrain vague", "Convulsive beauty", "Et in Arcadia ego", "Transitional objects", "The flâneuse", "Memento mori", "The uncanny", "Edgelands", "Vernacular", "Wabi-sabi", "Are-bure-boke", "Making strange", "Mise en scène", "The sublime", "Mirrors and windows", "Happy accidents", "Mise en abyme", "Conversation piece", "Uncommon places", "The everyday", "Stupidly there", "What things look like photographed", "New facts", "Pictures within pictures", "The grey area", "Documentary uncertainty", "The poetic image", "The ethics of looking", "Paying attention", "Slowing down", "Personal effects", "Clocks for seeing", "The adventure of photography", "Objects and things"],
@@ -292,5 +230,4 @@ window.WHERE = {
     /* Quizzical: suggestions in the spirit of Oblique Strategies */
     quizzical: ["Start with the edges.", "Get too close.", "Do you need the viewfinder?", "Take some dice.", "Start at the end.", "Go back to your second idea.", "Make the mistake on purpose.", "Photograph what’s behind you.", "Only after dark.", "Within a hundred steps of home.", "Through a window.", "Only what’s left behind.", "What would you do if nobody would ever see it?", "Leave out the obvious.", "Make it smaller.", "Wait longer than is comfortable.", "One roll of film. No more.", "Turn round.", "What did you nearly photograph?", "What happens to the quality of your looking when you have your camera with you?", "How does a camera change your seeing?"]
   },
-  gaps: ["The last {n}","{N}, again","Without the {n}","The same {n}","The other {n}","Another {n}"]
 };

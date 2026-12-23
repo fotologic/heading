@@ -145,35 +145,8 @@ input[type=text], textarea { font: inherit; font-size: 15px; padding: 9px 12px; 
 .ctest { margin-top: 14px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 17px; color: var(--soft); }
 .cacts { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; align-items: center; }
 @media (max-width: 860px) { .results.build { grid-template-columns: 1fr; } .composer { position: static; } }
-.pair { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 18px 18px 12px; display: flex; flex-direction: column; animation: up 320ms cubic-bezier(.2,.8,.2,1) both; }
-.pair .t { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 28px; line-height: 1.1; }
-.pair .s { margin-top: 6px; color: var(--soft); font-size: 14.5px; }
-.pair .acts { margin-top: auto; padding-top: 12px; display: flex; justify-content: space-between; gap: 10px; }
-.pair.kept { border-color: var(--pink); box-shadow: inset 0 0 0 1px var(--pink); }
-@keyframes up { from { opacity: 0; transform: translateY(6px); } }
-@media (prefers-reduced-motion: reduce) { .pair { animation: none; } }
 
 /* Stage 2 */
-.bench { margin-top: 22px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 26px 26px 20px; }
-.edit-t, .edit-s { outline: none; border-radius: 6px; padding: 2px 6px; margin: 0 -6px; }
-.edit-t:hover, .edit-s:hover { background: var(--bg); }
-.edit-t:focus, .edit-s:focus { background: var(--pink-soft); }
-.edit-t { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(34px, 5vw, 54px); line-height: 1.05; }
-.edit-s { margin-top: 10px; font-size: 18px; color: var(--soft); }
-.benchnote { margin-top: 12px; font-size: 12.5px; color: var(--muted); }
-.swaps { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
-.switches { margin-top: 22px; display: grid; gap: 10px; }
-.switches h3 { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; }
-.sw { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; max-width: 560px; }
-.sw .l { text-align: right; font-weight: 600; font-size: 14px; }
-.sw .r { font-weight: 600; font-size: 14px; }
-.seg { display: flex; background: var(--bg); border: 1px solid var(--border); border-radius: 999px; padding: 3px; }
-.seg button { border: 0; background: none; width: 34px; height: 24px; border-radius: 999px; position: relative; }
-.seg button::after { content: ''; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: #cfc9c0; }
-.seg button[aria-pressed="true"] { background: var(--pink); }
-.seg button[aria-pressed="true"]::after { background: #fff; }
-.sw.active .l, .sw.active .r { color: var(--muted); }
-.sw.left .l, .sw.right .r { color: var(--pink); }
 .empty-bench { margin-top: 22px; color: var(--muted); }
 
 /* Stage 3 */
@@ -213,7 +186,6 @@ footer a { color: var(--pink); text-decoration: none; }
   .cols, .decide { grid-template-columns: 1fr; }
   .wrap { padding: 18px 14px 30px; }
   .steps button { padding: 6px 9px; font-size: 13px; }
-  .bench { padding: 20px 16px 16px; }
 }
 
 /* The one-page sheet: shown on screen first, then printed or saved as PDF */
@@ -272,7 +244,7 @@ footer a { color: var(--pink); text-decoration: none; }
     <div class="introrow">
       <div class="introtext">
         <p class="lead">Choose from each column, or leave it to chance. Heading gives you a few plain lines to start from. Change them one word at a time until something makes you laugh or makes you curious, then ask what you’d photograph first. Some of what you make will be daft. That’s often the way in.</p>
-        <p class="introlinks"><a href="about.html">Why play with words? About Heading</a><span class="sep" aria-hidden="true">·</span><button type="button" class="textlink" id="openGallery">Or start from a photograph</button></p>
+        <p class="introlinks"><a href="about.html">Why play with words? About Heading</a><span class="sep" aria-hidden="true">·</span><button type="button" class="textlink" id="openGallery">Or begin with a photograph</button></p>
       </div>
       <svg class="homecompass" viewBox="0 0 120 120" aria-hidden="true">
         <rect x="6" y="6" width="108" height="108" rx="6" fill="#fff" stroke="#3A3A40" stroke-width="3"/>
@@ -287,7 +259,7 @@ footer a { color: var(--pink); text-decoration: none; }
     </div>
     <section class="gallery" id="gallery" hidden>
       <div class="gal-head">
-        <h2>Start from a photograph</h2>
+        <h2>Begin with a photograph</h2>
         <button type="button" class="textlink" id="closeGallery">Back to the columns</button>
       </div>
       <p class="gal-lead">These were made by students a few years ahead of you. Choose one or two that hold your attention. Look for a while before you read anything about them.</p>
@@ -301,14 +273,29 @@ footer a { color: var(--pink); text-decoration: none; }
       <button class="btn primary" type="button" id="go">Show me some words</button>
       <button class="btn" type="button" id="surprise">Surprise me</button>
     </div>
-    <p class="chosen" id="chosen" hidden></p>
-    <div class="results" id="results" aria-live="polite"></div>
   </section>
 
   <!-- 2 WORK ON IT -->
   <section class="stage" id="stage2">
-    <p class="lead">Push the title around. Swap one half and keep the other, try the switches, or click into either line and rewrite it yourself. Keep any version you like.</p>
-    <div id="benchWrap"></div>
+    <div class="introrow">
+      <div class="introtext">
+        <p class="lead">Change your lines one word at a time. Tap an underlined word to swap it, use a whole line, or type your own. Keep any version you like, then take the best on to Decide.</p>
+        <p class="chosen" id="chosen" hidden></p>
+        <p class="introlinks"><button type="button" class="textlink" id="dealAgain">Deal again</button><span class="sep" aria-hidden="true">·</span><button type="button" class="textlink" data-step="1">Back to the columns</button></p>
+      </div>
+      <svg class="homecompass" viewBox="0 0 120 120" aria-hidden="true">
+        <rect x="6" y="6" width="108" height="108" rx="6" fill="#fff" stroke="#3A3A40" stroke-width="3"/>
+        <circle cx="60" cy="52" r="30" fill="none" stroke="#3A3A40" stroke-width="3"/>
+        <g class="needle">
+          <path d="M60 26 L67 52 L53 52 Z" fill="#D02070" stroke="#3A3A40" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M60 78 L67 52 L53 52 Z" fill="#F7DEDE" stroke="#3A3A40" stroke-width="2.2" stroke-linejoin="round"/>
+        </g>
+        <circle cx="60" cy="52" r="3" fill="#3A3A40"/>
+        <rect x="24" y="92" width="72" height="8" rx="4" fill="#3A3A40"/>
+      </svg>
+    </div>
+    <p class="empty-bench" id="noWords" hidden>No words yet. Go back to <button class="link" type="button" data-step="1">Find</button>, choose from the columns or begin with a photograph, then press “Show me some words”.</p>
+    <div class="results" id="results" aria-live="polite"></div>
   </section>
 
   <!-- 3 DECIDE -->
@@ -368,7 +355,6 @@ footer a { color: var(--pink); text-decoration: none; }
   var STORE = 'where-does-this-point';
 
   var state = { step: 1, pick: { subjects: [], methods: [], ideas: [] }, kept: [], bench: null, mine: {} };
-  var lastSeen = [], current = [];
 
   /* Saved on this device: what was kept, and the answers in stage 3 */
   function save() { try { localStorage.setItem(STORE, JSON.stringify({ kept: state.kept, mine: state.mine })); } catch (e) {} }
@@ -379,7 +365,6 @@ footer a { color: var(--pink); text-decoration: none; }
   function rand(a) { return a[Math.floor(Math.random() * a.length)]; }
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-  function weighted(list) { var tot = 0; list.forEach(function (x) { tot += x[1]; }); var r = Math.random() * tot; for (var i = 0; i < list.length; i++) { r -= list[i][1]; if (r < 0) return list[i][0]; } return list[0][0]; }
   function find(key, id) { return W[key].filter(function (e) { return e.id === id; })[0]; }
 
   /* ---------- Steps ---------- */
@@ -387,7 +372,7 @@ footer a { color: var(--pink); text-decoration: none; }
     state.step = n;
     [1, 2, 3].forEach(function (i) { $('stage' + i).classList.toggle('on', i === n); });
     document.querySelectorAll('.steps button').forEach(function (b) { b.setAttribute('aria-current', +b.dataset.step === n ? 'step' : 'false'); });
-    if (n === 2) drawBench();
+    if (n === 2) { $('noWords').hidden = !!seeds.length; }
     if (n === 3) drawDecide();
     window.scrollTo(0, 0);
   }
@@ -421,62 +406,6 @@ footer a { color: var(--pink); text-decoration: none; }
     var again = document.querySelector('.chip[data-col="' + key + '"][data-id="' + id + '"]'); if (again) again.focus();
   }
 
-  /* ---------- Words ---------- */
-  function ownWord() { return ''; }
-  function sayOf(meth, s) {
-    var pool = (W.attend && Math.random() < 0.3) ? W.attend : meth.say;
-    /* avoid "People and bins and recycling": skip 'X and {s}' phrases when the reading already has an "and" */
-    if (/ and /.test(s)) { var ok = pool.filter(function (t) { return !/ and \{s\}/.test(t); }); if (!ok.length) ok = W.attend.filter(function (t) { return !/ and \{s\}/.test(t); }); pool = ok; }
-    return rand(pool).replace('{S}', cap(s)).replace('{s}', s);
-  }
-
-  function firstLine(c) {
-    var src = weighted([['subj', 3], ['meth', 3], ['idea', 3], ['any', 2]]);
-    if (src === 'gap') { var n = rand(c.subj.nouns); return cap(rand(W.gaps).replace('{n}', n[0]).replace('{N}', n[1])); }
-    if (src === 'subj') return rand(c.subj.titles);
-    if (src === 'meth') return rand(c.meth.titles);
-    if (src === 'idea') return rand(c.idea.titles);
-    return rand(W.anything);
-  }
-
-  /* The second line, before any switches are added */
-  /* Keeps second lines short: anything over MAXW words falls back to the method's phrase, then to plain "Photographing ..." */
-  var MAXW = 10;
-  function wc(x) { return x.split(/\s+/).filter(Boolean).length; }
-  function baseLine(shape, c, labels) {
-    var line = baseLine0(shape, c, labels);
-    if (wc(line) <= MAXW) return line;
-    var s = c.s || readOf(c.subj);
-    for (var n = 0; n < 6; n++) { line = sayOf(c.meth, s) + '.'; if (wc(line) <= MAXW) return line; }
-    return 'Photographing ' + s + '.';
-  }
-  function baseLine0(shape, c, labels) {
-    var s = c.s || readOf(c.subj);
-    var say = sayOf(c.meth, s);
-    var tail = rand(c.idea.tail);
-    if (shape === 'classic' && / and |between/.test(s)) shape = 'method+idea';
-    if (shape === 'classic' && /^(what|how|where|who|why|when) /i.test(s)) shape = 'method';
-    if (shape === 'method+idea' && (say.indexOf(',') >= 0 || / and /.test(say))) return say + '.';
-    if (shape === 'method+idea') return say + (/^(and|in) /.test(tail) ? ', ' : ': ') + tail + '.';
-    if (shape === 'ask') return cap(rand(c.idea.ask).replace('{S}', cap(s)).replace('{s}', s));
-    if (shape === 'method') return say + '.';
-    if (shape === 'list') return [c.subj.label, c.meth.short, c.idea.label].join(' | ');
-    if (shape === 'classic') {
-      var pn = (c.subj.think && !picsActive() && Math.random() < 0.4) ? rand(c.subj.think) : (c.noun || nounOf(c.idea));
-      if (/ and /.test(pn)) return cap(s) + ': ' + pn + '.';
-      return cap(s) + ' and ' + pn + '.';
-    }
-    return cap(s) + '. ' + cap(c.noun || nounOf(c.idea)) + ', mostly.';
-  }
-
-  /* Adds the switch clauses to a second line */
-  function withClauses(base, clauses) {
-    if (!clauses.length) return base;
-    if (/\|/.test(base)) return base + ' | ' + clauses.map(cap).join(' | ');
-    var end = /[?]$/.test(base) ? '?' : '.';
-    return base.replace(/[.?!]+$/, '') + ', ' + clauses.join(', ') + end;
-  }
-
   function labelsFor(chosen) {
     return COLS.map(function (c) {
       var list = chosen[c.key];
@@ -484,39 +413,29 @@ footer a { color: var(--pink); text-decoration: none; }
     });
   }
 
-  /* One combination of choices: picks one from each column (or chance) */
-  function nounOf(idea) { return rand([idea.noun].concat(idea.ways || [])); }
-  function readOf(subj) { return Array.isArray(subj.s) ? rand(subj.s) : subj.s; }
   /* When the choices came from photographs, the titles lean on what's in those photographs */
   var fromPics = null;
   function picsActive() { return fromPics && fromPics.key === JSON.stringify(state.pick) ? fromPics : null; }
-  function combo(chosen) {
-    var subj = rand(chosen.subjects);
-    var idea = rand(chosen.ideas);
-    var fp = picsActive();
-    var s = fp && Math.random() < 0.75 ? rand(fp.s) : readOf(subj);
-    var noun = fp && Math.random() < 0.6 ? rand(fp.ideas) : nounOf(idea);
-    return { subj: subj, meth: rand(chosen.methods), idea: idea, s: s, noun: noun };
-  }
-
-  /* ---------- Stage 1: titles ---------- */
+  /* ---------- Dealing ---------- */
   /* The compass needle swings and settles at a new angle each time words are dealt */
   var needleAt = 18;
   /* A smaller twitch when a word is chosen from the columns */
   function nudge() {
-    var n = $('homeNeedle'); if (!n || !n.getBoundingClientRect().width) return;
-    if (!n.animate || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    var n = $('homeNeedle'); if (!n || !n.getBoundingClientRect().width || !n.animate) return;
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var a = needleAt, next = Math.max(6, Math.min(34, a + (Math.random() < .5 ? -1 : 1) * (3 + Math.round(Math.random() * 4)))); needleAt = next;
     n.animate([a, a + (next - a) * 2.2, a + (next - a) * 0.6, next].map(function (v) { return { transform: 'rotate(' + v + 'deg)' }; }),
       { duration: 800, easing: 'ease-out', fill: 'forwards' });
   }
   function wobble() {
-    var n = $('homeNeedle'); if (!n || !n.getBoundingClientRect().width) return;
+    var ns = [].slice.call(document.querySelectorAll('.homecompass .needle'));
     var next; do { next = 6 + Math.round(Math.random() * 28); } while (Math.abs(next - needleAt) < 6);
     var a = needleAt, d = next - a; needleAt = next;
-    if (!n.animate || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { n.style.transform = 'rotate(' + next + 'deg)'; return; }
-    n.animate([a, a + d * 1.5 + 9, a + d * 0.55 - 7, a + d * 1.18 + 3, a + d * 0.9 - 1.5, next].map(function (v) { return { transform: 'rotate(' + v + 'deg)' }; }),
-      { duration: 1500, easing: 'cubic-bezier(.3,.6,.3,1)', fill: 'forwards' });
+    ns.forEach(function (n) {
+      if (!n.animate || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { n.style.transform = 'rotate(' + next + 'deg)'; return; }
+      n.animate([a, a + d * 1.5 + 9, a + d * 0.55 - 7, a + d * 1.18 + 3, a + d * 0.9 - 1.5, next].map(function (v) { return { transform: 'rotate(' + v + 'deg)' }; }),
+        { duration: 1500, easing: 'cubic-bezier(.3,.6,.3,1)', fill: 'forwards' });
+    });
   }
   function generate(allRandom) {
     wobble();
@@ -534,12 +453,11 @@ footer a { color: var(--pink); text-decoration: none; }
     }).join(', ') + (word ? ', and the word <b>' + esc(word.toLowerCase()) + '</b>' : '') + ':';
 
     dealSeeds(chosen, fp);
-    $('go').textContent = 'Deal again';
-    if (window.innerWidth < 860) $('chosen').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    go(2);
   }
 
 
-  /* ---------- Stage 1: seeds, changed one brick at a time ---------- */
+  /* ---------- Stage 2: seeds, changed one brick at a time ---------- */
   var seeds = [], pools = {}, openBrick = null, seedCtx = null;
   var QFRAMES = ['Why photograph …?', 'Why look at …?', 'What is missing from …?', 'Who gets to photograph …?', 'What does light do to …?', 'What happens to … when no one is looking?'];
   var DFRAMES = ['An exploration of …', 'A study of …', 'A record of …', 'A journey into …', 'The ethics of …', 'The politics of …', 'The poetry of …', 'The art of …'];
@@ -571,7 +489,10 @@ footer a { color: var(--pink); text-decoration: none; }
     openBrick = null;
     seedCtx = { ids: { subj: S[0].id, meth: M[0].id, idea: I[0].id }, labels: labelsFor(chosen) };
     var bor = shuffle(T.borrowed || []).slice(0, 5);
-    var titles = shuffle(uniqA([].concat.apply([], S.concat(M, I).map(function (e) { return e.titles || []; }))).filter(function (x) { return bor.indexOf(x) < 0; })).slice(0, 8);
+    var titles = shuffle(uniqA([].concat.apply([], S.concat(M, I).map(function (e) { return e.titles || []; }))).filter(function (x) { return bor.indexOf(x) < 0; })).slice(0, 7);
+    /* plus one from the titles that suit anything */
+    var any = shuffle((W.anything || []).filter(function (x) { return titles.indexOf(x) < 0; }))[0]; if (any) titles.push(any);
+    titles = shuffle(titles);
     var keepT = $('cT') ? $('cT').textContent : '', keepS = $('cS') ? $('cS').textContent : '';
     $('results').className = 'results build';
     $('results').innerHTML =
@@ -584,7 +505,7 @@ footer a { color: var(--pink); text-decoration: none; }
       '<div class="cline"><label for="cT">Title</label><div id="cT" contenteditable="true" spellcheck="true" role="textbox" data-ph="Tap a title, or type"></div></div>' +
       '<div class="cline"><label for="cS">Subtitle</label><div id="cS" contenteditable="true" spellcheck="true" role="textbox" data-ph="Use a seed, or type. Optional"></div></div>' +
       '<p class="ctest">Now take it seriously for a minute: what’s the first photograph you’d make?</p>' +
-      '<div class="cacts"><button class="btn primary small" type="button" id="cKeep">Keep</button><button class="btn small" type="button" id="cSwap" title="Swap title and subtitle">⇅ Swap</button><button class="btn small" type="button" id="cWork">Work on this →</button><button class="link" type="button" id="cClear">Clear</button><span class="note" id="cMsg"></span></div></div>';
+      '<div class="cacts"><button class="btn primary small" type="button" id="cKeep">Keep</button><button class="btn small" type="button" id="cSwap" title="Swap title and subtitle">⇅ Swap</button><button class="btn small" type="button" id="cWork">On to decide →</button><button class="link" type="button" id="cClear">Clear</button><span class="note" id="cMsg"></span></div></div>';
     $('cT').textContent = keepT; $('cS').textContent = keepS;
     drawSeeds();
   }
@@ -646,86 +567,6 @@ footer a { color: var(--pink); text-decoration: none; }
     save(); drawCount();
   }
 
-  /* ---------- Stage 2: work on it ---------- */
-  function comboOf(p) { var subj = find('subjects', p.ids.subj); return { subj: subj, meth: find('methods', p.ids.meth), idea: find('ideas', p.ids.idea), s: p.read || readOf(subj), noun: p.noun }; }
-  function activeEnds(p) {
-    return W.switches.map(function (sw) { var v = p.sw[sw.id]; return v ? { sw: sw, end: sw[v] } : null; }).filter(Boolean);
-  }
-  function rebuildSecond(p, fresh) {
-    var c = comboOf(p), s = c.s;
-    var how = W.switches.filter(function (sw) { return !sw.shape && p.sw[sw.id]; })[0];
-    var feel = W.switches.filter(function (sw) { return sw.shape && p.sw[sw.id]; })[0];
-    if (fresh || !p.tail) { p.tail = rand(c.idea.tail); p.ask = rand(c.idea.ask).replace(/^Can \{s\}/, 'Can they').replace(/^\{S\}: who am I\?$/, 'Who am I here?').replace('{s}', 'them'); p.plainSay = sayOf(c.meth, s); }
-    if (!how && !feel) {
-      if (fresh || !p.origS) { p.origS = fresh ? baseLine(p.shape, c, p.labels) : (p.origS || p.s); }
-      p.s = p.origS; return;
-    }
-    var say = how ? how[p.sw[how.id]].say.replace('{S}', cap(s)).replace('{s}', s) : p.plainSay;
-    var mode = feel ? p.sw[feel.id] : '';
-    if (mode === 'left') p.s = say + '. ' + cap(p.ask);
-    else if (mode === 'right') p.s = say + ': a study of ' + (c.noun || c.idea.noun) + '.';
-    else p.s = say + (/^(and|in) /.test(p.tail) ? ', ' : ': ') + p.tail + '.';
-  }
-  function newFirst(p) {
-    var c = comboOf(p), ends = activeEnds(p), t, n = 0;
-    do {
-      if (ends.length && Math.random() < 0.4) t = rand(rand(ends).end.titles);
-      else t = firstLine(c);
-    } while (t === p.t && n++ < 20);
-    p.t = t;
-  }
-  function drawBench() {
-    var p = state.bench;
-    if (!p) {
-      $('benchWrap').innerHTML = '<p class="empty-bench">Nothing to work on yet. Go back to <button class="link" type="button" data-step="1">Find</button> and choose “Work on this” under a title you like.</p>';
-      return;
-    }
-    $('benchWrap').innerHTML =
-      '<div class="bench">' +
-        '<div class="edit-t" id="benchT" contenteditable="true" spellcheck="true" role="textbox" aria-label="Title">' + esc(p.t) + '</div>' +
-        '<div class="edit-s" id="benchS" contenteditable="true" spellcheck="true" role="textbox" aria-label="Subtitle">' + esc(p.s) + '</div>' +
-        '<p class="benchnote">Click into either line to change the words yourself.</p>' +
-        '<div class="swaps">' +
-          '<button class="btn small" type="button" id="swapT">Another first line</button>' +
-          '<button class="btn small" type="button" id="swapS">Another second line</button>' +
-        '</div>' +
-        '<div class="switches"><h3>Push it one way or the other</h3><p class="benchnote" style="margin-top:0">Each switch changes the second line. Felt and Thought can go with one other switch.</p>' +
-        W.switches.map(function (sw) {
-          var v = p.sw[sw.id] || '';
-          return '<div class="sw ' + (v ? 'active ' + v : '') + '"><span class="l">' + esc(sw.left.label) + '</span>' +
-            '<span class="seg" role="group" aria-label="' + esc(sw.left.label + ' or ' + sw.right.label) + '">' +
-            ['left', '', 'right'].map(function (pos) {
-              var name = pos === 'left' ? sw.left.label : pos === 'right' ? sw.right.label : 'Either';
-              return '<button type="button" data-sw="' + sw.id + '" data-pos="' + pos + '" aria-pressed="' + (v === pos) + '" aria-label="' + esc(name) + '" title="' + esc(name) + '"></button>';
-            }).join('') +
-            '</span><span class="r">' + esc(sw.right.label) + '</span></div>';
-        }).join('') + '</div>' +
-        '<div class="actions">' +
-          '<button class="btn primary" type="button" id="benchKeep">' + (isKept(p) ? 'Kept' : 'Keep this version') + '</button>' +
-          '<button class="btn" type="button" data-step="1">Back to more titles</button>' +
-          '<button class="btn" type="button" data-step="3">On to decide</button>' +
-        '</div>' +
-      '</div>';
-    $('benchT').addEventListener('input', function () { p.t = this.textContent.trim(); refreshKeep(); });
-    $('benchS').addEventListener('input', function () {
-      p.s = this.textContent.trim(); p.origS = p.s; p.sw = {}; p.read = subjectIn(p.s) || subjectIn(p.t) || p.read; refreshSwitches(); refreshKeep();
-    });
-  }
-  function refreshKeep() { var b = $('benchKeep'); if (b) b.textContent = isKept(state.bench) ? 'Kept' : 'Keep this version'; }
-  function refreshSwitches() {
-    var p = state.bench;
-    document.querySelectorAll('.sw').forEach(function (row, i) {
-      var sw = W.switches[i], v = p.sw[sw.id] || '';
-      row.className = 'sw ' + (v ? 'active ' + v : '');
-      row.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.pos === v); });
-    });
-  }
-  function showBench() {
-    var p = state.bench;
-    $('benchT').textContent = p.t; $('benchS').textContent = p.s;
-    refreshSwitches(); refreshKeep();
-  }
-
   /* ---------- Stage 3: decide ---------- */
   function drawDecide() {
     $('keptList').innerHTML = state.kept.length ? state.kept.map(function (k, i) {
@@ -734,7 +575,7 @@ footer a { color: var(--pink); text-decoration: none; }
         '<button class="link" type="button" data-rework="' + i + '">Work on it again</button>' +
         '<button class="link" type="button" data-drop="' + i + '">Remove</button></div></li>';
     }).join('') : '<li class="ks">Nothing kept yet. Press Keep under any title you like.</li>';
-    /* Arriving with nothing written yet: start from the heading on the bench, or the last one kept */
+    /* Arriving with nothing written yet: start from the heading last taken on to Decide, or the last one kept */
     if (!(state.mine.myTitle || '').trim() && !(state.mine.mySub || '').trim()) {
       var from = state.bench || state.kept[state.kept.length - 1];
       if (from) { state.mine.myTitle = from.t === 'Untitled, for now' ? '' : from.t; state.mine.mySub = from.s || ''; save(); }
@@ -752,38 +593,12 @@ footer a { color: var(--pink); text-decoration: none; }
   }
 
   /* ---------- Interrupt ---------- */
-  var STOP = 'a an the of and or but in on at to for with from by as into onto among through over under about between my our your their his her its me we you they i it this that these those is are was be been what how where who why when which there here not no just only very more most some any every all one two own same other again still now then'.split(' ');
-  function lc(x) { return x.charAt(0).toLowerCase() + x.slice(1); }
-  function matchCase(old, neu) { return /^[A-Z]/.test(old) ? cap(neu) : neu; }
-  var NOUNISH = 'the a an my our your their his her its every each of in on at among through and with from without about this that these those some no another'.split(' ');
-  var VERBISH = 'like feel feels look looks make makes belong belongs seem seems become becomes keep keeps take takes leave leaves want wants know knows think thinks find finds tell tells mean means turn turns live lives does have has will would could should might'.split(' ');
-  /* Words that are probably the head of a noun phrase: not followed by another content word, and not straight after I/we/they/to */
-  function swapWords(text) {
-    var toks = text.match(/[A-Za-z\u00C0-\u024F'\u2019-]+|[^A-Za-z\u00C0-\u024F'\u2019-]+/g) || [], out = [];
-    function isW(x) { return x && /[A-Za-z]/.test(x); }
-    function content(w) { var l = w.toLowerCase(); return l.length > 3 && STOP.indexOf(l) < 0 && VERBISH.indexOf(l) < 0 && !/ing$|ly$/.test(l); }
-    for (var i = 0; i < toks.length; i++) {
-      if (!isW(toks[i]) || !content(toks[i])) continue;
-      var prev = (i >= 2 && /^\s+$/.test(toks[i - 1])) ? toks[i - 2].toLowerCase() : null;
-      var next = (i + 2 < toks.length && /^\s+$/.test(toks[i + 1])) ? toks[i + 2] : null;
-      if (next && content(next)) continue;
-      if (prev && /^(i|we|they|you|he|she|to|will|can|could|would|might|does|do)$/.test(prev)) continue;
-      if (prev && !(NOUNISH.indexOf(prev) >= 0 || content(prev) || VERBISH.indexOf(prev) >= 0)) continue;
-      out.push(toks[i]);
-    }
-    return out;
-  }
-  function contentWords(text) {
-    return (text.match(/[A-Za-zÀ-ɏ'’-]+/g) || []).filter(function (w) {
-      var l = w.toLowerCase().replace(/[’']s$/, ''); return l.length > 3 && STOP.indexOf(l) < 0 && !/ing$|ly$/.test(l);
-    });
-  }
   /* The thing being photographed, if a known reading appears in the title (or failing that the subtitle): "car parks" */
   function subjectIn(text) {
     var low = ' ' + text.toLowerCase().replace(/[^a-z\u00c0-\u024f' -]/g, ' ') + ' ', best = '';
     var all = [].concat.apply([], W.subjects.map(function (e) { return Array.isArray(e.s) ? e.s : [e.s]; }));
     if (window.GALLERY) GALLERY.pictures.forEach(function (p) { all = all.concat(p.s || []); });
-    all.forEach(function (r) { if (r && r.length > best.length && low.indexOf(' ' + r.toLowerCase() + ' ') >= 0) best = r; });
+    all.forEach(function (r) { if (r && !/^(what|how|where|who|why|when|which)\b/i.test(r) && r.length > best.length && low.indexOf(' ' + r.toLowerCase() + ' ') >= 0) best = r; });
     return best;
   }
   function interrupt(t, s) {
@@ -793,10 +608,6 @@ footer a { color: var(--pink); text-decoration: none; }
     var q = rand(I[kind]);
     if (kind === 'about') q = q.replace('…', subj);
     return { q: q, kind: kind, subj: subj, answer: '' };
-  }
-  function marked(text, hit) {
-    var e = esc(text), h = esc(hit); var i = hit ? e.indexOf(h) : -1;
-    return i < 0 ? e : e.slice(0, i) + '<mark>' + h + '</mark>' + e.slice(i + h.length);
   }
   function intrKind(x) { return x.kind === 'about' ? 'About ' + x.subj : x.kind === 'practical' ? 'A practical question' : 'A suggestion'; }
   function drawIntr() {
@@ -855,25 +666,17 @@ footer a { color: var(--pink); text-decoration: none; }
     if (b.id === 'cSwap') { var st = $('cT').textContent; $('cT').textContent = $('cS').textContent; $('cS').textContent = st; return; }
     if (b.id === 'cClear') { $('cT').textContent = ''; $('cS').textContent = ''; return; }
     if (b.id === 'cKeep') { var cp = composed(); if (!cp) { $('cT').focus(); return; } if (!isKept(cp)) keep(cp); $('cMsg').textContent = 'Kept'; setTimeout(function () { if ($('cMsg')) $('cMsg').textContent = ''; }, 1400); return; }
-    if (b.id === 'cWork') { var cw = composed(); if (!cw) { $('cT').focus(); return; } state.bench = cw; state.bench.origS = cw.s; go(2); return; }
-    if (b.dataset.keep) {
-      var p = current[+b.dataset.keep]; keep(p);
-      var k = isKept(p); b.textContent = k ? 'Kept' : 'Keep'; b.closest('.pair').classList.toggle('kept', k); return;
+    if (b.id === 'cWork') {
+      var cw = composed(); if (!cw) { $('cT').focus(); return; }
+      var nt = cw.t === 'Untitled, for now' ? '' : cw.t;
+      if (nt !== (state.mine.myTitle || '') || cw.s !== (state.mine.mySub || '')) { state.mine.myTitle = nt; state.mine.mySub = cw.s; delete state.mine.intr; }
+      state.bench = cw; save(); go(3); return;
     }
-    if (b.dataset.work) { state.bench = JSON.parse(JSON.stringify(current[+b.dataset.work])); state.bench.origS = state.bench.s; state.bench.sw = {}; go(2); return; }
-    if (b.dataset.sw) {
-      var bp = state.bench, which = W.switches.filter(function (sw) { return sw.id === b.dataset.sw; })[0];
-      if (!which.shape && b.dataset.pos) W.switches.forEach(function (sw) { if (!sw.shape) delete bp.sw[sw.id]; });
-      if (b.dataset.pos) bp.sw[b.dataset.sw] = b.dataset.pos; else delete bp.sw[b.dataset.sw];
-      rebuildSecond(bp, false); showBench(); return;
-    }
-    if (b.id === 'swapT') { newFirst(state.bench); showBench(); return; }
-    if (b.id === 'swapS') { var q = state.bench, c = comboOf(q), s0 = q.s, n = 0;
-      do { if (!Object.keys(q.sw).length) q.shape = Math.random() < 0.03 ? 'wry' : rand(['method+idea', 'ask', 'method', 'classic']); rebuildSecond(q, true); } while (q.s === s0 && n++ < 20);
-      showBench(); return; }
-    if (b.id === 'benchKeep') { keep(state.bench); refreshKeep(); return; }
     if (b.dataset.use) { var u = state.kept[+b.dataset.use]; state.mine.myTitle = u.t; state.mine.mySub = u.s; save(); drawDecide(); $('myTitle').focus(); return; }
-    if (b.dataset.rework) { state.bench = JSON.parse(JSON.stringify(state.kept[+b.dataset.rework])); state.bench.origS = state.bench.s; state.bench.sw = {}; go(2); return; }
+    if (b.dataset.rework) {
+      var rk = state.kept[+b.dataset.rework]; if (!seeds.length) generate(false); else go(2);
+      $('cT').textContent = rk.t === 'Untitled, for now' ? '' : rk.t; $('cS').textContent = rk.s || ''; return;
+    }
     if (b.dataset.drop) { state.kept.splice(+b.dataset.drop, 1); save(); drawCount(); drawDecide(); return; }
     if (b.id === 'intrGo') {
       var mt = (state.mine.myTitle || '').trim(), ms = (state.mine.mySub || '').trim();
@@ -921,10 +724,11 @@ footer a { color: var(--pink); text-decoration: none; }
     if (b.id === 'reset') {
       if (!window.confirm('Clear everything you’ve kept and written, and start again?')) return;
       state.kept = []; state.mine = {}; state.bench = null; state.pick = { subjects: [], methods: [], ideas: [] };
-      save(); drawCount(); drawCols(); $('results').innerHTML = ''; $('chosen').hidden = true; $('go').textContent = 'Show me some words'; go(1);
+      save(); drawCount(); drawCols(); $('results').innerHTML = ''; seeds = []; $('chosen').hidden = true; $('go').textContent = 'Show me some words'; go(1);
     }
   });
   $('go').addEventListener('click', function () { generate(false); });
+  $('dealAgain').addEventListener('click', function () { generate(false); });
   $('surprise').addEventListener('click', function () {
     /* Keeps whatever the student has chosen and surprises the rest; if all three are chosen, changes one */
     var empty = COLS.filter(function (c) { return !state.pick[c.key].length; });
