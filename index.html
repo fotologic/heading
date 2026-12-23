@@ -631,7 +631,10 @@ footer a { color: var(--pink); text-decoration: none; }
   function composed() {
     var t = ($('cT').textContent || '').trim(), s = ($('cS').textContent || '').trim();
     if (!t && !s) return null;
-    var th = seeds[0] && seeds[0].b[0].v, id = seeds[0] && seeds[0].b[2].v;
+    /* The subject is whatever thing the student's own words contain, not the first seed's */
+    var inText = [].concat.apply([], seeds.map(function (sd) { return sd.b.filter(function (x) { return x.p === 'thing'; }).map(function (x) { return x.v; }); }))
+      .filter(function (v) { return (t + ' ' + s).toLowerCase().indexOf(v.toLowerCase()) >= 0; })[0];
+    var th = subjectIn(s) || subjectIn(t) || inText || (seeds[0] && seeds[0].b[0].v), id = seeds[0] && seeds[0].b[2].v;
     return { t: t || 'Untitled, for now', s: s, base: s, shape: 'classic', ids: seedCtx.ids, read: th, noun: id, labels: seedCtx.labels, sw: {} };
   }
 
@@ -705,7 +708,7 @@ footer a { color: var(--pink); text-decoration: none; }
       '</div>';
     $('benchT').addEventListener('input', function () { p.t = this.textContent.trim(); refreshKeep(); });
     $('benchS').addEventListener('input', function () {
-      p.s = this.textContent.trim(); p.origS = p.s; p.sw = {}; refreshSwitches(); refreshKeep();
+      p.s = this.textContent.trim(); p.origS = p.s; p.sw = {}; p.read = subjectIn(p.s) || subjectIn(p.t) || p.read; refreshSwitches(); refreshKeep();
     });
   }
   function refreshKeep() { var b = $('benchKeep'); if (b) b.textContent = isKept(state.bench) ? 'Kept' : 'Keep this version'; }
