@@ -44,12 +44,12 @@ button { font: inherit; cursor: pointer; }
 .steps button[aria-current="step"] .n { background: #fff; color: var(--pink); }
 .steps .count { font-size: 11px; background: var(--pink-soft); color: var(--pink); border-radius: 999px; padding: 1px 7px; margin-left: 6px; }
 .steps button[aria-current="step"] .count { background: rgba(255,255,255,.25); color: #fff; }
-.introrow { display: flex; align-items: center; gap: 40px; margin-top: 36px; }
+.introrow { display: flex; align-items: flex-start; justify-content: space-between; gap: 40px; margin-top: 30px; }
 .introrow .lead { margin-top: 0; }
 .introlinks { margin-top: 14px; font-size: 15px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
 .introlinks a { color: var(--pink); font-weight: 700; text-underline-offset: 3px; }
 .introlinks .sep { color: var(--faint); }
-.homecompass { flex: none; width: 112px; height: 112px; }
+.homecompass { flex: none; width: 104px; height: 104px; margin-right: 4px; }
 .homecompass .needle { transform-origin: 60px 52px; transform-box: view-box; transform: rotate(18deg); }
 @media (max-width: 760px) { .homecompass, .introlinks .sep { display: none; } .introlinks { flex-direction: column; gap: 8px; } }
 .lead { color: var(--soft); max-width: 44em; margin-top: 36px; font-size: 16px; }
@@ -415,6 +415,7 @@ footer a { color: var(--pink); text-decoration: none; }
   function toggle(key, id) {
     var p = state.pick[key], i = p.indexOf(id);
     if (i >= 0) p.splice(i, 1); else { p.push(id); if (p.length > MAX) p.shift(); }
+    nudge();
     drawCols();
     var again = document.querySelector('.chip[data-col="' + key + '"][data-id="' + id + '"]'); if (again) again.focus();
   }
@@ -500,6 +501,14 @@ footer a { color: var(--pink); text-decoration: none; }
   /* ---------- Stage 1: titles ---------- */
   /* The compass needle swings and settles at a new angle each time words are dealt */
   var needleAt = 18;
+  /* A smaller twitch when a word is chosen from the columns */
+  function nudge() {
+    var n = $('homeNeedle'); if (!n || !n.getBoundingClientRect().width) return;
+    if (!n.animate || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    var a = needleAt, next = Math.max(6, Math.min(34, a + (Math.random() < .5 ? -1 : 1) * (3 + Math.round(Math.random() * 4)))); needleAt = next;
+    n.animate([a, a + (next - a) * 2.2, a + (next - a) * 0.6, next].map(function (v) { return { transform: 'rotate(' + v + 'deg)' }; }),
+      { duration: 800, easing: 'ease-out', fill: 'forwards' });
+  }
   function wobble() {
     var n = $('homeNeedle'); if (!n || !n.getBoundingClientRect().width) return;
     var next; do { next = 6 + Math.round(Math.random() * 28); } while (Math.abs(next - needleAt) < 6);
@@ -853,7 +862,7 @@ footer a { color: var(--pink); text-decoration: none; }
     if (b.dataset.dice) {
       var list = W[b.dataset.dice], next;
       do { next = rand(list).id; } while (state.pick[b.dataset.dice][0] === next && list.length > 1);
-      state.pick[b.dataset.dice] = [next]; drawCols(); return;
+      state.pick[b.dataset.dice] = [next]; drawCols(); nudge(); return;
     }
     if (b.classList.contains('brick')) { var k2 = [+b.dataset.sd, +b.dataset.bk]; openBrick = openBrick && openBrick[0] === k2[0] && openBrick[1] === k2[1] ? null : k2; drawSeeds(); return; }
     if (b.classList.contains('alt')) { seeds[+b.dataset.sd].b[+b.dataset.bk].v = b.dataset.v; drawSeeds(); return; }
