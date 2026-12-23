@@ -119,6 +119,7 @@ input[type=text], textarea { font: inherit; font-size: 15px; padding: 9px 12px; 
 .sentence { margin-top: 6px; font-size: 18px; line-height: 1.9; }
 .brick { border: 0; border-bottom: 2px solid var(--border); background: none; padding: 0 2px; font-size: 18px; color: var(--text); }
 .brick:hover { border-color: var(--pink); } .brick.on { border-color: var(--pink); color: var(--pink); }
+.altlab { margin: 10px 0 0; font-size: 12px; color: var(--muted); letter-spacing: .04em; }
 .alts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .alt { border: 1px solid var(--border); background: var(--bg); border-radius: 8px; padding: 3px 10px; font-size: 14px; }
 .alt:hover, .frag:hover { border-color: var(--pink); }
@@ -502,6 +503,12 @@ footer a { color: var(--pink); text-decoration: none; }
   var DFRAMES = ['An exploration of …', 'A study of …', 'A record of …', 'A journey into …', 'The ethics of …', 'The politics of …', 'The poetry of …', 'The art of …'];
   function low(x) { return /^(I|I’m|My)\b/.test(x) ? x : x.charAt(0).toLowerCase() + x.slice(1); }
   function uniqA(a) { return a.filter(function (x, i) { return x && a.indexOf(x) === i; }); }
+  /* Frames come from words.js (tray.questions, tray.descriptions); each needs one … for the gap.
+     The first in each list is the default seed; the rest are shuffled on each deal, since only ten show at a time. The short lists above are only a fallback. */
+  function frames(list, fallback) {
+    var ok = (list || []).filter(function (f) { return f.split('…').length === 2; });
+    var l = ok.length ? ok : fallback; return [l[0]].concat(shuffle(l.slice(1)));
+  }
   function dealSeeds(chosen, fp) {
     var T = W.tray || {}, S = chosen.subjects, M = chosen.methods, I = chosen.ideas, skip = T.ideaSkip || [], pl = T.ideaPlural || {};
     var things = uniqA([].concat.apply([], S.map(function (e) { return e.s; })));
@@ -510,14 +517,14 @@ footer a { color: var(--pink); text-decoration: none; }
     if (fp) { things = uniqA(shuffle(fp.s).concat(shuffle(things).slice(0, 6))); ideas = uniqA(shuffle(fp.ideas).concat(shuffle(ideas).slice(0, 6))); }
     else { things = shuffle(things); ideas = shuffle(ideas); }
     var mv = uniqA([].concat.apply([], M.map(function (e) { return e.verbs || []; })));
-    pools = { thing: things, idea: ideas, verb: uniqA(mv.concat(shuffle(T.verbs || []))), question: QFRAMES.slice(), desc: DFRAMES.slice() };
+    pools = { thing: things, idea: ideas, verb: uniqA(mv.concat(shuffle(T.verbs || []))), question: frames(T.questions, QFRAMES), desc: frames(T.descriptions, DFRAMES) };
     var noAnd = function (x) { return !/ and /.test(x); };
     var th = things.filter(noAnd)[0] || things[0], id = ideas.filter(noAnd)[0] || ideas[0];
     seeds = [
       { kind: 'Something and something', b: [{ p: 'thing', v: th }, ' and ', { p: 'idea', v: id }] },
       { kind: 'A verb and a thing', b: [{ p: 'verb', v: rand(['Noticing', 'Looking at', 'Documenting', 'Paying attention to']) }, ' ', { p: 'thing', v: th }] },
-      { kind: 'A question', b: [{ p: 'question', v: QFRAMES[0], wrap: true }, { p: 'thing', v: th, inside: true }] },
-      { kind: 'A description', b: [{ p: 'desc', v: DFRAMES[0], wrap: true }, { p: 'idea', v: id, inside: true }] }
+      { kind: 'A question', b: [{ p: 'question', v: pools.question[0], wrap: true }, { p: 'thing', v: th, inside: true }] },
+      { kind: 'A description', b: [{ p: 'desc', v: pools.desc[0], wrap: true }, { p: 'idea', v: id, inside: true }] }
     ];
     openBrick = null;
     seedCtx = { ids: { subj: S[0].id, meth: M[0].id, idea: I[0].id }, labels: labelsFor(chosen) };
@@ -567,7 +574,13 @@ footer a { color: var(--pink); text-decoration: none; }
       var alts = '';
       if (openBrick && openBrick[0] === si) {
         var br = s.b[openBrick[1]], pool = pools[br.p].filter(function (v) { return v !== br.v && !(si === 0 && / and /.test(v)); }).slice(0, 10);
-        alts = '<div class="alts">' + pool.map(function (v) { return '<button class="alt" type="button" data-sd="' + si + '" data-bk="' + openBrick[1] + '" data-v="' + esc(v) + '">' + esc(v) + '</button>'; }).join('') + '</div>';
+        var altB = function (v) { return '<button class="alt" type="button" data-sd="' + si + '" data-bk="' + openBrick[1] + '" data-v="' + esc(v) + '">' + esc(v) + '</button>'; };
+        alts = '<div class="alts">' + pool.map(altB).join('') + '</div>';
+        /* The verb seed's thing can also be an idea: "Celebrating the mundane" */
+        if (si === 1 && br.p === 'thing') {
+          var ip = pools.idea.filter(function (v) { return v !== br.v; }).slice(0, 8);
+          if (ip.length) alts += '<p class="altlab">Or an idea</p><div class="alts">' + ip.map(altB).join('') + '</div>';
+        }
       }
       return '<div class="seed"><div class="kind">' + s.kind + '</div><div class="sentence">' + seedHTML(s, si) + '</div>' + alts +
         '<div style="margin-top:8px"><button class="btn small" type="button" data-useseed="' + si + '">Use this line</button></div></div>';

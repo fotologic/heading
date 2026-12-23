@@ -98,77 +98,77 @@ window.WHERE = {
   methods: [
     { id: "documentary", label: "Documentary style",
       gloss: "Straight, unstaged photographs of the world as it is, made with care for form. A record that is also a picture.",
-      say: ["Documenting {s}", "{S}, as found", "A record of {s}", "{S}, straight"], verbs: ["Documenting", "Recording", "Observing"], short: "Documentary style",
+      say: ["Documenting {s}", "{S}, as found", "A record of {s}", "{S}, straight"], verbs: ["Documenting", "Recording", "Observing", "Analysing", "Noticing", "Framing"], short: "Documentary style",
       titles: ["As found", "On record", "Matter of fact", "Fly on the wall", "Field work", "Witness", "Day in, day out", "The facts of the matter", "Nothing added", "In plain view", "Straight photography"] },
 
     { id: "portrait", label: "Environmental portraiture",
       gloss: "Photographing people out in the world. The location tells us something a studio couldn’t.",
-      say: ["Portraits and {s}", "People and {s}"], verbs: ["Meeting", "Portraying", "Sitting with"], short: "Portraits in place",
+      say: ["Portraits and {s}", "People and {s}"], verbs: ["Meeting", "Portraying", "Sitting with", "Encountering", "Respecting", "Collaborating with", "Negotiating with"], short: "Portraits in place",
       titles: ["Sitters", "In their element", "Where they stand", "At home", "Off camera", "Out and about", "Encounters", "Worlding", "This way, that way", "Hands together", "No smiling", "Over there"] },
 
     { id: "typology", label: "Typologies",
       gloss: "Photographing many examples of one kind of thing in exactly the same way, then showing them together so the differences appear.",
-      say: ["A catalogue of {s}", "Collecting {s}", "Sorting {s}", "{S}, one by one"], verbs: ["Collecting", "Cataloguing", "Sorting", "Comparing"], short: "Typology",
+      say: ["A catalogue of {s}", "Collecting {s}", "Sorting {s}", "{S}, one by one"], verbs: ["Collecting", "Cataloguing", "Sorting", "Comparing", "Displaying", "Arranging"], short: "Typology",
       titles: ["Same again", "The full set", "Catalogue", "Examples", "One of each", "Collections", "Filing system", "Behind glass", "Display strategy", "Countdown", "Tally sheet", "Patterns and templates", "Repetition and pattern"] },
 
     { id: "return", label: "Time and return",
       gloss: "Going back to the same place or person again and again, and letting the photographs show what changes.",
-      say: ["Returning to {s}", "{S}, over a year", "{S}, again and again", "Going back to {s}"], verbs: ["Revisiting", "Returning to", "Repeating"], short: "Time and return",
+      say: ["Returning to {s}", "{S}, over a year", "{S}, again and again", "Going back to {s}"], verbs: ["Revisiting", "Returning to", "Repeating", "Noticing", "Waiting for"], short: "Time and return",
       titles: ["Again, again", "Every other day", "The second time", "Same time next week", "Still here", "Time after time", "Revisiting", "Déjà vu", "Come again?", "Passing time", "Always and forever", "Lost in time", "Clockwatching", "Ticking away"] },
 
     { id: "chance", label: "Chance and play",
       gloss: "Setting yourself rules or playing games and allowing them to help make the pictures. You’ll find things you couldn’t have planned.",
-      say: ["{S}, by chance", "Playing with {s}"], verbs: ["Playing with", "Gambling on", "Embracing"], short: "Chance procedures",
+      say: ["{S}, by chance", "Playing with {s}"], verbs: ["Playing with", "Gambling on", "Embracing", "Risking", "Wondering about", "Imagining", "Attempting", "Accepting"], short: "Chance procedures",
       titles: ["Heads or tails", "House rules", "Pick a card", "Left to chance", "Rules of the game", "Undecided", "A roll of the dice", "Freedom and constraint", "Unpredictable", "Viewfinders", "The cards", "Sleight of hand", "Chance-sent things", "Serendipity", "Shooting from the hip", "A cast of the dice", "Playing games, breaking the rules", "More or less", "Surprise, surprise"] },
 
     { id: "darkroom", label: "Darkroom experiments",
       gloss: "Working with light-sensitive materials and chemistry: photograms, chemigrams, enlargements and mistakes worth keeping.",
-      say: ["{S}, in the darkroom", "Photograms of {s}", "{S}, printed by hand"], verbs: ["Developing", "Printing", "Drawing with light on"], short: "Darkroom",
+      say: ["{S}, in the darkroom", "Photograms of {s}", "{S}, printed by hand"], verbs: ["Developing", "Printing", "Drawing with light on", "Dealing with", "Observing the effects of", "Experimenting with"], short: "Darkroom",
       titles: ["Safelight", "Fixed", "Contact", "Wet prints", "Under the enlarger", "Focus finding", "The cutting room", "Lights out", "Atmosphere", "Developing", "Hanging up to dry", "The right filter", "Stop bath", "Chemical reactions", "Happy accidents"] },
 
     { id: "studio", label: "The Studio",
       gloss: "Controlling the light, the background and the pose. You build the picture instead of finding it.",
-      say: ["{S} in the studio", "Arranging {s}", "Constructing {s}"], verbs: ["Staging", "Arranging", "Lighting"], short: "Studio",
+      say: ["{S} in the studio", "Arranging {s}", "Constructing {s}"], verbs: ["Staging", "Arranging", "Lighting", "Adjusting", "Judging", "Controlling"], short: "Studio",
       titles: ["Against a white wall", "Hold still", "Set pieces", "On the table", "Backdrop", "Reflectors", "Flash light", "Tethered", "Controlled chaos", "Dressing up", "The eyes", "High lights, low lights", "Raising the tripod", "Look this way"] },
 
     { id: "montage", label: "Montage and collage",
       gloss: "Cutting, layering and combining images until they say more than the sum of their parts.",
-      say: ["Cutting up {s}", "Collages of {s}", "Rearranging {s}"], verbs: ["Cutting up", "Reassembling", "Combining"], short: "Montage",
+      say: ["Cutting up {s}", "Collages of {s}", "Rearranging {s}"], verbs: ["Cutting up", "Reassembling", "Combining", "Juxtaposing", "Swapping", "Arranging", "Experimenting with"], short: "Montage",
       titles: ["Cut and paste", "Spare parts", "The joins", "Pieces", "Fragments", "Laid out", "Jigsaw", "Assembly", "Scissors and glue", "More than the sum of the parts", "From here and there", "Found photos", "Re-made", "Second hand pictures", "Press cuttings", "Some old, some borrowed, some new"] },
 
     { id: "layer", label: "Layering",
       gloss: "Multiple exposures and projection: one image laid over another, in the camera or by projecting onto walls, objects and people.",
-      say: ["{S}, layered", "{S}, double exposed", "Projecting onto {s}", "{S}, one image over another"], verbs: ["Layering", "Projecting onto", "Superimposing"], short: "Layering",
+      say: ["{S}, layered", "{S}, double exposed", "Projecting onto {s}", "{S}, one image over another"], verbs: ["Layering", "Projecting onto", "Superimposing", "Combining", "Multiplying", "Adjusting", "Editing"], short: "Layering",
       titles: ["Double exposure", "Overlay", "Ghosts", "Superimposed", "Two at once", "Projections", "Second sight", "Transparency", "Afterimage", "Seeing double", "Layer by layer"] },
 
     { id: "text", label: "Image and text",
       gloss: "Putting words with your photographs, whether captions, found text or your own writing, and watching each change the other.",
-      say: ["{S}, in pictures and words", "Writing about {s}"], verbs: ["Writing about", "Captioning", "Naming"], short: "Image and text",
+      say: ["{S}, in pictures and words", "Writing about {s}"], verbs: ["Writing about", "Captioning", "Naming", "Editing", "Juxtaposing", "Changing", "Affecting"], short: "Image and text",
       titles: ["Small print", "Caption required", "Some of the wrong words", "Footnotes", "In other words", "See it, say it", "This is not a pipe", "Misleading statements", "Typophoto", "One thing or another", "Photo stories", "Photopoetry"] },
 
     { id: "movement", label: "Movement",
       gloss: "Photographing things in motion, with blur, long exposures or a sequence of frames.",
-      say: ["{S} in motion", "{S} on the move", "Movement and {s}"], verbs: ["Following", "Chasing", "Blurring"], short: "Movement",
+      say: ["{S} in motion", "{S} on the move", "Movement and {s}"], verbs: ["Following", "Chasing", "Blurring", "Waiting for", "Anticipating", "Describing"], short: "Movement",
       titles: ["Blur", "On the move", "Thirty seconds", "Not quite still", "Passing through", "Still moving", "Smudges", "In motion", "Gritty, grainy, blurry", "Streaks", "Light leaks", "Speed freak", "Timelapses", "Move it"] },
 
     { id: "walking", label: "Walking",
       gloss: "Making work on foot: drifting, following a route, mapping. The walk shapes the pictures as much as the camera does.",
-      say: ["Walking and {s}", "{S}, on foot", "Wandering and {s}", "{S}, and getting lost"], verbs: ["Walking through", "Wandering through", "Mapping"], short: "Walking",
+      say: ["Walking and {s}", "{S}, on foot", "Wandering and {s}", "{S}, and getting lost"], verbs: ["Walking through", "Wandering through", "Mapping", "Getting lost in", "Discovering", "Becoming aware of"], short: "Walking",
       titles: ["On foot","The long way round","Detours","Off the map","Wandering","Route planner","Footnotes","Lost and found"] },
 
     { id: "close", label: "Close-up",
       gloss: "Getting near: details, textures and things too small to notice. Scale changes what a thing seems to be.",
-      say: ["{S}, close up", "Details of {s}", "Getting close to {s}"], verbs: ["Getting close to", "Magnifying", "Examining"], short: "Close-up",
+      say: ["{S}, close up", "Details of {s}", "Getting close to {s}"], verbs: ["Getting close to", "Magnifying", "Examining", "Analysing", "Observing", "Objectifying"], short: "Close-up",
       titles: ["Up close", "In detail", "Closer still", "Magnified", "Grain", "The small print", "Under the lens", "Within reach", "Too close for comfort", "Fine detail", "Near enough"] },
 
     { id: "abstract", label: "Abstraction",
       gloss: "Pattern, texture, shape and colour. What the subject is matters less than how it’s organised inside the frame.",
-      say: ["{S}, as shape and colour", "Abstracting {s}"], verbs: ["Abstracting", "Flattening", "Reducing"], short: "Abstraction",
+      say: ["{S}, as shape and colour", "Abstracting {s}"], verbs: ["Abstracting", "Flattening", "Reducing", "Mystifying", "Obscuring", "Obfuscating", "Disrupting", "Compressing", "Framing"], short: "Abstraction",
       titles: ["Surfaces", "Out of shape", "Close enough", "Edges", "Out of focus", "Lining up", "Diagonals", "Shapeshifting", "Form factor", "Structures", "Parallel lines", "Colour chart", "Flattening", "Negative space", "Harmony and discord", "Tonal variations", "Flat against the window", "The view from here", "Landscapes undone", "Photographs are flat", "Apocalyptic wallpaper", "A field of non-colour", "The indecisive moment", "Inward, outward"] },
 
     { id: "self", label: "Self-portraiture and performance",
       gloss: "Putting yourself in front of the camera, as yourself or as someone else.",
-      say: ["Self-portraits and {s}", "Performance and {s}", "Myself and {s}"], verbs: ["Performing", "Becoming", "Playing"], short: "Self-portrait",
+      say: ["Self-portraits and {s}", "Performance and {s}", "Myself and {s}"], verbs: ["Performing", "Becoming", "Playing", "Displaying", "Fictionalising", "Claiming", "Projecting"], short: "Self-portrait",
       titles: ["Me, again", "Stand-in", "Self-timer", "Playing myself", "Me, myself and I", "Performing for the camera", "Pretending", "Dress-up", "Mirrors and windows", "Stepping out", "Who me?"] }
   ],
 
@@ -274,12 +274,12 @@ window.WHERE = {
   /* Interrupt: one press at the end, ideally by someone else */
   /* Word tray (stage 1, mockup): lists students build their own subtitles from */
   tray: {
-    verbs: ["Noticing", "Attending to", "Finding", "Paying attention to", "Observing", "Looking at", "Looking again at", "Re-seeing", "Analysing", "Exploring", "Investigating", "Documenting", "Recording", "Capturing", "Collecting", "Cataloguing", "Mapping", "Following", "Revisiting", "Waiting for", "Listening to", "Measuring", "Framing", "Staging", "Arranging", "Constructing", "Imagining", "Remembering", "Questioning", "Challenging", "Celebrating", "Mourning", "Elevating", "Embracing", "Playing with", "Getting close to", "Searching for", "Inventing", "Hiding", "Making", "Reconstructing"],
-    questions: ["Why look at …?", "Why photograph …?", "When is it not OK to photograph …?", "Who gets to photograph …?", "What does light do to …?", "Can a photograph of … lie?", "How close can I get to …?", "What is missing from …?", "What happens to … when no one is looking?", "Who are … for?", "What can’t be said about …?", "Are … worth a second look?", "What can … teach us about photography?", "How much … am I willing to tolerate?", "Is it important to understand … in order to photograph it?"],
-    descriptions: ["An exploration of …", "A journey into …", "An inside look at …", "An alternative …", "A study of …", "A record of …", "The ethics of …", "The art of …", "The role of …", "The politics of …", "The poetry of …", "The other side of …", "The search for …", "Photographic strategies for …"],
+    verbs: ["Noticing", "Attending to", "Finding", "Paying attention to", "Observing", "Looking at", "Looking again at", "Re-seeing", "Analysing", "Investigating", "Documenting", "Recording", "Capturing", "Collecting", "Cataloguing", "Mapping", "Following", "Revisiting", "Listening to", "Measuring", "Framing", "Staging", "Arranging", "Constructing", "Imagining", "Questioning", "Challenging", "Celebrating", "Mourning", "Elevating", "Embracing", "Playing with", "Getting close to", "Searching for", "Inventing", "Hiding", "Making", "Reconstructing", "Considering", "Returning to", "Picturing"],
+    questions: ["Why photograph …?", "Why look at …?", "What is missing from …?", "Who gets to photograph …?", "What does light do to …?", "What happens to … when no one is looking?", "When is it not OK to photograph …?", "How close can I get to …?", "Who are … for?", "What can’t be said about …?", "Are … worth a second look?", "What can … teach us about photography?", "What happens when I photograph …?", "How does photography help me to notice …?", "What can photography teach us about …?", "How does photography change my relationship to …?"],
+    descriptions: ["A study of …", "A record of …", "A journey into …", "An inside look at …", "The ethics of …", "The politics of …", "The poetry of …", "The art of …", "The role of …", "The other side of …", "The search for …", "Photographic strategies for …", "An attempt to photograph …", "Capturing the essence of …", "Wondering about …", "An analysis of …", "Peeling back the surface of …", "An engagement with …"],
     quotations: ["“Only five minutes every day are interesting. I want to show the rest.” Hans-Peter Feldmann", "“The camera is an instrument that teaches people how to see without a camera.” Dorothea Lange", "“I photograph to find out what something will look like photographed.” Garry Winogrand", "“A photograph is a secret about a secret.” Diane Arbus", "“To photograph is to appropriate the thing photographed.” Susan Sontag"],
-    statements: ["Photographs can hurt", "Randomness is everything", "Power is a thing of the senses", "Everyone’s on a mission", "Half a step to see the world", "Nothing is ordinary", "The camera is never neutral", "Every picture leaves something out", "Seeing isn’t believing", "Pictures within pictures"],
-    borrowed: ["Terrain vague", "Convulsive beauty", "Et in Arcadia ego", "Transitional objects", "The flâneuse", "Memento mori", "Punctum", "The uncanny", "Edgelands", "Vernacular", "Wabi-sabi", "Are-bure-boke", "Camera lucida", "Making strange", "Mise en scène", "The sublime"],
+    statements: ["Photographs can hurt", "Nothing is ordinary", "The camera is never neutral", "Every picture leaves something out", "Seeing isn’t believing", "Photography is theft", "Photographs start with everything", "Photographs deal in surfaces", "Photographs can’t tell stories", "Photographs organise chaos", "Photographs are commodities", "Photographs are inadequate and overwhelming"],
+    borrowed: ["Terrain vague", "Convulsive beauty", "Et in Arcadia ego", "Transitional objects", "The flâneuse", "Memento mori", "The uncanny", "Edgelands", "Vernacular", "Wabi-sabi", "Are-bure-boke", "Making strange", "Mise en scène", "The sublime", "Mirrors and windows", "Happy accidents", "Mise en abyme", "Conversation piece", "Uncommon places", "The everyday", "Stupidly there", "What things look like photographed", "New facts", "Pictures within pictures", "The grey area", "Documentary uncertainty", "The poetic image", "The ethics of looking", "Paying attention", "Slowing down", "Personal effects", "Clocks for seeing", "The adventure of photography", "Objects and things"],
     /* Ideas the tray leaves out (verbs, clauses) and singular ideas it makes plural */
     ideaSkip: ["attending to", "noticing", "finding", "getting lost", "re-photographing", "staging", "keeping things close", "the index", "what gets kept", "who gets under-represented", "who the city is for"],
     ideaPlural: {"shadow": "shadows", "reflection": "reflections", "encounter": "encounters", "texture": "textures", "shape": "shapes", "pattern": "patterns", "trend": "trends", "tribe": "tribes", "sequence": "sequences", "the specimen": "specimens", "the selfie": "selfies", "the gift": "gifts", "intervention": "interventions", "ritual": "rituals", "memorial": "memorials"}
