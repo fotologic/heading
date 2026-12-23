@@ -109,6 +109,33 @@ input[type=text], textarea { font: inherit; font-size: 15px; padding: 9px 12px; 
 .chosen { margin-top: 28px; color: var(--muted); font-size: 14px; }
 .chosen b { color: var(--text); }
 .results { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; margin-top: 12px; }
+.aboutlink { margin-top: 10px; font-size: 14px; } .aboutlink a { color: var(--pink); font-weight: 700; }
+.results.build { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 18px; align-items: start; }
+.bpanel { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+.bpanel h3 { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; }
+.bpanel .bsub { color: var(--muted); font-size: 13.5px; margin-top: 4px; }
+.seed { margin-top: 12px; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+.seed .kind { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: var(--faint); }
+.sentence { margin-top: 6px; font-size: 18px; line-height: 1.9; }
+.brick { border: 0; border-bottom: 2px solid var(--border); background: none; padding: 0 2px; font-size: 18px; color: var(--text); }
+.brick:hover { border-color: var(--pink); } .brick.on { border-color: var(--pink); color: var(--pink); }
+.alts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.alt { border: 1px solid var(--border); background: var(--bg); border-radius: 8px; padding: 3px 10px; font-size: 14px; }
+.alt:hover, .frag:hover { border-color: var(--pink); }
+.tgroup-h { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: var(--faint); margin-top: 14px; }
+.frags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+.frag { border: 1px solid var(--border); background: var(--bg); border-radius: 8px; padding: 3px 11px; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 18px; }
+.tblock { margin-top: 22px; border-top: 1px solid var(--border); padding-top: 18px; }
+.composer { position: sticky; top: 16px; }
+.cline { margin-top: 14px; border: 1.5px solid var(--border); border-radius: 10px; padding: 10px 12px 12px; }
+.cline label { display: block; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: var(--faint); margin-bottom: 4px; }
+.cline [contenteditable] { outline: none; min-height: 1.4em; }
+.cline [contenteditable]:empty::before { content: attr(data-ph); color: #bdb8b0; }
+#cT { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 30px; line-height: 1.1; }
+#cS { font-size: 16px; color: var(--soft); }
+.ctest { margin-top: 14px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 17px; color: var(--soft); }
+.cacts { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; align-items: center; }
+@media (max-width: 860px) { .results.build { grid-template-columns: 1fr; } .composer { position: static; } }
 .pair { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 18px 18px 12px; display: flex; flex-direction: column; animation: up 320ms cubic-bezier(.2,.8,.2,1) both; }
 .pair .t { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 28px; line-height: 1.1; }
 .pair .s { margin-top: 6px; color: var(--soft); font-size: 14.5px; }
@@ -232,7 +259,8 @@ footer a { color: var(--pink); text-decoration: none; }
 
   <!-- 1 FIND -->
   <section class="stage" id="stage1">
-    <p class="lead">Select from each column, or let chance decide. Use the app to generate some possible project titles. A few words can help you get going or reflect on progress. They can also help you near the end, when you need to draw everything together. Some titles will be absurd. But look again. An odd phrase might be revealing. Keep the ones that help you get back to work.</p>
+    <p class="lead">Choose from each column, or leave it to chance. Heading gives you a few plain lines to start from. Change them one word at a time until something makes you laugh or makes you curious, then ask what you’d photograph first. Some of what you make will be daft. That’s often the way in.</p>
+    <p class="aboutlink"><a href="about.html">Why play with words? About Heading</a></p>
     <p class="frompic"><button type="button" class="textlink" id="openGallery">Or start from a photograph</button></p>
     <section class="gallery" id="gallery" hidden>
       <div class="gal-head">
@@ -247,7 +275,7 @@ footer a { color: var(--pink); text-decoration: none; }
     </section>
     <div class="cols" id="cols"></div>
     <div class="actions">
-      <button class="btn primary" type="button" id="go">Show me some titles</button>
+      <button class="btn primary" type="button" id="go">Show me some words</button>
       <button class="btn" type="button" id="surprise">Surprise me</button>
     </div>
     <p class="chosen" id="chosen" hidden></p>
@@ -288,7 +316,7 @@ footer a { color: var(--pink); text-decoration: none; }
   </section>
 
   <footer>
-    <span>A <a href="https://www.photopedagogy.com" target="_blank" rel="noopener">PhotoPedagogy</a> experiment</span>
+    <span>A <a href="https://www.photopedagogy.com" target="_blank" rel="noopener">PhotoPedagogy</a> experiment · <a href="about.html">About Heading</a></span>
     <button class="link" type="button" id="reset">Start again</button>
   </footer>
 </div>
@@ -462,29 +490,94 @@ footer a { color: var(--pink); text-decoration: none; }
       return chosen[c.key].map(function (e) { return '<b>' + esc(e.label) + '</b>'; }).join(' and ') + (auto[c.key] ? ' (chance)' : '');
     }).join(', ') + (word ? ', and the word <b>' + esc(word.toLowerCase()) + '</b>' : '') + ':';
 
-    var labels = labelsFor(chosen);
-    var shapes = shuffle(['method', 'classic', 'method+idea', 'ask', (Math.random() < 0.03 ? 'wry' : rand(['method', 'classic', 'method+idea']))]);
-    var used = {}, usedS = {}, out = [], tries = 0;
-    lastSeen.forEach(function (t) { used[t] = true; });
-    while (out.length < 5 && tries++ < 400) {
-      var c = combo(chosen);
-      var t = firstLine(c);
-      if (used[t] && tries < 250) continue;
-      var shape = shapes[out.length], s = baseLine(shape, c, labels), n = 0;
-      while (usedS[s] && n++ < 12) { shape = rand(['method+idea', 'ask', 'method']); s = baseLine(shape, c, labels); }
-      used[t] = true; usedS[s] = true;
-      out.push({ t: t, s: s, base: s, shape: shape, ids: { subj: c.subj.id, meth: c.meth.id, idea: c.idea.id }, read: c.s, noun: c.noun, labels: labels, sw: {} });
-    }
-    lastSeen = out.map(function (p) { return p.t; });
-    current = out;
-    $('results').innerHTML = out.map(function (p, i) {
-      var k = isKept(p);
-      return '<article class="pair' + (k ? ' kept' : '') + '" style="animation-delay:' + (i * 50) + 'ms"><div class="t">' + esc(p.t) + '</div><div class="s">' + esc(p.s) + '</div>' +
-        '<div class="acts"><button class="link" type="button" data-keep="' + i + '">' + (k ? 'Kept' : 'Keep') + '</button>' +
-        '<button class="link" type="button" data-work="' + i + '">Work on this →</button></div></article>';
-    }).join('');
-    $('go').textContent = 'Show me some more';
+    dealSeeds(chosen, fp);
+    $('go').textContent = 'Deal again';
     if (window.innerWidth < 860) $('chosen').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+
+  /* ---------- Stage 1: seeds, changed one brick at a time ---------- */
+  var seeds = [], pools = {}, openBrick = null, seedCtx = null;
+  var QFRAMES = ['Why photograph …?', 'Why look at …?', 'What is missing from …?', 'Who gets to photograph …?', 'What does light do to …?', 'What happens to … when no one is looking?'];
+  var DFRAMES = ['An exploration of …', 'A study of …', 'A record of …', 'A journey into …', 'The ethics of …', 'The politics of …', 'The poetry of …', 'The art of …'];
+  function low(x) { return /^(I|I’m|My)\b/.test(x) ? x : x.charAt(0).toLowerCase() + x.slice(1); }
+  function uniqA(a) { return a.filter(function (x, i) { return x && a.indexOf(x) === i; }); }
+  function dealSeeds(chosen, fp) {
+    var T = W.tray || {}, S = chosen.subjects, M = chosen.methods, I = chosen.ideas, skip = T.ideaSkip || [], pl = T.ideaPlural || {};
+    var things = uniqA([].concat.apply([], S.map(function (e) { return e.s; })));
+    var ideas = uniqA([].concat.apply([], I.map(function (e) { return [e.noun].concat(e.ways || []); })).concat([].concat.apply([], S.map(function (e) { return e.think || []; })))
+      .filter(function (x) { return skip.indexOf(x) < 0 && !/^(who|what|how|where|why) /.test(x); }).map(function (x) { return pl[x] || x; }));
+    if (fp) { things = uniqA(shuffle(fp.s).concat(shuffle(things).slice(0, 6))); ideas = uniqA(shuffle(fp.ideas).concat(shuffle(ideas).slice(0, 6))); }
+    else { things = shuffle(things); ideas = shuffle(ideas); }
+    var mv = uniqA([].concat.apply([], M.map(function (e) { return e.verbs || []; })));
+    pools = { thing: things, idea: ideas, verb: uniqA(mv.concat(shuffle(T.verbs || []))), question: QFRAMES.slice(), desc: DFRAMES.slice() };
+    var noAnd = function (x) { return !/ and /.test(x); };
+    var th = things.filter(noAnd)[0] || things[0], id = ideas.filter(noAnd)[0] || ideas[0];
+    seeds = [
+      { kind: 'Something and something', b: [{ p: 'thing', v: th }, ' and ', { p: 'idea', v: id }] },
+      { kind: 'A verb and a thing', b: [{ p: 'verb', v: rand(['Noticing', 'Looking at', 'Documenting', 'Paying attention to']) }, ' ', { p: 'thing', v: th }] },
+      { kind: 'A question', b: [{ p: 'question', v: QFRAMES[0], wrap: true }, { p: 'thing', v: th, inside: true }] },
+      { kind: 'A description', b: [{ p: 'desc', v: DFRAMES[0], wrap: true }, { p: 'idea', v: id, inside: true }] }
+    ];
+    openBrick = null;
+    seedCtx = { ids: { subj: S[0].id, meth: M[0].id, idea: I[0].id }, labels: labelsFor(chosen) };
+    var bor = shuffle(T.borrowed || []).slice(0, 5);
+    var titles = shuffle(uniqA([].concat.apply([], S.concat(M, I).map(function (e) { return e.titles || []; }))).filter(function (x) { return bor.indexOf(x) < 0; })).slice(0, 8);
+    var keepT = $('cT') ? $('cT').textContent : '', keepS = $('cS') ? $('cS').textContent : '';
+    $('results').className = 'results build';
+    $('results').innerHTML =
+      '<div class="bpanel"><h3>Seeds for a subtitle</h3><p class="bsub">Start here: four plain lines made from your choices. Tap an underlined word to swap it. Try something you wouldn’t expect.</p><div id="seedList"></div>' +
+      '<div class="tblock"><h3>Titles</h3><p class="bsub">Tap one to use it as your title.</p>' +
+      '<p class="tgroup-h">From your choices</p><div class="frags">' + titles.map(fragB).join('') + '</div>' +
+      '<p class="tgroup-h">Statements</p><div class="frags">' + shuffle(T.statements || []).slice(0, 4).map(fragB).join('') + '</div>' +
+      '<p class="tgroup-h">Borrowed terms</p><div class="frags">' + bor.map(fragB).join('') + '</div></div></div>' +
+      '<div class="bpanel composer"><h3>Your heading</h3>' +
+      '<div class="cline"><label for="cT">Title</label><div id="cT" contenteditable="true" spellcheck="true" role="textbox" data-ph="Tap a title, or type"></div></div>' +
+      '<div class="cline"><label for="cS">Subtitle</label><div id="cS" contenteditable="true" spellcheck="true" role="textbox" data-ph="Use a seed, or type"></div></div>' +
+      '<p class="ctest">Now take it seriously for a minute: what’s the first photograph you’d make?</p>' +
+      '<div class="cacts"><button class="btn primary small" type="button" id="cKeep">Keep</button><button class="btn small" type="button" id="cWork">Work on this →</button><button class="link" type="button" id="cClear">Clear</button><span class="note" id="cMsg"></span></div></div>';
+    $('cT').textContent = keepT; $('cS').textContent = keepS;
+    drawSeeds();
+  }
+  function fragB(t) { return '<button class="frag" type="button" data-title="' + esc(t) + '">' + esc(t) + '</button>'; }
+  function seedText(s) {
+    var out = '', wrap = null;
+    s.b.forEach(function (x) {
+      if (typeof x === 'string') { out += x; return; }
+      if (x.wrap) { wrap = x.v; return; }
+      if (x.inside && wrap) { out += wrap.replace('…', low(x.v)); wrap = null; return; }
+      out += out ? low(x.v) : x.v;
+    });
+    return cap(out);
+  }
+  function seedHTML(s, si) {
+    var html = '', wrap = null, wi = -1;
+    var b = function (txt, i) { var on = openBrick && openBrick[0] === si && openBrick[1] === i; return '<button class="brick' + (on ? ' on' : '') + '" type="button" data-sd="' + si + '" data-bk="' + i + '">' + esc(txt) + '</button>'; };
+    s.b.forEach(function (x, bi) {
+      if (typeof x === 'string') { html += esc(x); return; }
+      if (x.wrap) { wrap = x; wi = bi; return; }
+      if (x.inside && wrap) { var parts = wrap.v.split('…'); html += b(cap(parts[0].trim()), wi) + ' ' + b(low(x.v), bi) + esc(parts[1] || ''); wrap = null; return; }
+      html += b(html === '' ? cap(x.v) : low(x.v), bi);
+    });
+    return html;
+  }
+  function drawSeeds() {
+    var box = $('seedList'); if (!box) return;
+    box.innerHTML = seeds.map(function (s, si) {
+      var alts = '';
+      if (openBrick && openBrick[0] === si) {
+        var br = s.b[openBrick[1]], pool = pools[br.p].filter(function (v) { return v !== br.v && !(si === 0 && / and /.test(v)); }).slice(0, 10);
+        alts = '<div class="alts">' + pool.map(function (v) { return '<button class="alt" type="button" data-sd="' + si + '" data-bk="' + openBrick[1] + '" data-v="' + esc(v) + '">' + esc(v) + '</button>'; }).join('') + '</div>';
+      }
+      return '<div class="seed"><div class="kind">' + s.kind + '</div><div class="sentence">' + seedHTML(s, si) + '</div>' + alts +
+        '<div style="margin-top:8px"><button class="btn small" type="button" data-useseed="' + si + '">Use this line</button></div></div>';
+    }).join('');
+  }
+  function composed() {
+    var t = ($('cT').textContent || '').trim(), s = ($('cS').textContent || '').trim();
+    if (!t && !s) return null;
+    var th = seeds[0] && seeds[0].b[0].v, id = seeds[0] && seeds[0].b[2].v;
+    return { t: t || 'Untitled, for now', s: s, base: s, shape: 'classic', ids: seedCtx.ids, read: th, noun: id, labels: seedCtx.labels, sw: {} };
   }
 
   /* ---------- Keeping ---------- */
@@ -717,6 +810,13 @@ footer a { color: var(--pink); text-decoration: none; }
       do { next = rand(list).id; } while (state.pick[b.dataset.dice][0] === next && list.length > 1);
       state.pick[b.dataset.dice] = [next]; drawCols(); return;
     }
+    if (b.classList.contains('brick')) { var k2 = [+b.dataset.sd, +b.dataset.bk]; openBrick = openBrick && openBrick[0] === k2[0] && openBrick[1] === k2[1] ? null : k2; drawSeeds(); return; }
+    if (b.classList.contains('alt')) { seeds[+b.dataset.sd].b[+b.dataset.bk].v = b.dataset.v; drawSeeds(); return; }
+    if (b.dataset.useseed) { $('cS').textContent = seedText(seeds[+b.dataset.useseed]); return; }
+    if (b.dataset.title) { $('cT').textContent = b.dataset.title; return; }
+    if (b.id === 'cClear') { $('cT').textContent = ''; $('cS').textContent = ''; return; }
+    if (b.id === 'cKeep') { var cp = composed(); if (!cp) { $('cT').focus(); return; } if (!isKept(cp)) keep(cp); $('cMsg').textContent = 'Kept'; setTimeout(function () { if ($('cMsg')) $('cMsg').textContent = ''; }, 1400); return; }
+    if (b.id === 'cWork') { var cw = composed(); if (!cw) { $('cT').focus(); return; } state.bench = cw; state.bench.origS = cw.s; go(2); return; }
     if (b.dataset.keep) {
       var p = current[+b.dataset.keep]; keep(p);
       var k = isKept(p); b.textContent = k ? 'Kept' : 'Keep'; b.closest('.pair').classList.toggle('kept', k); return;
