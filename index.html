@@ -269,6 +269,11 @@ footer a { color: var(--pink); text-decoration: none; }
 #mapBox, #mapBox * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 
 @media print {
+  html:has(body.portraitprint) { overflow: hidden !important; }
+  body.mapping.portraitprint #mapBox { position: absolute !important; left: 0; top: 0; width: 1040px; height: 700px; transform: rotate(90deg) translateY(-100%); transform-origin: 0 0; }
+  body.mapping.portraitprint .mapstage { zoom: .62 !important; }
+}
+@media print {
   @page { size: A4; margin: 18mm; }
   body.mapping .wrap, body.mapping #sheetBox { display: none !important; }
   html:has(body.mapping), body.mapping { height: auto !important; min-height: 0 !important; overflow: visible !important; }
@@ -831,11 +836,7 @@ footer a { color: var(--pink); text-decoration: none; }
     if (b.id === 'mapAdd') { $('mapFile').click(); return; }
     if (b.id === 'mapGrow') { window.HeadingMap.grow(); return; }
     if (b.id === 'mapAgain') { window.HeadingMap.render(state.mine, state.kept, true); return; }
-    if (b.id === 'mapPrint') {
-      var ps = document.createElement('style'); ps.id = 'mapPage'; ps.textContent = '@page { size: A4 landscape !important; margin: 7mm !important; }'; document.head.appendChild(ps);
-      var done = function () { var s = $('mapPage'); if (s) s.remove(); window.removeEventListener('afterprint', done); };
-      window.addEventListener('afterprint', done); window.print(); setTimeout(done, 60000); return;
-    }
+    if (b.id === 'mapPrint') { prepMapPrint(); window.print(); return; }
     if (b.id === 'closeMap') { window.HeadingMap.stop(); $('mapBox').classList.remove('on'); document.body.classList.remove('mapping'); $('makeMap').focus(); return; }
     if (b.id === 'closeSheet') { $('sheetBox').classList.remove('on'); $('download').focus(); return; }
     if (b.id === 'copyAll') {
@@ -954,6 +955,18 @@ document.getElementById('mapFile').addEventListener('change', function () {
   var say = function (t) { document.getElementById('mapSay').textContent = t; };
   window.HeadingMap.addFiles(this.files, say); this.value = '';
 });
+</script>
+<script>
+/* Safari, and every browser on iPhone and iPad, ignores a landscape page size, so there the map is turned on its side to fit portrait paper. */
+function prepMapPrint() {
+  if (!document.body.classList.contains('mapping')) return;
+  var ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var safari = /Safari/.test(ua) && !/Chrome|Chromium|CriOS|FxiOS|Edg|OPR|Android|Firefox/.test(ua);
+  if (ios || safari) { document.body.classList.add('portraitprint'); return; }
+  if (!document.getElementById('mapPage')) { var s = document.createElement('style'); s.id = 'mapPage'; s.textContent = '@page { size: A4 landscape; margin: 7mm; }'; document.head.appendChild(s); }
+}
+window.addEventListener('beforeprint', prepMapPrint);
+window.addEventListener('afterprint', function () { document.body.classList.remove('portraitprint'); var s = document.getElementById('mapPage'); if (s) s.remove(); });
 </script>
 </body>
 </html>
