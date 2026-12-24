@@ -629,7 +629,7 @@ footer a { color: var(--pink); text-decoration: none; }
     if (kind === 'about') q = q.replace('…', subj);
     return { q: q, kind: kind, subj: subj, answer: '' };
   }
-  function intrKind(x) { return x.kind === 'about' ? 'About ' + x.subj : x.kind === 'practical' ? 'A practical question' : 'A suggestion'; }
+  function intrKind(x) { return x.kind === 'about' ? 'About ' + x.subj : x.kind === 'practical' ? 'Something practical' : 'A suggestion'; }
   function drawIntr() {
     var m = state.mine, x = m.intr && m.intr.q ? m.intr : null, box = $('intr'); if (!box) return;
     var credit = '<p class="note">An idea from <a href="https://perfectjump89.com/archive" target="_blank" rel="noopener">Will Nicholls</a>.</p>';
