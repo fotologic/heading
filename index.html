@@ -220,7 +220,9 @@ footer a { color: var(--pink); text-decoration: none; }
 #mapBox.on { display: block; }
 .mapbar { max-width: 1400px; margin: 0 auto; padding: 18px 20px 6px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; }
 .mapwm { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--pink); }
-.maphint { color: var(--muted); font-size: 13px; }
+.maphint { color: var(--muted); margin-left: auto; }
+.mapsay { max-width: 1400px; margin: 0 auto; padding: 0 20px; color: var(--pink); font-size: 13px; min-height: 0; }
+.mapsay:empty { display: none; }
 .mapacts { display: flex; flex-wrap: wrap; gap: 8px; }
 .mapwrap { max-width: 1400px; margin: 0 auto; padding: 0 10px; }
 .mapstage { position: relative; width: 1400px; height: 1040px; transform-origin: 0 0; }
@@ -242,7 +244,13 @@ footer a { color: var(--pink); text-decoration: none; }
 .mapstage .n.title .cr { font-size: 11px; color: var(--muted); margin-top: 4px; }
 .mapstage .n.photo { padding: 7px 7px 8px; background: #fff; max-width: 150px; font-size: 11px; text-align: center; }
 .mapstage .n.photo img { display: block; width: 136px; height: 136px; object-fit: cover; margin-bottom: 5px; }
-.mapstage .n.photo.ref { max-width: 124px; } .mapstage .n.photo.ref img { width: 110px; height: 110px; }
+.mapstage .n.photo.own { max-width: 150px; padding-bottom: 6px; }
+.mapstage .n.photo.own img { width: 136px; height: auto; max-height: 150px; object-fit: contain; background: #f4f1ec; }
+.mapstage .n.photo .cap { display: block; min-height: 1.3em; outline: none; color: var(--soft); font-size: 11.5px; }
+.mapstage .n.photo .cap:empty::before { content: attr(data-ph); color: #b3aca2; }
+.mapstage .n.photo .ox { position: absolute; top: 2px; right: 3px; width: 20px; height: 20px; border: none; border-radius: 50%; background: rgba(255,255,255,.85); color: var(--soft); font-size: 14px; line-height: 1; cursor: pointer; }
+.mapstage .n.photo .olink { display: block; margin: 4px auto 0; border: none; background: none; color: var(--pink); font: inherit; font-size: 10.5px; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.mapstage.linking .n.chip { cursor: pointer; outline: 2px dashed var(--pink); outline-offset: 3px; }
 .mapstage .n.note { background: #fff; border-left: 3px solid var(--pink); color: var(--soft); max-width: 220px; font-size: 12.5px; }
 .mapstage .n.note b { display: block; font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--pink); margin-bottom: 2px; }
 .mapstage .n.cred { background: transparent; border: none; box-shadow: none; max-width: 200px; font-size: 12px; }
@@ -255,7 +263,7 @@ footer a { color: var(--pink); text-decoration: none; }
 .mapstage path.t.used { stroke: var(--pink); stroke-width: 1.5; }
 .mapstage path.x { fill: none; stroke: var(--pink); stroke-width: 1; stroke-dasharray: 4 4; opacity: .55; }
 .mapstage path.c { fill: none; stroke: #a39e96; stroke-width: 1; stroke-dasharray: 1 4; stroke-linecap: round; }
-.mapkey { max-width: 1400px; margin: 0 auto; padding: 4px 20px 26px; color: var(--muted); font-size: 12.5px; display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.mapkey { max-width: 1400px; margin: 0 auto; padding: 2px 20px 8px; color: var(--muted); font-size: 12.5px; display: flex; flex-wrap: wrap; gap: 6px 22px; }
 .mapkey i { display: inline-block; width: 22px; vertical-align: middle; margin-right: 6px; border-top: 1.5px solid var(--pink); }
 .mapkey i.g { border-color: #bdb6ab; } .mapkey i.x { border-top: 1px dashed var(--pink); } .mapkey i.c { border-top: 1.5px dotted #a39e96; }
 #mapBox, #mapBox * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -265,11 +273,12 @@ footer a { color: var(--pink); text-decoration: none; }
   body.mapping .wrap, body.mapping #sheetBox { display: none !important; }
   html:has(body.mapping), body.mapping { height: auto !important; min-height: 0 !important; overflow: visible !important; }
   body.mapping #mapBox { display: block !important; position: static; overflow: visible; background: #fff; }
-  body.mapping .maphint, body.mapping .mapacts, body.mapping .mapkey { display: none !important; }
-  body.mapping .mapbar { padding: 0 0 2mm; }
+  body.mapping .maphint, body.mapping .mapacts, body.mapping .mapsay, body.mapping .ox, body.mapping .olink, body.mapping .cap:empty { display: none !important; }
+  body.mapping .mapkey { padding: 0 0 1mm; font-size: 9pt; justify-content: center; }
+  body.mapping .mapbar { padding: 0 0 1mm; justify-content: center; }
   body.mapping .mapwrap { height: auto !important; padding: 0; overflow: hidden; }
   body.mapping #mapBox { overflow: hidden; }
-  body.mapping .mapstage { transform: none !important; zoom: .67; }
+  body.mapping .mapstage { transform: none !important; zoom: .65; margin: 0 auto; }
   body.mapping .mapstage .n { opacity: 1 !important; }
   body.mapping .mapstage path.t { stroke-dashoffset: 0 !important; }
   body.mapping .mapstage path.x, body.mapping .mapstage path.c { opacity: .6 !important; }
@@ -402,16 +411,18 @@ footer a { color: var(--pink); text-decoration: none; }
 <div id="mapBox" role="dialog" aria-modal="true" aria-label="Your map">
   <div class="mapbar">
     <span class="mapwm">The map of your working title</span>
-    <span class="maphint">Hover over anything to follow its threads.</span>
     <span class="mapacts">
+      <button class="btn small" type="button" id="mapAdd">Add your photos</button>
+      <input type="file" id="mapFile" accept="image/jpeg,.jpg,.jpeg" multiple hidden>
       <button class="btn small" type="button" id="mapGrow">Watch it grow</button>
       <button class="btn small" type="button" id="mapAgain">Rearrange</button>
       <button class="btn small primary" type="button" id="mapPrint">Print</button>
       <button class="btn small" type="button" id="closeMap">Close</button>
     </span>
   </div>
+  <div class="mapkey"><span><i></i>what you used</span><span><i class="g"></i>what was offered</span><span><i class="x"></i>shared ideas</span><span><i class="c"></i>where a phrase comes from</span><span class="maphint">Hover over anything to follow its threads. You can add up to two of your own photographs (JPEGs).</span></div>
+  <p class="mapsay" id="mapSay" aria-live="polite"></p>
   <div class="mapwrap"><div class="mapstage" id="mapStage"></div></div>
-  <div class="mapkey"><span><i></i>what you used</span><span><i class="g"></i>what was offered</span><span><i class="x"></i>shared ideas</span><span><i class="c"></i>where a phrase or picture comes from</span></div>
 </div>
 
 <div id="sheetBox" role="dialog" aria-modal="true" aria-label="Your sheet">
@@ -817,6 +828,7 @@ footer a { color: var(--pink); text-decoration: none; }
       return;
     }
     if (b.id === 'makeMap') { document.body.classList.add('mapping'); $('mapBox').classList.add('on'); $('mapBox').scrollTop = 0; window.HeadingMap.render(state.mine, state.kept, false); return; }
+    if (b.id === 'mapAdd') { $('mapFile').click(); return; }
     if (b.id === 'mapGrow') { window.HeadingMap.grow(); return; }
     if (b.id === 'mapAgain') { window.HeadingMap.render(state.mine, state.kept, true); return; }
     if (b.id === 'mapPrint') {
@@ -936,6 +948,12 @@ footer a { color: var(--pink); text-decoration: none; }
     });
   })();
 })();
+</script>
+<script>
+document.getElementById('mapFile').addEventListener('change', function () {
+  var say = function (t) { document.getElementById('mapSay').textContent = t; };
+  window.HeadingMap.addFiles(this.files, say); this.value = '';
+});
 </script>
 </body>
 </html>

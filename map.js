@@ -35,30 +35,30 @@
     add({ id: 'title', kind: 'title', used: true, html: '<h1>' + esc(mine.myTitle || 'Untitled, for now') + '</h1>' + (mine.mySub ? '<p>' + esc(mine.mySub) + '</p>' : '') + (cr ? '<div class="cr">Title after ' + esc(cr) + '</div>' : '') });
     if (cr) { add({ id: 'k0', kind: 'cred', html: '<i>' + esc(mine.myTitle) + '</i><span>' + esc(cr) + '</span>' }); C.push(['k0', 'title']); }
 
-    /* the photographs: where the student began, or a couple for reference */
+    /* the photographs: where the student began, and any of their own */
     var pics = (ctx.pics || []).map(function (f) { return G.pictures.filter(function (p) { return p.file === f; })[0]; }).filter(Boolean);
-    var began = pics.length > 0;
-    if (!began) {
-      var scored = G.pictures.map(function (p) {
-        var s = (ctx.subjects.indexOf(p.subject) >= 0 ? 1 : 0) + (ctx.methods.indexOf(p.method) >= 0 ? 1 : 0) + (ctx.ideas.indexOf(p.idea) >= 0 ? 1 : 0);
-        return { p: p, s: s + R() * .5 };
-      }).filter(function (x) { return x.s >= 1; }).sort(function (a, b) { return b.s - a.s; });
-      pics = scored.slice(0, 2).map(function (x) { return x.p; });
-    }
     pics.forEach(function (p, i) {
-      add({ id: 'p' + i, kind: 'photo', used: began, ref: !began, pic: p, parent: began ? 'title' : null,
-        html: '<img alt="" src="' + esc(p.file.replace('gallery/', 'gallery/t/')) + '">' + (began ? 'Begun from ' : 'For reference: ') + esc(p.name) + ', ' + p.year });
+      add({ id: 'p' + i, kind: 'photo', used: true, pic: p, parent: 'title',
+        html: '<img alt="" src="' + esc(p.file.replace('gallery/', 'gallery/t/')) + '">Begun from ' + esc(p.name) + ', ' + p.year });
+    });
+    own.forEach(function (o, i) {
+      add({ id: 'o' + i, kind: 'photo', own: true, used: true, oi: i, parent: o.chip ? null : 'title',
+        html: '<button type="button" class="ox" data-ox="' + i + '" aria-label="Remove this photograph">×</button><img alt="" src="' + o.url + '">' +
+          '<span class="cap" contenteditable="true" data-cap="' + i + '" data-ph="Add a caption">' + esc(o.caption) + '</span>' +
+          '<button type="button" class="olink" data-olink="' + i + '">' + (o.chip ? 'Linked: change' : 'Link to a chip') + '</button>' });
     });
 
     /* the chosen chips and what they open up */
     var chips = [];
+    var chipFor = {};
     [['subjects', 'What you photograph'], ['methods', 'How you work'], ['ideas', 'What it’s about']].forEach(function (col) {
       (ctx[col[0]] || []).forEach(function (id) { var e = find(col[0], id); if (e) chips.push({ e: e, key: col[0], label: col[1] }); });
     });
     chips = chips.slice(0, 5);
     chips.forEach(function (c, b) {
       var cid = 'c' + b;
-      add({ id: cid, kind: 'chip', b: b, L: 1, parent: 'title', used: true, html: '<small>' + c.label + '</small>' + esc(c.e.label) });
+      chipFor[c.e.id] = cid;
+      add({ id: cid, kind: 'chip', chipId: c.e.id, b: b, L: 1, parent: 'title', used: true, html: '<small>' + c.label + '</small>' + esc(c.e.label) });
       var l2 = pick(c.key === 'ideas' ? [c.e.noun].concat(c.e.ways || []) : c.e.s, chips.length > 3 ? 4 : 5);
       var l2ids = l2.map(function (w, i) { var id = cid + 'a' + i; add({ id: id, text: w, b: b, L: 2, parent: cid, used: isUsed(w) }); return id; });
       var l3 = pick(c.key === 'ideas' ? c.e.titles : c.e.think, chips.length > 3 ? 3 : 4);
@@ -85,10 +85,10 @@
       if (a.b !== c2.b && shares(a.text, c2.text)) cand.push([a.id, c2.id, (a.used ? 2 : 0) + (c2.used ? 2 : 0) + R()]);
     }
     notes.forEach(function (n) { words.forEach(function (w) { if (shares(n.t, w.text)) cand.push([n.id, w.id, 3 + R()]); }); });
-    N.filter(function (n) { return n.kind === 'photo'; }).forEach(function (p) {
+    own.forEach(function (o, i) { if (o.chip && chipFor[o.chip]) byId['o' + i].parent = chipFor[o.chip]; else byId['o' + i].parent = 'title'; });
+    N.filter(function (n) { return n.kind === 'photo' && n.pic; }).forEach(function (p) {
       var rd = (p.pic.s || []).concat(p.pic.ideas || [], p.pic.more || []);
       words.forEach(function (w) { if (rd.some(function (r) { return r.toLowerCase() === w.text.toLowerCase() || shares(r, w.text); })) cand.push([p.id, w.id, 2.5 + R()]); });
-      if (p.ref) chips.forEach(function (c, b) { if (p.pic.subject === c.e.id || p.pic.method === c.e.id || p.pic.idea === c.e.id) C.push([p.id, 'c' + b]); });
     });
     cand.sort(function (a, b) { return b[2] - a[2]; });
     var per = {};
@@ -104,11 +104,11 @@
       add({ id: id, kind: 'cred', html: '<i>' + esc(phrase) + '</i><span>' + esc(crs[phrase]) + '</span>' });
       C.push([id, hit.id]);
     });
-    return { N: N, byId: byId, X: X, C: C, began: began, branches: chips.length };
+    return { N: N, byId: byId, X: X, C: C, branches: chips.length };
   }
 
   /* ---------- Drawing ---------- */
-  var M = null, stage = null, svg = null, timers = [], seed = 7;
+  var M = null, stage = null, svg = null, timers = [], seed = 7, own = [], last = null, linking = -1;
   var ANG = { 1: [-90], 2: [-155, -25], 3: [-150, -30, 92], 4: [-150, -30, 40, 140], 5: [-155, -90, -25, 45, 135] };
 
   function place(R) {
@@ -119,9 +119,9 @@
     N.forEach(function (n) {
       if (n.id === 'title') { n.x = CX - n.w / 2; n.y = CY - n.h / 2; n.r = j(2); return; }
       if (n.kind === 'photo') {
-        if (n.used) { n.x = CX - n.w / 2 + (pi ? 170 : 0) + j(20); n.y = CY + 72 + j(10); }
-        else { n.x = CX - n.w / 2 + (pi ? 95 : -95) + j(30); n.y = CY - 330 + j(30); }
-        pi++; n.r = j(6); return;
+        if (!n.own) { n.x = CX - n.w / 2 + (pi ? 170 : 0) + j(20); n.y = CY + 72 + j(10); pi++; }
+        else { n.x = CX - n.w / 2 + (n.oi ? 95 : -95) + j(30); n.y = CY - 340 + j(30); }
+        n.r = j(5); return;
       }
       if (n.L) {
         var key = n.b + ':' + n.L, i = (seen[key] = (seen[key] || 0) + 1) - 1, m = count[key];
@@ -133,20 +133,27 @@
       if (n.kind === 'note') { var p = notePos[ni++ % 4]; n.x = CX + p[0] + j(60) - n.w / 2; n.y = CY + p[1] + j(40); n.r = j(6); return; }
       if (n.kind === 'cred') { var q = credPos[ki++ % 4]; n.x = CX + q[0] + j(50) - n.w / 2; n.y = CY + q[1] + j(40); n.r = j(3); }
     });
-    for (var it = 0; it < 260; it++) {
+    var clamp = function (n) { n.x = Math.max(10, Math.min(SW - 10 - n.w, n.x)); n.y = Math.max(10, Math.min(SH - 10 - n.h, n.y)); };
+    for (var it = 0; it < 700; it++) {
+      var moved = false;
       for (var a1 = 0; a1 < N.length; a1++) for (var b1 = a1 + 1; b1 < N.length; b1++) {
         var P = N[a1], Q = N[b1], pad = 14;
         var ox = Math.min(P.x + P.w, Q.x + Q.w) - Math.max(P.x, Q.x) + pad, oy = Math.min(P.y + P.h, Q.y + Q.h) - Math.max(P.y, Q.y) + pad;
-        if (ox > 0 && oy > 0) {
+        if (ox > 0 && oy > 0) { moved = true;
           var dx = (Q.x + Q.w / 2) - (P.x + P.w / 2), dy = (Q.y + Q.h / 2) - (P.y + P.h / 2);
           var pf = P.id === 'title' ? 0 : 1, qf = Q.id === 'title' ? 0 : 1, s = pf + qf || 1;
           if (ox < oy) { var mx = ox / s * (dx < 0 ? -1 : 1); P.x -= mx * pf; Q.x += mx * qf; }
           else { var my = oy / s * (dy < 0 ? -1 : 1); P.y -= my * pf; Q.y += my * qf; }
         }
       }
+      N.forEach(function (n) { if (n.id !== 'title') clamp(n); });
+      if (!moved) break;
     }
+    var bx0 = Math.min.apply(null, N.map(function (n) { return n.x; })), bx1 = Math.max.apply(null, N.map(function (n) { return n.x + n.w; }));
+    var by0 = Math.min.apply(null, N.map(function (n) { return n.y; })), by1 = Math.max.apply(null, N.map(function (n) { return n.y + n.h; }));
+    var sx = SW / 2 - (bx0 + bx1) / 2, sy = SH / 2 - (by0 + by1) / 2;
+    N.forEach(function (n) { n.x += sx; n.y += sy; clamp(n); });
     N.forEach(function (n) {
-      n.x = Math.max(10, Math.min(SW - 10 - n.w, n.x)); n.y = Math.max(10, Math.min(SH - 10 - n.h, n.y));
       n.el.style.left = n.x + 'px'; n.el.style.top = n.y + 'px'; n.el.style.transform = 'rotate(' + n.r.toFixed(1) + 'deg)';
     });
     var mid = function (n) { return [n.x + n.w / 2, n.y + 4]; }, ctr = function (n) { return [n.x + n.w / 2, n.y + n.h / 2]; };
@@ -190,7 +197,8 @@
 
   function fit() { if (!stage) return; var w = stage.parentNode.clientWidth, s = Math.min(1, w / SW); stage.style.transform = 'scale(' + s + ')'; stage.parentNode.style.height = (SH * s + 10) + 'px'; }
 
-  function render(mine, kept, newSeed) {
+  function render(mine, kept, newSeed, still) {
+    last = [mine, kept]; linking = -1;
     if (newSeed) seed = Math.floor(Math.random() * 1e6) + 1;
     var R = rnd(seed);
     M = build(mine, kept, R);
@@ -208,11 +216,51 @@
       d.addEventListener('mouseleave', function () { stage.classList.remove('focus'); [].forEach.call(stage.querySelectorAll('.on'), function (e) { e.classList.remove('on'); }); });
     });
     var imgs = [].slice.call(stage.querySelectorAll('img'));
-    var go = function () { M.N.forEach(function (n) { n.w = n.el.offsetWidth; n.h = n.el.offsetHeight; }); place(rnd(seed + 1)); fit(); grow(); };
+    var go = function () { M.N.forEach(function (n) { n.w = n.el.offsetWidth; n.h = n.el.offsetHeight; }); place(rnd(seed + 1)); fit(); if (!still) grow(); };
     Promise.all(imgs.map(function (im) { return im.complete ? 1 : new Promise(function (r) { im.onload = im.onerror = r; }); })).then(go);
     return true;
   }
 
-  window.HeadingMap = { render: render, grow: function () { if (M) grow(); }, fit: fit, stop: function () { timers.forEach(clearTimeout); timers = []; } };
+  function redraw() { if (last) render(last[0], last[1], false, true); }
+  function addFiles(files, say) {
+    files = [].slice.call(files || []);
+    var bad = files.filter(function (f) { return !/^image\/jpe?g$/i.test(f.type) && !/\.jpe?g$/i.test(f.name); });
+    if (bad.length) { say('Please choose JPEG photographs (.jpg or .jpeg).'); return; }
+    var room = 2 - own.length;
+    if (room <= 0) { say('There’s room for two of your own photographs. Remove one to add another.'); return; }
+    if (files.length > room) say('Only ' + (room === 1 ? 'one more fits' : 'two fit') + ', so the first ' + (room === 1 ? 'one was' : 'two were') + ' added.'); else say('');
+    var todo = files.slice(0, room).map(function (f) {
+      return new Promise(function (res) {
+        var url = URL.createObjectURL(f), im = new Image();
+        im.onload = function () {
+          var k = Math.min(1, 520 / Math.max(im.naturalWidth, im.naturalHeight)), cv = document.createElement('canvas');
+          cv.width = Math.round(im.naturalWidth * k); cv.height = Math.round(im.naturalHeight * k);
+          cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height); URL.revokeObjectURL(url);
+          res({ url: cv.toDataURL('image/jpeg', .85), caption: '', chip: null });
+        };
+        im.onerror = function () { URL.revokeObjectURL(url); res(null); };
+        im.src = url;
+      });
+    });
+    Promise.all(todo).then(function (r) { r = r.filter(Boolean); if (!r.length) { say('That photograph couldn’t be opened. Try saving it as a JPEG first.'); return; } own = own.concat(r); redraw(); });
+  }
+  document.addEventListener('click', function (e) {
+    var st = document.getElementById('mapStage'); if (!st || !st.contains(e.target)) return;
+    var x = e.target.closest('[data-ox]'), l = e.target.closest('[data-olink]'), ch = e.target.closest('.n.chip');
+    if (x) { own.splice(+x.dataset.ox, 1); redraw(); return; }
+    if (l) {
+      var i = +l.dataset.olink;
+      if (linking === i) { linking = -1; st.classList.remove('linking'); l.textContent = own[i].chip ? 'Linked: change' : 'Link to a chip'; return; }
+      linking = i; st.classList.add('linking'); l.textContent = 'Now tap a chip (or tap here to unlink)'; own[i].chip = null; return;
+    }
+    if (ch && linking >= 0) {
+      var n = M.N.filter(function (q) { return q.el === ch; })[0];
+      own[linking].chip = n.chipId; linking = -1; st.classList.remove('linking'); redraw();
+    }
+  });
+  document.addEventListener('input', function (e) { var c = e.target.closest && e.target.closest('[data-cap]'); if (c) own[+c.dataset.cap].caption = c.textContent.slice(0, 80); });
+  document.addEventListener('keydown', function (e) { var c = e.target.closest && e.target.closest('[data-cap]'); if (c && e.key === 'Enter') { e.preventDefault(); c.blur(); } });
+
+  window.HeadingMap = { addFiles: addFiles, ownCount: function () { return own.length; }, render: render, grow: function () { if (M) grow(); }, fit: fit, stop: function () { timers.forEach(clearTimeout); timers = []; } };
   window.addEventListener('resize', fit);
 })();
