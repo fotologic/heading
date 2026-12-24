@@ -33,7 +33,7 @@
     };
     var cr = credits()[(mine.myTitle || '').trim()];
     add({ id: 'title', kind: 'title', used: true, html: '<h1>' + esc(mine.myTitle || 'Untitled, for now') + '</h1>' + (mine.mySub ? '<p>' + esc(mine.mySub) + '</p>' : '') + (cr ? '<div class="cr">Title after ' + esc(cr) + '</div>' : '') });
-    if (cr) { add({ id: 'k0', kind: 'cred', html: '<i>' + esc(mine.myTitle) + '</i><span>' + esc(cr) + '</span>' }); C.push(['k0', 'title']); }
+    if (cr) { add({ id: 'k0', kind: 'cred', html: '<i>' + esc(mine.myTitle) + '</i><span>After ' + esc(cr) + '</span>' }); C.push(['k0', 'title']); }
 
     /* the photographs: where the student began, and any of their own */
     var pics = (ctx.pics || []).map(function (f) { return G.pictures.filter(function (p) { return p.file === f; })[0]; }).filter(Boolean);
@@ -101,7 +101,7 @@
       var hit = shuffle(words.concat(N.filter(function (n) { return n.kind === 'note'; })), R).filter(function (w) { return !takenC[w.id] && shares(phrase, w.text || w.note); })[0];
       if (!hit) return;
       takenC[hit.id] = 1; var id = 'k' + k++;
-      add({ id: id, kind: 'cred', html: '<i>' + esc(phrase) + '</i><span>' + esc(crs[phrase]) + '</span>' });
+      add({ id: id, kind: 'cred', html: '<i>' + esc(phrase) + '</i><span>After ' + esc(crs[phrase]) + '</span>' });
       C.push([id, hit.id]);
     });
     return { N: N, byId: byId, X: X, C: C, branches: chips.length };
