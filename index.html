@@ -451,7 +451,7 @@ footer a { color: var(--pink); text-decoration: none; }
     });
     /* Use only what was chosen. Chance fills a column only when the seeds can't do without it:
        with neither a subject nor an idea chosen there is nothing to photograph, so both come by chance. */
-    var none = auto.subjects && auto.ideas;
+    var none = auto.subjects && auto.ideas && auto.methods;
     COLS.forEach(function (c) {
       var needed = allRandom || (none && c.key !== 'methods');
       if (auto[c.key] && !needed) chosen[c.key] = [];
@@ -484,10 +484,14 @@ footer a { color: var(--pink); text-decoration: none; }
   function dealSeeds(chosen, fp) {
     var T = W.tray || {}, S = chosen.subjects, M = chosen.methods, I = chosen.ideas, skip = T.ideaSkip || [], pl = T.ideaPlural || {};
     var things = uniqA([].concat.apply([], S.map(function (e) { return e.s; })));
+    /* No subject chosen: a method's own things to photograph come next */
+    if (!things.length) things = uniqA([].concat.apply([], M.map(function (e) { return e.s || []; })));
     var ideas = uniqA([].concat.apply([], I.map(function (e) { return [e.noun].concat(e.ways || []); })).concat([].concat.apply([], S.map(function (e) { return e.think || []; })))
       .filter(function (x) { return skip.indexOf(x) < 0 && !/^(who|what|how|where|why) /.test(x); }).map(function (x) { return pl[x] || x; }));
-    /* No subject chosen: the idea's own words become the things to photograph ("Why photograph silence?") */
+    /* Nothing chosen to photograph at all: the idea's own words become the things ("Why photograph silence?") */
     if (!things.length) things = ideas.slice();
+    /* Only a method chosen: its own ideas */
+    if (!ideas.length) ideas = shuffle(uniqA([].concat.apply([], M.map(function (e) { return e.think || []; }))));
     if (fp) { things = uniqA(shuffle(fp.s).concat(shuffle(things).slice(0, 6))); ideas = uniqA(shuffle(fp.ideas).concat(shuffle(ideas).slice(0, 6))); }
     else { things = shuffle(things); ideas = shuffle(ideas); }
     var mv = uniqA([].concat.apply([], M.map(function (e) { return e.verbs || []; })));
