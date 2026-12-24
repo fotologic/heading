@@ -247,7 +247,7 @@ footer a { color: var(--pink); text-decoration: none; }
   <section class="stage" id="stage1">
     <div class="introrow">
       <div class="introtext">
-        <p class="lead">Choose from each column, or leave it to chance. Heading gives you a few plain lines to start from. Change them one word at a time until something makes you laugh or makes you curious, then ask what you’d photograph first. Some of what you make will be daft. That’s often the way in.</p>
+        <p class="lead">Choose from one column or more, or leave it to chance. Heading gives you a few plain lines to start from. Change them one word at a time until something makes you laugh or makes you curious, then ask what you’d photograph first. Some of what you make will be daft. That’s often the way in.</p>
         <p class="introlinks"><a href="about.html">Why play with words? About Heading</a><span class="sep" aria-hidden="true">·</span><button type="button" class="textlink" id="openGallery">Or begin with a photograph</button></p>
       </div>
       <svg class="homecompass" viewBox="0 0 120 120" aria-hidden="true">
@@ -398,7 +398,7 @@ footer a { color: var(--pink); text-decoration: none; }
           return '<div class="gblock"><p class="gl">' + (sel.length > 1 ? '<b>' + esc(e.label) + '.</b> ' : '') + esc(e.gloss) + '</p>' +
             (ways ? '<div class="ways"><span class="wl">Some ways in</span>' + ways.map(esc).join(' · ') + '</div>' : '') +
             (e.think ? '<div class="think"><span class="wl">To think about</span>' + e.think.map(esc).join(' · ') + '</div>' : '') +
-            (e.history ? '<details class="hist"><summary>A bit of history</summary><p>' + esc(e.history) + '</p></details>' : '') + '</div>'; }).join('') : 'Choose one, or leave it to chance.') +
+            (e.history ? '<details class="hist"><summary>A bit of history</summary><p>' + esc(e.history) + '</p></details>' : '') + '</div>'; }).join('') : 'Choose one, or leave this column out.') +
         '</div></section>';
     }).join('');
   }
@@ -449,12 +449,20 @@ footer a { color: var(--pink); text-decoration: none; }
       if (!ids.length) { ids = [rand(W[c.key]).id]; auto[c.key] = true; }
       chosen[c.key] = ids.map(function (id) { return find(c.key, id); });
     });
+    /* Use only what was chosen. Chance fills a column only when the seeds can't do without it:
+       with neither a subject nor an idea chosen there is nothing to photograph, so both come by chance. */
+    var none = auto.subjects && auto.ideas;
+    COLS.forEach(function (c) {
+      var needed = allRandom || (none && c.key !== 'methods');
+      if (auto[c.key] && !needed) chosen[c.key] = [];
+    });
     var word = '';
     $('chosen').hidden = false;
     var fp = picsActive();
     $('chosen').innerHTML = (fp ? 'From ' + fp.names.map(function (n) { return '<b>' + esc(n) + '</b>'; }).join(' and ') + '’s photograph' + (fp.names.length > 1 ? 's' : '') + '. ' : '') + 'For ' + COLS.map(function (c) {
+      if (!chosen[c.key].length) return '';
       return chosen[c.key].map(function (e) { return '<b>' + esc(e.label) + '</b>'; }).join(' and ') + (auto[c.key] ? ' (chance)' : '');
-    }).join(', ') + (word ? ', and the word <b>' + esc(word.toLowerCase()) + '</b>' : '') + ':';
+    }).filter(Boolean).join(', ') + (word ? ', and the word <b>' + esc(word.toLowerCase()) + '</b>' : '') + ':';
 
     dealSeeds(chosen, fp);
     go(2);
@@ -478,6 +486,8 @@ footer a { color: var(--pink); text-decoration: none; }
     var things = uniqA([].concat.apply([], S.map(function (e) { return e.s; })));
     var ideas = uniqA([].concat.apply([], I.map(function (e) { return [e.noun].concat(e.ways || []); })).concat([].concat.apply([], S.map(function (e) { return e.think || []; })))
       .filter(function (x) { return skip.indexOf(x) < 0 && !/^(who|what|how|where|why) /.test(x); }).map(function (x) { return pl[x] || x; }));
+    /* No subject chosen: the idea's own words become the things to photograph ("Why photograph silence?") */
+    if (!things.length) things = ideas.slice();
     if (fp) { things = uniqA(shuffle(fp.s).concat(shuffle(things).slice(0, 6))); ideas = uniqA(shuffle(fp.ideas).concat(shuffle(ideas).slice(0, 6))); }
     else { things = shuffle(things); ideas = shuffle(ideas); }
     var mv = uniqA([].concat.apply([], M.map(function (e) { return e.verbs || []; })));
@@ -491,7 +501,7 @@ footer a { color: var(--pink); text-decoration: none; }
       { kind: 'A description', b: [{ p: 'desc', v: pools.desc[0], wrap: true }, { p: 'idea', v: id, inside: true }] }
     ];
     openBrick = null;
-    seedCtx = { ids: { subj: S[0].id, meth: M[0].id, idea: I[0].id }, labels: labelsFor(chosen) };
+    seedCtx = { ids: { subj: (S[0] || {}).id, meth: (M[0] || {}).id, idea: (I[0] || {}).id }, labels: labelsFor(chosen) };
     var bor = shuffle(T.borrowed || []).slice(0, 5);
     var titles = shuffle(uniqA([].concat.apply([], S.concat(M, I).map(function (e) { return e.titles || []; }))).filter(function (x) { return bor.indexOf(x) < 0; })).slice(0, 7);
     /* plus one from the titles that suit anything */
