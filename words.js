@@ -74,6 +74,12 @@ window.WHERE = {
       s: ["the natural world", "trees", "weather", "water", "names carved into trees and stones", "the plants that grow in cracks", "the sea", "rivers", "gardens", "birds", "the countryside", "wild places in the city", "the seasons", "landscape", "forests", "wasteland", "paths", "views", "relics and ruins", "the edges of suburbia", "patterns in nature", "textures"],
       think: ["rhythm", "pattern", "texture", "perspective", "finding", "ownership", "restricted access", "common ground", "the pastoral", "history", "intervention", "movement"],
       titles: ["Unplanned", "Specimens", "Left to grow", "Overgrown", "Growth", "In season", "Under the microscope", "Hidden order", "Invisible forces", "Flows and folds", "From a distance", "Smooth to the touch", "Veins", "Liquidity", "Fogging", "Formations"] },
+    { id: "tech", label: "Technologies",
+      gloss: "Machines, screens, laboratories and the systems we can’t see, including the camera itself. How technology looks, and how it changes the way we look.",
+      history: "Photography began as a scientific instrument as well as an art. Early photographers recorded the movement of animals, the surface of the moon and things too fast or too small to see. Factories, bridges and power stations became subjects in their own right, and later the instruments of laboratories and hospitals. The camera has been a machine photographing other machines ever since, and its pictures have shaped how we imagine progress, and what it costs.",
+      s: ["screens in the dark", "cables and connectors", "laboratories", "machines at rest", "broken devices", "charging points", "server rooms", "the inside of things", "instruments and dials", "scientific diagrams", "things under the microscope", "wind turbines", "power stations", "robots and automata", "the glow of a phone", "cameras"],
+      think: ["progress", "obsolescence", "the invisible", "the scientific image", "the machine eye", "surveillance", "data", "the artificial", "control", "wonder", "repair", "the human and the machine"],
+      titles: ["Machine eye", "Signal and noise", "Instructions for use", "Out of order", "Standby", "The ghost in the machine", "Moving parts", "Low battery", "System error", "In the lab", "Spare parts", "Made to last"] },
 
     { id: "fashion", label: "Fashion",
       gloss: "Clothes and how people wear them. What that shows or hides about who they are.",
