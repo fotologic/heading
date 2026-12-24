@@ -185,6 +185,12 @@ window.WHERE = {
     { id: "light", label: "Light",
       gloss: "Light as the subject: shadows, reflections, the time of day.", noun: "light", ways: ["radiant energy", "shadow", "exposure", "darkness", "reflection", "the index", "the time of day"],
       titles: ["Darkness, backlit", "A change in the light", "The curtain edges", "Light works", "First light", "Dusk", "Before sunrise", "Shadowplay", "Falloff", "The surface of things", "Reflected glory", "The blue hour", "Equivalents", "Aubade", "Noticing the light", "Shadow catchers", "Light travels in straight lines", "A window on the world", "Magic", "Light left on the screen", "Shadows fixed forever"] },
+    { id: "space", label: "Space",
+      gloss: "What happens when the world is flattened into a rectangle. Depth, distance, focus, and what the camera brings together or pulls apart.", noun: "space", ways: ["flattening", "depth of field", "focus", "perspective", "foreground and background", "scale", "near and far", "the frame", "empty space", "layers", "what’s hidden behind", "the picture plane"],
+      titles: ["Near and far", "Flatland", "Depth of field", "The picture plane", "Foreground", "Shallow focus", "Vanishing points", "In between", "Negative space", "Out of reach", "Folded space", "Room to breathe"] },
+    { id: "material", label: "Materiality",
+      gloss: "The photograph as a thing: the print, the paper, the chemistry, the book, the zine, the wall and the screen. What a photograph is made of changes what it means.", noun: "materiality", ways: ["the print", "paper and surface", "chemistry", "the size of the print", "the book", "the zine", "the wall", "photosculpture", "touch", "the screen", "damage and wear", "the object"],
+      titles: ["Handle with care", "Object lesson", "Fibre based", "Silver and gelatin", "Surface tension", "Fold here", "Wet print", "Print run", "The thing itself", "Not to scale", "Paper weight", "Hold it in your hands"] },
 
     { id: "truth", label: "Truth and fiction",
       gloss: "Photographs look true. What happens when you stage, edit or invent?", noun: "truth and fiction", ways: ["indeterminacy", "ambiguity", "evidence", "manipulation", "staging", "authenticity", "half-truths", "belief"],
@@ -193,6 +199,9 @@ window.WHERE = {
     { id: "knowing", label: "Seeing and knowing",
       gloss: "Photography as a way of finding things out: observation, evidence and measurement, and how much the person looking changes what is seen.", noun: "observation", ways: ["observation", "analysis", "objectivity and subjectivity", "evidence", "measurement", "the scientific image", "the specimen", "chemical reactions", "the record", "classification"],
       titles: ["Field notes", "Observations", "Under the microscope", "Specimen", "Exhibit A", "Control", "The experiment", "Lab conditions", "Proof", "Hypothesis", "Results may vary", "Fair test", "Sample size"] },
+    { id: "beauty", label: "Beauty and ugliness",
+      gloss: "What makes a picture satisfying, and what happens when you disturb it. Balance and harmony, but also the awkward, the disgusting and the abject. Who decides what is beautiful?", noun: "beauty", ways: ["balance", "harmony", "discord", "tension", "symmetry", "the awkward", "ugliness", "disgust", "the abject", "the grotesque", "taste", "the sublime", "the pleasing and the strange"],
+      titles: ["Pretty ugly", "Unsightly", "Fair and foul", "Bad taste", "Off balance", "Too much", "Abject", "Lovely", "Discord", "Beautiful things", "Hard to look at", "The awkward age"] },
 
     { id: "power", label: "Power and visibility",
       gloss: "Who gets photographed, who does the photographing, and who is left out.", noun: "visibility", ways: ["politics", "democracy", "protest", "surveillance", "propaganda", "status", "display", "persuasion", "social justice", "gentrification", "exchange", "who gets left out"],
