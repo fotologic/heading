@@ -45,7 +45,7 @@
       add({ id: 'o' + i, kind: 'photo', own: true, used: true, oi: i, parent: o.chip ? null : 'title',
         html: '<button type="button" class="ox" data-ox="' + i + '" aria-label="Remove this photograph">×</button><img alt="" src="' + o.url + '">' +
           '<span class="cap" contenteditable="true" data-cap="' + i + '" data-ph="Add a caption">' + esc(o.caption) + '</span>' +
-          '<button type="button" class="olink" data-olink="' + i + '">' + (o.chip ? 'Linked: change' : 'Link to a chip') + '</button>' });
+          '<button type="button" class="olink" data-olink="' + i + '">' + (o.chip ? 'Linked to ' + esc(o.chipLabel || 'a chip') + ' (change)' : 'Link to a chip') + '</button>' });
     });
 
     /* the chosen chips and what they open up */
@@ -58,7 +58,7 @@
     chips.forEach(function (c, b) {
       var cid = 'c' + b;
       chipFor[c.e.id] = cid;
-      add({ id: cid, kind: 'chip', chipId: c.e.id, b: b, L: 1, parent: 'title', used: true, html: '<small>' + c.label + '</small>' + esc(c.e.label) });
+      add({ id: cid, kind: 'chip', chipId: c.e.id, chipLabel: c.e.label, b: b, L: 1, parent: 'title', used: true, html: '<small>' + c.label + '</small>' + esc(c.e.label) });
       var l2 = pick(c.key === 'ideas' ? [c.e.noun].concat(c.e.ways || []) : c.e.s, chips.length > 3 ? 4 : 5);
       var l2ids = l2.map(function (w, i) { var id = cid + 'a' + i; add({ id: id, text: w, b: b, L: 2, parent: cid, used: isUsed(w) }); return id; });
       var l3 = pick(c.key === 'ideas' ? c.e.titles : c.e.think, chips.length > 3 ? 3 : 4);
@@ -163,7 +163,7 @@
     };
     var out = '';
     N.forEach(function (n) { if (!n.parent) return; var p = byId[n.parent];
-      out += '<path class="t' + (n.used && p.used ? ' used' : '') + '" data-a="' + n.id + '" data-b="' + p.id + '" d="' + slack(n.kind === 'photo' ? mid(n) : ctr(p), mid(n), .08) + '"/>'; });
+      out += '<path class="t' + (n.used && p.used ? ' used' : '') + '" data-a="' + n.id + '" data-b="' + p.id + '" d="' + slack(ctr(p), mid(n), .08) + '"/>'; });
     M.X.forEach(function (e) { out += '<path class="x" data-a="' + e[0] + '" data-b="' + e[1] + '" d="' + slack(ctr(byId[e[0]]), ctr(byId[e[1]]), .12) + '"/>'; });
     M.C.forEach(function (e) { out += '<path class="c" data-a="' + e[0] + '" data-b="' + e[1] + '" d="' + slack(ctr(byId[e[0]]), ctr(byId[e[1]]), .1) + '"/>'; });
     svg.innerHTML = out;
@@ -250,12 +250,12 @@
     if (x) { own.splice(+x.dataset.ox, 1); redraw(); return; }
     if (l) {
       var i = +l.dataset.olink;
-      if (linking === i) { linking = -1; st.classList.remove('linking'); l.textContent = own[i].chip ? 'Linked: change' : 'Link to a chip'; return; }
+      if (linking === i) { linking = -1; st.classList.remove('linking'); l.textContent = own[i].chip ? 'Linked to ' + (own[i].chipLabel || 'a chip') + ' (change)' : 'Link to a chip'; return; }
       linking = i; st.classList.add('linking'); l.textContent = 'Now tap a chip (or tap here to unlink)'; own[i].chip = null; return;
     }
     if (ch && linking >= 0) {
       var n = M.N.filter(function (q) { return q.el === ch; })[0];
-      own[linking].chip = n.chipId; linking = -1; st.classList.remove('linking'); redraw();
+      own[linking].chip = n.chipId; own[linking].chipLabel = n.chipLabel; linking = -1; st.classList.remove('linking'); redraw();
     }
   });
   document.addEventListener('input', function (e) { var c = e.target.closest && e.target.closest('[data-cap]'); if (c) own[+c.dataset.cap].caption = c.textContent.slice(0, 80); });
