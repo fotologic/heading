@@ -214,8 +214,65 @@ footer a { color: var(--pink); text-decoration: none; }
 #sheet .wdtp { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 26px; margin-top: 34px; }
 #sheet .foot { margin-top: 30px; font-size: 11px; color: var(--muted); }
 @media (max-width: 600px) { #sheet { padding: 28px 22px; } #sheet ul { columns: 1; } }
+
+/* The map */
+#mapBox { display: none; position: fixed; inset: 0; background: var(--bg); z-index: 11; overflow: auto; }
+#mapBox.on { display: block; }
+.mapbar { max-width: 1400px; margin: 0 auto; padding: 18px 20px 6px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; }
+.mapwm { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--pink); }
+.maphint { color: var(--muted); font-size: 13px; }
+.mapacts { display: flex; flex-wrap: wrap; gap: 8px; }
+.mapwrap { max-width: 1400px; margin: 0 auto; padding: 0 10px; }
+.mapstage { position: relative; width: 1400px; height: 1040px; transform-origin: 0 0; }
+.mapnone { max-width: 560px; padding: 40px 20px; color: var(--soft); font-size: 16px; }
+.mapstage svg.threads { position: absolute; inset: 0; width: 1400px; height: 1040px; overflow: visible; }
+.mapstage .n { position: absolute; max-width: 190px; padding: 6px 10px 7px; border-radius: 4px; font-size: 13px; line-height: 1.3; color: var(--muted); background: rgba(255,255,255,.55); border: 1px solid #e6e1da; box-shadow: 0 1px 2px rgba(0,0,0,.04); transition: opacity .2s; }
+.mapstage .n::before { content: ''; position: absolute; top: -4px; left: 50%; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; background: #c9c2b8; box-shadow: 0 1px 1px rgba(0,0,0,.2); }
+.mapstage .n.used { color: var(--text); background: #fff; border-color: var(--pink); }
+.mapstage .n.used::before { background: var(--pink); }
+.mapstage .n.chip { background: var(--pink); color: #fff; border-color: var(--pink); font-weight: 700; font-size: 15px; padding: 8px 12px 9px; }
+.mapstage .n.chip small { display: block; font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; opacity: .8; margin-bottom: 2px; }
+.mapstage .n.chip::before { background: #fff; }
+.mapstage .n.think { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 16px; }
+.mapstage .n.hist { font-family: 'Cormorant Garamond', serif; font-size: 14.5px; max-width: 210px; background: #f1ece2; color: #6b6458; border-color: #e3dccd; }
+.mapstage .n.title { max-width: 320px; padding: 14px 20px 16px; background: #fff; border: 1px solid var(--pink); box-shadow: 0 6px 18px rgba(0,0,0,.08); text-align: center; color: var(--text); }
+.mapstage .n.title::before { background: var(--pink); width: 9px; height: 9px; margin-left: -4.5px; top: -5px; }
+.mapstage .n.title h1 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 40px; line-height: 1.05; margin: 0; }
+.mapstage .n.title p { font-size: 15px; margin: 6px 0 0; color: var(--soft); }
+.mapstage .n.title .cr { font-size: 11px; color: var(--muted); margin-top: 4px; }
+.mapstage .n.photo { padding: 7px 7px 8px; background: #fff; max-width: 150px; font-size: 11px; text-align: center; }
+.mapstage .n.photo img { display: block; width: 136px; height: 136px; object-fit: cover; margin-bottom: 5px; }
+.mapstage .n.photo.ref { max-width: 124px; } .mapstage .n.photo.ref img { width: 110px; height: 110px; }
+.mapstage .n.note { background: #fff; border-left: 3px solid var(--pink); color: var(--soft); max-width: 220px; font-size: 12.5px; }
+.mapstage .n.note b { display: block; font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--pink); margin-bottom: 2px; }
+.mapstage .n.cred { background: transparent; border: none; box-shadow: none; max-width: 200px; font-size: 12px; }
+.mapstage .n.cred::before { display: none; }
+.mapstage .n.cred i { font-family: 'Cormorant Garamond', serif; font-size: 15px; color: var(--soft); display: block; }
+.mapstage .n.cred span { letter-spacing: .08em; text-transform: uppercase; font-size: 10px; }
+.mapstage.focus .n { opacity: .22; } .mapstage.focus .n.on { opacity: 1; }
+.mapstage.focus path { opacity: .12; } .mapstage.focus path.on { opacity: 1; }
+.mapstage path.t { fill: none; stroke: #bdb6ab; stroke-width: 1.2; }
+.mapstage path.t.used { stroke: var(--pink); stroke-width: 1.5; }
+.mapstage path.x { fill: none; stroke: var(--pink); stroke-width: 1; stroke-dasharray: 4 4; opacity: .55; }
+.mapstage path.c { fill: none; stroke: #a39e96; stroke-width: 1; stroke-dasharray: 1 4; stroke-linecap: round; }
+.mapkey { max-width: 1400px; margin: 0 auto; padding: 4px 20px 26px; color: var(--muted); font-size: 12.5px; display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.mapkey i { display: inline-block; width: 22px; vertical-align: middle; margin-right: 6px; border-top: 1.5px solid var(--pink); }
+.mapkey i.g { border-color: #bdb6ab; } .mapkey i.x { border-top: 1px dashed var(--pink); } .mapkey i.c { border-top: 1.5px dotted #a39e96; }
+#mapBox, #mapBox * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
 @media print {
   @page { size: A4; margin: 18mm; }
+  body.mapping .wrap, body.mapping #sheetBox { display: none !important; }
+  html:has(body.mapping), body.mapping { height: auto !important; min-height: 0 !important; overflow: visible !important; }
+  body.mapping #mapBox { display: block !important; position: static; overflow: visible; background: #fff; }
+  body.mapping .maphint, body.mapping .mapacts, body.mapping .mapkey { display: none !important; }
+  body.mapping .mapbar { padding: 0 0 2mm; }
+  body.mapping .mapwrap { height: auto !important; padding: 0; overflow: hidden; }
+  body.mapping #mapBox { overflow: hidden; }
+  body.mapping .mapstage { transform: none !important; zoom: .67; }
+  body.mapping .mapstage .n { opacity: 1 !important; }
+  body.mapping .mapstage path.t { stroke-dashoffset: 0 !important; }
+  body.mapping .mapstage path.x, body.mapping .mapstage path.c { opacity: .6 !important; }
   body { background: #fff; font-size: 11pt; }
   .wrap { display: none; }
   #sheetBox { display: block !important; position: static; background: none; padding: 0; overflow: visible; }
@@ -328,9 +385,10 @@ footer a { color: var(--pink); text-decoration: none; }
         <div class="field"><label for="q3">Where will you get support?</label><textarea id="q3"></textarea></div>
         <div class="actions">
           <button class="btn primary" type="button" id="download">Make my sheet</button>
+          <button class="btn primary" type="button" id="makeMap">Make my map</button>
           <button class="btn" type="button" id="copyAll">Copy as text</button>
         </div>
-        <p class="note">Your sheet has your title, your answers and everything you kept. You can print it or save it as a PDF.</p>
+        <p class="note">Your sheet has your title, your answers and everything you kept. Your map shows where it all came from. It’s drawn fresh each time, so no two are the same. Print either one, or save it as a PDF.</p>
       </div>
     </div>
   </section>
@@ -339,6 +397,21 @@ footer a { color: var(--pink); text-decoration: none; }
     <span>A <a href="https://www.photopedagogy.com" target="_blank" rel="noopener">PhotoPedagogy</a> experiment · <a href="about.html">About Heading</a></span>
     <button class="link" type="button" id="reset">Start again</button>
   </footer>
+</div>
+
+<div id="mapBox" role="dialog" aria-modal="true" aria-label="Your map">
+  <div class="mapbar">
+    <span class="mapwm">The map of your working title</span>
+    <span class="maphint">Hover over anything to follow its threads.</span>
+    <span class="mapacts">
+      <button class="btn small" type="button" id="mapGrow">Watch it grow</button>
+      <button class="btn small" type="button" id="mapAgain">Rearrange</button>
+      <button class="btn small primary" type="button" id="mapPrint">Print</button>
+      <button class="btn small" type="button" id="closeMap">Close</button>
+    </span>
+  </div>
+  <div class="mapwrap"><div class="mapstage" id="mapStage"></div></div>
+  <div class="mapkey"><span><i></i>what you used</span><span><i class="g"></i>what was offered</span><span><i class="x"></i>shared ideas</span><span><i class="c"></i>where a phrase or picture comes from</span></div>
 </div>
 
 <div id="sheetBox" role="dialog" aria-modal="true" aria-label="Your sheet">
@@ -353,6 +426,7 @@ footer a { color: var(--pink); text-decoration: none; }
 
 <script src="words.js"></script>
 <script src="gallery.js"></script>
+<script src="map.js"></script>
 <script>
 (function () {
   var W = window.WHERE;
@@ -511,7 +585,8 @@ footer a { color: var(--pink); text-decoration: none; }
       { kind: 'A description', b: [{ p: 'desc', v: pools.desc[0], wrap: true }, { p: 'idea', v: id, inside: true }] }
     ];
     openBrick = null;
-    seedCtx = { ids: { subj: (S[0] || {}).id, meth: (M[0] || {}).id, idea: (I[0] || {}).id }, labels: labelsFor(chosen) };
+    seedCtx = { ids: { subj: (S[0] || {}).id, meth: (M[0] || {}).id, idea: (I[0] || {}).id }, labels: labelsFor(chosen),
+      ctx: { subjects: S.map(function (e) { return e.id; }), methods: M.map(function (e) { return e.id; }), ideas: I.map(function (e) { return e.id; }), pics: fp ? fp.files.slice() : [] } };
     var bor = shuffle(T.borrowed || []).slice(0, 5);
     var titles = shuffle(uniqA([].concat.apply([], S.concat(M, I).map(function (e) { return e.titles || []; }))).filter(function (x) { return bor.indexOf(x) < 0; })).slice(0, 7);
     /* plus one from the titles that suit anything */
@@ -582,7 +657,7 @@ footer a { color: var(--pink); text-decoration: none; }
     var inText = [].concat.apply([], seeds.map(function (sd) { return sd.b.filter(function (x) { return x.p === 'thing'; }).map(function (x) { return x.v; }); }))
       .filter(function (v) { return (t + ' ' + s).toLowerCase().indexOf(v.toLowerCase()) >= 0; })[0];
     var th = subjectIn(s) || subjectIn(t) || inText || (seeds[0] && seeds[0].b[0].v), id = seeds[0] && seeds[0].b[2].v;
-    return { t: t || 'Untitled, for now', s: s, base: s, shape: 'classic', ids: seedCtx.ids, read: th, noun: id, labels: seedCtx.labels, sw: {} };
+    return { t: t || 'Untitled, for now', s: s, base: s, shape: 'classic', ids: seedCtx.ids, read: th, noun: id, labels: seedCtx.labels, ctx: seedCtx.ctx, sw: {} };
   }
 
   /* ---------- Keeping ---------- */
@@ -604,7 +679,7 @@ footer a { color: var(--pink); text-decoration: none; }
     /* Arriving with nothing written yet: start from the heading last taken on to Decide, or the last one kept */
     if (!(state.mine.myTitle || '').trim() && !(state.mine.mySub || '').trim()) {
       var from = state.bench || state.kept[state.kept.length - 1];
-      if (from) { state.mine.myTitle = from.t === 'Untitled, for now' ? '' : from.t; state.mine.mySub = from.s || ''; save(); }
+      if (from) { state.mine.myTitle = from.t === 'Untitled, for now' ? '' : from.t; state.mine.mySub = from.s || ''; if (from.ctx) state.mine.ctx = from.ctx; save(); }
     }
     ['myTitle', 'mySub', 'q1', 'q2', 'q3'].forEach(function (id) { $(id).value = state.mine[id] || ''; });
     drawIntr();
@@ -696,9 +771,10 @@ footer a { color: var(--pink); text-decoration: none; }
       var cw = composed(); if (!cw) { $('cT').focus(); return; }
       var nt = cw.t === 'Untitled, for now' ? '' : cw.t;
       if (nt !== (state.mine.myTitle || '') || cw.s !== (state.mine.mySub || '')) { state.mine.myTitle = nt; state.mine.mySub = cw.s; delete state.mine.intr; }
+      state.mine.ctx = cw.ctx;
       state.bench = cw; save(); go(3); return;
     }
-    if (b.dataset.use) { var u = state.kept[+b.dataset.use]; state.mine.myTitle = u.t; state.mine.mySub = u.s; save(); drawDecide(); $('myTitle').focus(); return; }
+    if (b.dataset.use) { var u = state.kept[+b.dataset.use]; state.mine.myTitle = u.t; state.mine.mySub = u.s; if (u.ctx) state.mine.ctx = u.ctx; save(); drawDecide(); $('myTitle').focus(); return; }
     if (b.dataset.rework) {
       var rk = state.kept[+b.dataset.rework]; if (!seeds.length) generate(false); else go(2);
       $('cT').textContent = rk.t === 'Untitled, for now' ? '' : rk.t; $('cS').textContent = rk.s || ''; return;
@@ -740,6 +816,15 @@ footer a { color: var(--pink); text-decoration: none; }
       try { window.print(); } catch (err) {}
       return;
     }
+    if (b.id === 'makeMap') { document.body.classList.add('mapping'); $('mapBox').classList.add('on'); $('mapBox').scrollTop = 0; window.HeadingMap.render(state.mine, state.kept, false); return; }
+    if (b.id === 'mapGrow') { window.HeadingMap.grow(); return; }
+    if (b.id === 'mapAgain') { window.HeadingMap.render(state.mine, state.kept, true); return; }
+    if (b.id === 'mapPrint') {
+      var ps = document.createElement('style'); ps.id = 'mapPage'; ps.textContent = '@page { size: A4 landscape !important; margin: 7mm !important; }'; document.head.appendChild(ps);
+      var done = function () { var s = $('mapPage'); if (s) s.remove(); window.removeEventListener('afterprint', done); };
+      window.addEventListener('afterprint', done); window.print(); setTimeout(done, 60000); return;
+    }
+    if (b.id === 'closeMap') { window.HeadingMap.stop(); $('mapBox').classList.remove('on'); document.body.classList.remove('mapping'); $('makeMap').focus(); return; }
     if (b.id === 'closeSheet') { $('sheetBox').classList.remove('on'); $('download').focus(); return; }
     if (b.id === 'copyAll') {
       var txt = sheetText(), btn = b;
@@ -819,8 +904,8 @@ footer a { color: var(--pink); text-decoration: none; }
       if (p.idea && pick.ideas.indexOf(p.idea) < 0) pick.ideas.push(p.idea);
     });
     state.pick = pick;
-    fromPics = { key: JSON.stringify(pick), names: [], s: [], ideas: [] };
-    galSel.forEach(function (i) { var p = G.pictures[i]; fromPics.names.push(p.name); fromPics.s = fromPics.s.concat(p.s || []); fromPics.ideas = fromPics.ideas.concat(p.ideas || [], p.more || []); });
+    fromPics = { key: JSON.stringify(pick), names: [], files: [], s: [], ideas: [] };
+    galSel.forEach(function (i) { var p = G.pictures[i]; fromPics.names.push(p.name); fromPics.files.push(p.file); fromPics.s = fromPics.s.concat(p.s || []); fromPics.ideas = fromPics.ideas.concat(p.ideas || [], p.more || []); });
     drawCols(); generate(false);
     $('closeGallery').click();
     var out = $('chosen'); if (out) out.scrollIntoView({ behavior: 'smooth', block: 'start' });

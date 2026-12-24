@@ -1,0 +1,218 @@
+/* Heading: the map of a working title.
+   Drawn fresh each time from the student's choices, so no two are the same and none is kept.
+   Needs words.js and gallery.js loaded first. */
+(function () {
+  var W = window.WHERE, G = window.GALLERY || { pictures: [] };
+  var SW = 1400, SH = 1040, CX = 700, CY = 480;
+  var STOP = ' about after again also because before being between could every first from have into just like make more most much only other over same should some still such than that their them then there these they thing things this those through very what when where which while with would your yours photograph photographs photography ';
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function rnd(seed) { return function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
+  function shuffle(a, R) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(R() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function stems(text) {
+    return (' ' + String(text).toLowerCase().replace(/[^a-z\u00c0-\u024f\s-]/g, ' ') + ' ').split(/[\s-]+/)
+      .filter(function (w) { return w.length >= 4 && STOP.indexOf(' ' + w + ' ') < 0; })
+      .map(function (w) { return w.replace(/(ies)$/, 'y').replace(/(es|s|ing|ed)$/, '').slice(0, 7); });
+  }
+  function shares(a, b) { var sa = stems(a), sb = stems(b); return sa.some(function (x) { return x.length >= 4 && sb.indexOf(x) >= 0; }); }
+  function find(key, id) { return (W[key] || []).filter(function (e) { return e.id === id; })[0]; }
+  function credits() { return (W.tray && W.tray.credits) || {}; }
+
+  /* ---------- What goes on the map ---------- */
+  function build(mine, kept, R) {
+    var ctx = mine.ctx; if (!ctx) return null;
+    var used = [mine.myTitle, mine.mySub, mine.q1, mine.q2, mine.q3, mine.intr && mine.intr.q, mine.intr && mine.intr.answer]
+      .concat((kept || []).map(function (k) { return k.t + ' ' + (k.s || ''); })).join(' ').toLowerCase();
+    var isUsed = function (w) { var l = String(w).toLowerCase(); return used.indexOf(l) >= 0 || stems(l).some(function (s) { return s.length >= 5 && used.indexOf(s) >= 0; }); };
+    var N = [], byId = {}, X = [], C = [];
+    var add = function (n) { N.push(n); byId[n.id] = n; return n; };
+    var pick = function (list, k) {
+      list = (list || []).filter(Boolean);
+      var u = list.filter(isUsed).slice(0, Math.min(3, k)), rest = shuffle(list.filter(function (x) { return u.indexOf(x) < 0; }), R);
+      return u.concat(rest).slice(0, k);
+    };
+    var cr = credits()[(mine.myTitle || '').trim()];
+    add({ id: 'title', kind: 'title', used: true, html: '<h1>' + esc(mine.myTitle || 'Untitled, for now') + '</h1>' + (mine.mySub ? '<p>' + esc(mine.mySub) + '</p>' : '') + (cr ? '<div class="cr">Title after ' + esc(cr) + '</div>' : '') });
+    if (cr) { add({ id: 'k0', kind: 'cred', html: '<i>' + esc(mine.myTitle) + '</i><span>' + esc(cr) + '</span>' }); C.push(['k0', 'title']); }
+
+    /* the photographs: where the student began, or a couple for reference */
+    var pics = (ctx.pics || []).map(function (f) { return G.pictures.filter(function (p) { return p.file === f; })[0]; }).filter(Boolean);
+    var began = pics.length > 0;
+    if (!began) {
+      var scored = G.pictures.map(function (p) {
+        var s = (ctx.subjects.indexOf(p.subject) >= 0 ? 1 : 0) + (ctx.methods.indexOf(p.method) >= 0 ? 1 : 0) + (ctx.ideas.indexOf(p.idea) >= 0 ? 1 : 0);
+        return { p: p, s: s + R() * .5 };
+      }).filter(function (x) { return x.s >= 1; }).sort(function (a, b) { return b.s - a.s; });
+      pics = scored.slice(0, 2).map(function (x) { return x.p; });
+    }
+    pics.forEach(function (p, i) {
+      add({ id: 'p' + i, kind: 'photo', used: began, ref: !began, pic: p, parent: began ? 'title' : null,
+        html: '<img alt="" src="' + esc(p.file.replace('gallery/', 'gallery/t/')) + '">' + (began ? 'Begun from ' : 'For reference: ') + esc(p.name) + ', ' + p.year });
+    });
+
+    /* the chosen chips and what they open up */
+    var chips = [];
+    [['subjects', 'What you photograph'], ['methods', 'How you work'], ['ideas', 'What it’s about']].forEach(function (col) {
+      (ctx[col[0]] || []).forEach(function (id) { var e = find(col[0], id); if (e) chips.push({ e: e, key: col[0], label: col[1] }); });
+    });
+    chips = chips.slice(0, 5);
+    chips.forEach(function (c, b) {
+      var cid = 'c' + b;
+      add({ id: cid, kind: 'chip', b: b, L: 1, parent: 'title', used: true, html: '<small>' + c.label + '</small>' + esc(c.e.label) });
+      var l2 = pick(c.key === 'ideas' ? [c.e.noun].concat(c.e.ways || []) : c.e.s, chips.length > 3 ? 4 : 5);
+      var l2ids = l2.map(function (w, i) { var id = cid + 'a' + i; add({ id: id, text: w, b: b, L: 2, parent: cid, used: isUsed(w) }); return id; });
+      var l3 = pick(c.key === 'ideas' ? c.e.titles : c.e.think, chips.length > 3 ? 3 : 4);
+      var l3ids = l3.map(function (w, i) { var id = cid + 'b' + i; add({ id: id, kind: 'think', text: w, b: b, L: 3, parent: l2ids[Math.floor(R() * l2ids.length)], used: isUsed(w) }); return id; });
+      if (c.e.history) {
+        var sents = c.e.history.split(/(?<=\.)\s+/).filter(function (s) { return s.length < 150; });
+        shuffle(sents, R).slice(0, 2).forEach(function (s, i) { add({ id: cid + 'h' + i, kind: 'hist', text: s, b: b, L: 4, parent: l3ids[Math.floor(R() * l3ids.length)] || l2ids[0] }); });
+      }
+    });
+
+    /* the student's own words */
+    var notes = [];
+    if (mine.intr && mine.intr.q) notes.push({ id: 'n0', h: 'Interrupted by', t: mine.intr.q + ((mine.intr.answer || '').trim() ? '\n“' + mine.intr.answer.trim() + '”' : '') });
+    if ((mine.q1 || '').trim()) notes.push({ id: 'n1', h: 'Next', t: mine.q1.trim() });
+    if ((mine.q2 || '').trim()) notes.push({ id: 'n2', h: 'A question', t: mine.q2.trim() });
+    if ((mine.q3 || '').trim()) notes.push({ id: 'n3', h: 'Support', t: mine.q3.trim() });
+    notes.forEach(function (n) { add({ id: n.id, kind: 'note', used: true, parent: 'title', note: n.t, html: '<b>' + n.h + '</b>' + esc(n.t).replace(/\n/g, '<br>') }); });
+
+    /* threads between shared ideas: across branches, from notes, and from photographs */
+    var words = N.filter(function (n) { return n.L >= 2 && n.L <= 3; });
+    var cand = [];
+    for (var i = 0; i < words.length; i++) for (var j = i + 1; j < words.length; j++) {
+      var a = words[i], c2 = words[j];
+      if (a.b !== c2.b && shares(a.text, c2.text)) cand.push([a.id, c2.id, (a.used ? 2 : 0) + (c2.used ? 2 : 0) + R()]);
+    }
+    notes.forEach(function (n) { words.forEach(function (w) { if (shares(n.t, w.text)) cand.push([n.id, w.id, 3 + R()]); }); });
+    N.filter(function (n) { return n.kind === 'photo'; }).forEach(function (p) {
+      var rd = (p.pic.s || []).concat(p.pic.ideas || [], p.pic.more || []);
+      words.forEach(function (w) { if (rd.some(function (r) { return r.toLowerCase() === w.text.toLowerCase() || shares(r, w.text); })) cand.push([p.id, w.id, 2.5 + R()]); });
+      if (p.ref) chips.forEach(function (c, b) { if (p.pic.subject === c.e.id || p.pic.method === c.e.id || p.pic.idea === c.e.id) C.push([p.id, 'c' + b]); });
+    });
+    cand.sort(function (a, b) { return b[2] - a[2]; });
+    var per = {};
+    cand.forEach(function (e) { if (X.length >= 14) return; if ((per[e[0]] || 0) >= 3 || (per[e[1]] || 0) >= 3) return; X.push([e[0], e[1]]); per[e[0]] = (per[e[0]] || 0) + 1; per[e[1]] = (per[e[1]] || 0) + 1; });
+
+    /* where some of the words come from: credited statements and terms that share a word */
+    var crs = credits(), k = 1, takenC = {};
+    shuffle(Object.keys(crs), R).forEach(function (phrase) {
+      if (k > 3 || phrase === (mine.myTitle || '').trim()) return;
+      var hit = shuffle(words.concat(N.filter(function (n) { return n.kind === 'note'; })), R).filter(function (w) { return !takenC[w.id] && shares(phrase, w.text || w.note); })[0];
+      if (!hit) return;
+      takenC[hit.id] = 1; var id = 'k' + k++;
+      add({ id: id, kind: 'cred', html: '<i>' + esc(phrase) + '</i><span>' + esc(crs[phrase]) + '</span>' });
+      C.push([id, hit.id]);
+    });
+    return { N: N, byId: byId, X: X, C: C, began: began, branches: chips.length };
+  }
+
+  /* ---------- Drawing ---------- */
+  var M = null, stage = null, svg = null, timers = [], seed = 7;
+  var ANG = { 1: [-90], 2: [-155, -25], 3: [-150, -30, 92], 4: [-150, -30, 40, 140], 5: [-155, -90, -25, 45, 135] };
+
+  function place(R) {
+    var N = M.N, byId = M.byId, j = function (a) { return (R() - .5) * a; };
+    var base = ANG[Math.max(1, Math.min(5, M.branches))] || ANG[3], radius = { 1: 205, 2: 330, 3: 450, 4: 560 }, count = {}, seen = {};
+    N.forEach(function (n) { if (n.L) { var key = n.b + ':' + n.L; count[key] = (count[key] || 0) + 1; } });
+    var notePos = [[-330, 200], [310, 180], [-90, 340], [200, 330]], credPos = [[0, -440], [-610, -40], [600, -220], [540, 380]], ni = 0, ki = 0, pi = 0;
+    N.forEach(function (n) {
+      if (n.id === 'title') { n.x = CX - n.w / 2; n.y = CY - n.h / 2; n.r = j(2); return; }
+      if (n.kind === 'photo') {
+        if (n.used) { n.x = CX - n.w / 2 + (pi ? 170 : 0) + j(20); n.y = CY + 72 + j(10); }
+        else { n.x = CX - n.w / 2 + (pi ? 95 : -95) + j(30); n.y = CY - 330 + j(30); }
+        pi++; n.r = j(6); return;
+      }
+      if (n.L) {
+        var key = n.b + ':' + n.L, i = (seen[key] = (seen[key] || 0) + 1) - 1, m = count[key];
+        var span = n.L === 1 ? 0 : (n.L === 2 ? 62 : n.L === 3 ? 56 : 44);
+        if (M.branches > 3) span *= .8;
+        var a = (base[n.b] + (m > 1 ? (i / (m - 1) - .5) * span : 0) + j(10)) * Math.PI / 180, r = radius[n.L] + j(60);
+        n.x = CX + Math.cos(a) * r * 1.28 - n.w / 2; n.y = CY + Math.sin(a) * r * .86 - n.h / 2; n.r = j(n.kind === 'chip' ? 4 : 7); return;
+      }
+      if (n.kind === 'note') { var p = notePos[ni++ % 4]; n.x = CX + p[0] + j(60) - n.w / 2; n.y = CY + p[1] + j(40); n.r = j(6); return; }
+      if (n.kind === 'cred') { var q = credPos[ki++ % 4]; n.x = CX + q[0] + j(50) - n.w / 2; n.y = CY + q[1] + j(40); n.r = j(3); }
+    });
+    for (var it = 0; it < 260; it++) {
+      for (var a1 = 0; a1 < N.length; a1++) for (var b1 = a1 + 1; b1 < N.length; b1++) {
+        var P = N[a1], Q = N[b1], pad = 14;
+        var ox = Math.min(P.x + P.w, Q.x + Q.w) - Math.max(P.x, Q.x) + pad, oy = Math.min(P.y + P.h, Q.y + Q.h) - Math.max(P.y, Q.y) + pad;
+        if (ox > 0 && oy > 0) {
+          var dx = (Q.x + Q.w / 2) - (P.x + P.w / 2), dy = (Q.y + Q.h / 2) - (P.y + P.h / 2);
+          var pf = P.id === 'title' ? 0 : 1, qf = Q.id === 'title' ? 0 : 1, s = pf + qf || 1;
+          if (ox < oy) { var mx = ox / s * (dx < 0 ? -1 : 1); P.x -= mx * pf; Q.x += mx * qf; }
+          else { var my = oy / s * (dy < 0 ? -1 : 1); P.y -= my * pf; Q.y += my * qf; }
+        }
+      }
+    }
+    N.forEach(function (n) {
+      n.x = Math.max(10, Math.min(SW - 10 - n.w, n.x)); n.y = Math.max(10, Math.min(SH - 10 - n.h, n.y));
+      n.el.style.left = n.x + 'px'; n.el.style.top = n.y + 'px'; n.el.style.transform = 'rotate(' + n.r.toFixed(1) + 'deg)';
+    });
+    var mid = function (n) { return [n.x + n.w / 2, n.y + 4]; }, ctr = function (n) { return [n.x + n.w / 2, n.y + n.h / 2]; };
+    var slack = function (a, b, sag) {
+      var mx2 = (a[0] + b[0]) / 2, my2 = (a[1] + b[1]) / 2, len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      return 'M' + a[0].toFixed(1) + ',' + a[1].toFixed(1) + ' Q' + (mx2 + (R() - .5) * len * .15).toFixed(1) + ',' + (my2 + len * sag).toFixed(1) + ' ' + b[0].toFixed(1) + ',' + b[1].toFixed(1);
+    };
+    var out = '';
+    N.forEach(function (n) { if (!n.parent) return; var p = byId[n.parent];
+      out += '<path class="t' + (n.used && p.used ? ' used' : '') + '" data-a="' + n.id + '" data-b="' + p.id + '" d="' + slack(n.kind === 'photo' ? mid(n) : ctr(p), mid(n), .08) + '"/>'; });
+    M.X.forEach(function (e) { out += '<path class="x" data-a="' + e[0] + '" data-b="' + e[1] + '" d="' + slack(ctr(byId[e[0]]), ctr(byId[e[1]]), .12) + '"/>'; });
+    M.C.forEach(function (e) { out += '<path class="c" data-a="' + e[0] + '" data-b="' + e[1] + '" d="' + slack(ctr(byId[e[0]]), ctr(byId[e[1]]), .1) + '"/>'; });
+    svg.innerHTML = out;
+  }
+
+  function grow() {
+    timers.forEach(clearTimeout); timers = [];
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var N = M.N, paths = [].slice.call(svg.querySelectorAll('path'));
+    var order = N.filter(function (n) { return n.id === 'title'; })
+      .concat(N.filter(function (n) { return n.kind === 'photo' && n.used; }), N.filter(function (n) { return n.L === 1; }));
+    [2, 3, 4].forEach(function (L) {
+      var by = [0, 1, 2, 3, 4].map(function (b) { return N.filter(function (n) { return n.L === L && n.b === b; }); }), more = true, k = 0;
+      while (more) { more = false; by.forEach(function (list) { if (list[k]) { order.push(list[k]); more = true; } }); k++; }
+    });
+    order = order.concat(N.filter(function (n) { return n.kind === 'photo' && !n.used; }), N.filter(function (n) { return n.kind === 'note'; }), N.filter(function (n) { return n.kind === 'cred'; }));
+    N.forEach(function (n) { n.el.style.transition = 'none'; n.el.style.opacity = 0; n.el.style.transform = 'rotate(' + n.r.toFixed(1) + 'deg) translateY(-8px) scale(.94)'; });
+    paths.forEach(function (p) { p.style.transition = 'none'; if (p.classList.contains('t')) { var len = p.getTotalLength(); p.style.strokeDasharray = len; p.style.strokeDashoffset = len; } else p.style.opacity = 0; });
+    var t = 200;
+    order.forEach(function (n) {
+      t += n.id === 'title' ? 0 : (n.L === 1 || n.kind === 'photo') ? 520 : (n.kind === 'note' || n.kind === 'cred') ? 420 : 230;
+      var p = paths.filter(function (q) { return q.classList.contains('t') && q.dataset.a === n.id; })[0];
+      if (p) timers.push(setTimeout(function () { p.style.transition = 'stroke-dashoffset .6s ease-out'; p.style.strokeDashoffset = 0; }, Math.max(0, t - 420)));
+      if (n.kind === 'cred' || n.kind === 'photo') paths.forEach(function (q) { if (q.classList.contains('c') && q.dataset.a === n.id) timers.push(setTimeout(function () { q.style.transition = 'opacity .8s'; q.style.opacity = ''; }, t + 200)); });
+      timers.push(setTimeout(function () { n.el.style.transition = 'opacity .5s, transform .5s'; n.el.style.opacity = 1; n.el.style.transform = 'rotate(' + n.r.toFixed(1) + 'deg)'; }, t));
+    });
+    var xs = paths.filter(function (q) { return q.classList.contains('x'); });
+    xs.forEach(function (q, i) { timers.push(setTimeout(function () { q.style.transition = 'opacity .9s'; q.style.opacity = ''; }, t + 500 + i * 260)); });
+    timers.push(setTimeout(function () { paths.forEach(function (q) { q.style.strokeDasharray = ''; q.style.strokeDashoffset = ''; q.style.opacity = ''; q.style.transition = ''; }); N.forEach(function (n) { n.el.style.transition = ''; }); }, t + 500 + xs.length * 260 + 1200));
+  }
+
+  function fit() { if (!stage) return; var w = stage.parentNode.clientWidth, s = Math.min(1, w / SW); stage.style.transform = 'scale(' + s + ')'; stage.parentNode.style.height = (SH * s + 10) + 'px'; }
+
+  function render(mine, kept, newSeed) {
+    if (newSeed) seed = Math.floor(Math.random() * 1e6) + 1;
+    var R = rnd(seed);
+    M = build(mine, kept, R);
+    stage = document.getElementById('mapStage');
+    stage.innerHTML = '<svg class="threads" id="mapSvg"></svg>'; svg = document.getElementById('mapSvg');
+    if (!M) { stage.innerHTML = '<p class="mapnone">The map is drawn from the words Heading dealt you. Go back to Find, choose from the columns or begin with a photograph, then take a heading on to Decide.</p>'; stage.style.transform = ''; stage.parentNode.style.height = 'auto'; return false; }
+    M.N.forEach(function (n) {
+      var d = document.createElement('div');
+      d.className = 'n ' + (n.kind || '') + (n.used ? ' used' : '') + (n.ref ? ' ref' : '');
+      d.innerHTML = n.html || esc(n.text); stage.appendChild(d); n.el = d;
+      d.addEventListener('mouseenter', function () {
+        stage.classList.add('focus'); d.classList.add('on');
+        [].forEach.call(svg.querySelectorAll('path'), function (p) { if (p.dataset.a === n.id || p.dataset.b === n.id) { p.classList.add('on'); M.byId[p.dataset.a].el.classList.add('on'); M.byId[p.dataset.b].el.classList.add('on'); } });
+      });
+      d.addEventListener('mouseleave', function () { stage.classList.remove('focus'); [].forEach.call(stage.querySelectorAll('.on'), function (e) { e.classList.remove('on'); }); });
+    });
+    var imgs = [].slice.call(stage.querySelectorAll('img'));
+    var go = function () { M.N.forEach(function (n) { n.w = n.el.offsetWidth; n.h = n.el.offsetHeight; }); place(rnd(seed + 1)); fit(); grow(); };
+    Promise.all(imgs.map(function (im) { return im.complete ? 1 : new Promise(function (r) { im.onload = im.onerror = r; }); })).then(go);
+    return true;
+  }
+
+  window.HeadingMap = { render: render, grow: function () { if (M) grow(); }, fit: fit, stop: function () { timers.forEach(clearTimeout); timers = []; } };
+  window.addEventListener('resize', fit);
+})();
