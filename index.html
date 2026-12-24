@@ -150,6 +150,10 @@ input[type=text], textarea { font: inherit; font-size: 15px; padding: 9px 12px; 
 
 /* Stage 2 */
 .empty-bench { margin-top: 22px; color: var(--muted); }
+.returning { margin-top: 26px; padding: 14px 18px; background: var(--card); border: 1px solid var(--border); border-left: 3px solid var(--pink); border-radius: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+.returning[hidden] { display: none; }
+.returning p { margin: 0; color: var(--soft); }
+.returning .acts { display: flex; gap: 10px; }
 
 /* Stage 3 */
 .decide { display: grid; grid-template-columns: 1fr 1.25fr; gap: 18px; margin-top: 22px; align-items: start; }
@@ -244,6 +248,8 @@ footer a { color: var(--pink); text-decoration: none; }
   </div>
 
   <!-- 1 FIND -->
+  <div class="returning" id="returning" hidden></div>
+
   <section class="stage" id="stage1">
     <div class="introrow">
       <div class="introtext">
@@ -830,6 +836,20 @@ footer a { color: var(--pink); text-decoration: none; }
   }
   drawCount(); drawCols(); go(1);
   if (fromHash) { go(3); $('download').click(); }
+  /* Coming back to saved work, perhaps on a shared computer: say so, and let them choose */
+  else (function () {
+    var m = state.mine, n = state.kept.length, written = ['myTitle', 'mySub', 'q1', 'q2', 'q3'].some(function (k) { return (m[k] || '').trim(); });
+    if (!n && !written) return;
+    var what = n ? 'There ' + (n === 1 ? 'is 1 heading' : 'are ' + n + ' headings') + ' kept from earlier' : 'There is a working title from earlier';
+    $('returning').innerHTML = '<p>' + what + (m.myTitle ? ', including “' + esc(m.myTitle) + '”' : '') + '. Carry on, or start fresh?</p>' +
+      '<div class="acts"><button class="btn small" type="button" id="retKeep">Carry on</button><button class="btn small" type="button" id="retFresh">Start fresh</button></div>';
+    $('returning').hidden = false;
+    $('retKeep').addEventListener('click', function () { $('returning').hidden = true; });
+    $('retFresh').addEventListener('click', function () {
+      state.kept = []; state.mine = {}; state.bench = null; state.pick = { subjects: [], methods: [], ideas: [] };
+      save(); drawCount(); drawCols(); $('results').innerHTML = ''; seeds = []; $('chosen').hidden = true; $('returning').hidden = true; go(1);
+    });
+  })();
 })();
 </script>
 </body>
