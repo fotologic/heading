@@ -133,7 +133,9 @@ input[type=text], textarea { font: inherit; font-size: 15px; padding: 9px 12px; 
 .alt:hover, .frag:hover { border-color: var(--pink); }
 .tgroup-h { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: var(--faint); margin-top: 14px; }
 .frags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
-.frag { border: 1px solid var(--border); background: var(--bg); border-radius: 8px; padding: 3px 11px; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 18px; }
+.frag-by { display: block; text-align: left; font-family: 'Quicksand', sans-serif; font-weight: 500; font-size: 11px; color: var(--faint); letter-spacing: .02em; margin-top: -1px; }
+.credit-note { margin: 4px 0 0; font-size: 12.5px; color: var(--muted); }
+.frag { text-align: left; border: 1px solid var(--border); background: var(--bg); border-radius: 8px; padding: 3px 11px; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 18px; }
 .tblock { margin-top: 22px; border-top: 1px solid var(--border); padding-top: 18px; }
 .composer { position: sticky; top: 16px; }
 .cline { margin-top: 14px; border: 1.5px solid var(--border); border-radius: 10px; padding: 10px 12px 12px; }
@@ -199,6 +201,7 @@ footer a { color: var(--pink); text-decoration: none; }
 #sheet .kicker { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--pink); font-weight: 700; }
 #sheet h1 { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 44px; line-height: 1.05; margin-top: 8px; }
 #sheet .subt { font-size: 18px; margin-top: 6px; color: var(--soft); }
+#sheet .credit { font-size: 12px; color: var(--muted); margin-top: 2px; letter-spacing: .02em; }
 #sheet h2 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; margin-top: 30px; border-top: 2px solid var(--pink); padding-top: 10px; }
 #sheet .ans { margin-top: 6px; white-space: pre-wrap; min-height: 40px; }
 #sheet ul { list-style: none; margin-top: 8px; columns: 2; column-gap: 32px; }
@@ -217,6 +220,7 @@ footer a { color: var(--pink); text-decoration: none; }
   #sheet .kicker { font-size: 9pt; letter-spacing: .12em; text-transform: uppercase; color: #CB216E; font-weight: 700; }
   #sheet h1 { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 34pt; line-height: 1.05; margin-top: 4mm; }
   #sheet .subt { font-size: 14pt; margin-top: 2mm; color: #4a4741; }
+  #sheet .credit { font-size: 8.5pt; color: #7a766f; margin-top: 0.5mm; }
   #sheet h2 { font-size: 10pt; letter-spacing: .08em; text-transform: uppercase; margin-top: 9mm; border-top: .4mm solid #CB216E; padding-top: 3mm; }
   #sheet .ans { margin-top: 2mm; white-space: pre-wrap; min-height: 14mm; }
   #sheet ul { list-style: none; margin-top: 2mm; columns: 2; column-gap: 10mm; }
@@ -502,14 +506,16 @@ footer a { color: var(--pink); text-decoration: none; }
       '<p class="tgroup-h">Statements</p><div class="frags">' + shuffle(T.statements || []).slice(0, 4).map(fragB).join('') + '</div>' +
       '<p class="tgroup-h">Borrowed terms</p><div class="frags">' + bor.map(fragB).join('') + '</div></div></div>' +
       '<div class="bpanel composer"><h3>Your heading</h3>' +
-      '<div class="cline"><label for="cT">Title</label><div id="cT" contenteditable="true" spellcheck="true" role="textbox" data-ph="Tap a title, or type"></div></div>' +
+      '<div class="cline"><label for="cT">Title</label><div id="cT" contenteditable="true" spellcheck="true" role="textbox" data-ph="Tap a title, or type"></div></div><p class="credit-note" id="cCredit" hidden></p>' +
       '<div class="cline"><label for="cS">Subtitle</label><div id="cS" contenteditable="true" spellcheck="true" role="textbox" data-ph="Use a seed, or type. Optional"></div></div>' +
       '<p class="ctest">Now take it seriously for a minute: what’s the first photograph you’d make?</p>' +
       '<div class="cacts"><button class="btn primary small" type="button" id="cKeep">Keep</button><button class="btn small" type="button" id="cSwap" title="Swap title and subtitle">⇅ Swap</button><button class="btn small" type="button" id="cWork">On to decide →</button><button class="link" type="button" id="cClear">Clear</button><span class="note" id="cMsg"></span></div></div>';
     $('cT').textContent = keepT; $('cS').textContent = keepS;
     drawSeeds();
   }
-  function fragB(t) { return '<button class="frag" type="button" data-title="' + esc(t) + '">' + esc(t) + '</button>'; }
+  function creditOf(t) { var c = (W.tray && W.tray.credits) || {}; return c[(t || '').trim()] || ''; }
+  function fragB(t) { var c = creditOf(t); return '<button class="frag" type="button" data-title="' + esc(t) + '"' + (c ? ' title="after ' + esc(c) + '"' : '') + '>' + esc(t) + (c ? '<span class="frag-by">' + esc(c) + '</span>' : '') + '</button>'; }
+  function showCredit() { var n = $('cCredit'); if (!n) return; var c = creditOf($('cT').textContent); n.textContent = c ? 'Title after ' + c : ''; n.hidden = !c; }
   function seedText(s) {
     var out = '', wrap = null;
     s.b.forEach(function (x) {
@@ -630,7 +636,7 @@ footer a { color: var(--pink); text-decoration: none; }
     var date = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
     function a(id, q) { return '<h2>' + q + '</h2><div class="ans">' + esc(m[id] || '') + '</div>'; }
     return '<div class="kicker">My working title · ' + date + '</div>' +
-      '<h1>' + esc(m.myTitle || 'Untitled, for now') + '</h1>' +
+      '<h1>' + esc(m.myTitle || 'Untitled, for now') + '</h1>' + (creditOf(m.myTitle) ? '<div class="credit">Title after ' + esc(creditOf(m.myTitle)) + '</div>' : '') +
       (m.mySub ? '<div class="subt">' + esc(m.mySub) + '</div>' : '') + intrLine(m) +
       '<div class="wdtp">Where does this point?</div>' + a('q1', 'What will you photograph next?') + a('q2', 'What questions do you have?') + a('q3', 'Where will you get support?') +
       (state.kept.length ? '<h2>Kept along the way</h2><ul>' + state.kept.map(function (k) { return '<li><b>' + esc(k.t) + '</b><br>' + esc(k.s) + '</li>'; }).join('') + '</ul>' : '') +
@@ -643,7 +649,7 @@ footer a { color: var(--pink); text-decoration: none; }
   function intrLine(m) { var n = intrNote(m); return n ? '<div class="intrs">' + esc(n).replace(/\n/g, '<br>') + '</div>' : ''; }
   function sheetText() {
     var m = state.mine;
-    var lines = ['MY WORKING TITLE', (m.myTitle || 'Untitled, for now'), (m.mySub || ''), intrNote(m), '', 'WHERE DOES THIS POINT?', '',
+    var lines = ['MY WORKING TITLE', (m.myTitle || 'Untitled, for now') + (creditOf(m.myTitle) ? ' (after ' + creditOf(m.myTitle) + ')' : ''), (m.mySub || ''), intrNote(m), '', 'WHERE DOES THIS POINT?', '',
       'What will you photograph next?', m.q1 || '', '', 'What questions do you have?', m.q2 || '', '', 'Where will you get support?', m.q3 || ''];
     if (state.kept.length) { lines.push('', 'KEPT ALONG THE WAY'); state.kept.forEach(function (k) { lines.push(k.t, k.s, ''); }); }
     return lines.join('\n');
@@ -662,8 +668,8 @@ footer a { color: var(--pink); text-decoration: none; }
     if (b.classList.contains('brick')) { var k2 = [+b.dataset.sd, +b.dataset.bk]; openBrick = openBrick && openBrick[0] === k2[0] && openBrick[1] === k2[1] ? null : k2; drawSeeds(); return; }
     if (b.classList.contains('alt')) { seeds[+b.dataset.sd].b[+b.dataset.bk].v = b.dataset.v; drawSeeds(); return; }
     if (b.dataset.useseed) { $('cS').textContent = seedText(seeds[+b.dataset.useseed]); return; }
-    if (b.dataset.title) { $('cT').textContent = b.dataset.title; return; }
-    if (b.id === 'cSwap') { var st = $('cT').textContent; $('cT').textContent = $('cS').textContent; $('cS').textContent = st; return; }
+    if (b.dataset.title) { $('cT').textContent = b.dataset.title; showCredit(); return; }
+    if (b.id === 'cSwap') { var st = $('cT').textContent; $('cT').textContent = $('cS').textContent; $('cS').textContent = st; showCredit(); return; }
     if (b.id === 'cClear') { $('cT').textContent = ''; $('cS').textContent = ''; return; }
     if (b.id === 'cKeep') { var cp = composed(); if (!cp) { $('cT').focus(); return; } if (!isKept(cp)) keep(cp); $('cMsg').textContent = 'Kept'; setTimeout(function () { if ($('cMsg')) $('cMsg').textContent = ''; }, 1400); return; }
     if (b.id === 'cWork') {
@@ -729,6 +735,7 @@ footer a { color: var(--pink); text-decoration: none; }
   });
   $('go').addEventListener('click', function () { generate(false); });
   $('dealAgain').addEventListener('click', function () { generate(false); });
+  document.addEventListener('input', function (e) { if (e.target && e.target.id === 'cT') showCredit(); });
   $('surprise').addEventListener('click', function () {
     /* Keeps whatever the student has chosen and surprises the rest; if all three are chosen, changes one */
     var empty = COLS.filter(function (c) { return !state.pick[c.key].length; });
