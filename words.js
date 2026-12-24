@@ -161,6 +161,9 @@ window.WHERE = {
     { id: "memory", label: "Memory",
       gloss: "How photographs hold on to the past, and how they change it. Family albums, found photographs, archives.", noun: "memory", ways: ["memorials", "remembrance", "memorialisation", "nostalgia", "the family album", "relics", "the archive", "forgetting", "re-photographing", "what gets forgotten"],
       titles: ["Half remembered", "From memory", "Forgotten lessons", "Before it had a name", "The album", "Holding on", "The desk drawer", "Sealed with a kiss", "Memento mori", "Memory box", "Time capsule", "The indecisive memento", "Shadows fixed forever"] },
+    { id: "absence", label: "Absence",
+      gloss: "What isn’t there any more, or never was. Empty rooms, missing people and the gaps a photograph can’t fill. Every photograph shows something that has gone.", noun: "absence", ways: ["emptiness", "the empty chair", "what’s left behind", "loss", "grief", "mourning", "the missing", "empty rooms", "traces of use", "the space someone left", "disappearance", "waiting for someone", "the last photograph"],
+      titles: ["Not here", "Left behind", "What remains", "The empty chair", "Last seen", "Nobody home", "Vacancy", "Missing", "After", "Gone", "Room for one more", "In their absence"] },
 
     { id: "time", label: "Time",
       gloss: "What a photograph does to a moment: stopping it, stretching it, or showing it passing.", noun: "time", ways: ["mortality", "ephemerality", "waiting", "duration", "stillness", "memento mori", "the (in)decisive moment", "ritual", "the Anthropocene", "time passing"],
@@ -213,8 +216,8 @@ window.WHERE = {
       titles: ["In context","Out of context","Reading between the lines","Second reading","Depends who’s asking","Change of scene","Messages without a code"] },
 
     { id: "unsayable", label: "The ineffable",
-      gloss: "Ineffable means too great or too strange to be put into words. Silence, absence, wonder: the feeling a photograph gives you that you can’t explain.", noun: "the unsayable",
-      ways: ["the ineffable","silence","absence","wonder","the uncanny","the unseen","the punctum","grief", "what stays unsaid"],
+      gloss: "Ineffable means too great or too strange to be put into words. Silence, wonder, the uncanny: the feeling a photograph gives you that you can’t explain.", noun: "the unsayable",
+      ways: ["the ineffable","silence","wonder","the uncanny","the unseen","the punctum","what stays unsaid"],
       titles: ["Lost for words","Unspoken","Nothing to add","Speechless","The quiet part","Beyond words","Something and nothing"] }
   ],
 
