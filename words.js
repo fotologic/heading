@@ -249,9 +249,20 @@ window.WHERE = {
       "Silent surfaces": "Vilém Flusser",
       "A universe of dots": "Don DeLillo",
       "Certificates of presence": "Roland Barthes",
-      "Concrete fictions": "John Szarkowski"
+      "Concrete fictions": "John Szarkowski",
+      "Everything is propaganda": "Dorothea Lange",
+      "All photographs are manipulations": "Martha Rosler",
+      "A photographer is a kind of tourist": "Susan Sontag",
+      "Technical perfection is boring": "Andreas Feininger",
+      "You have to be ready for luck": "Neil Leifer",
+      "Photographs are fictions based on reality": "Martin Parr",
+      "f/8 and be there": "Weegee",
+      "Photography is 99.9% failure": "Alex Webb",
+      "Everything is interesting, even your doorstep": "Anna Fox",
+      "It’s easy to be a competent photographer": "Chuck Close",
+      "Photographers are detail workers": "Allan Sekula"
     },
-    statements: ["Photographs can hurt", "Nothing is ordinary", "The camera is never neutral", "Every picture leaves something out", "Seeing isn’t believing", "Photography is theft", "Photographs start with everything", "Photographs deal in surfaces", "Photographs can’t tell stories", "Photographs organise chaos", "Photographs are commodities", "Photographs are inadequate and overwhelming", "There are too many photographs", "A photograph can never be still", "Reality is a photocollage", "A photograph is a consolation", "Photographs are acts of love", "Photographs are like footprints or death masks"],
+    statements: ["Photographs can hurt", "Nothing is ordinary", "The camera is never neutral", "Every picture leaves something out", "Seeing isn’t believing", "Photography is theft", "Photographs start with everything", "Photographs deal in surfaces", "Photographs can’t tell stories", "Photographs organise chaos", "Photographs are commodities", "Photographs are inadequate and overwhelming", "There are too many photographs", "A photograph can never be still", "Reality is a photocollage", "A photograph is a consolation", "Photographs are acts of love", "Photographs are like footprints or death masks", "Everything is propaganda", "All photographs are manipulations", "A photographer is a kind of tourist", "Technical perfection is boring", "You have to be ready for luck", "Photographs are fictions based on reality", "f/8 and be there", "Photography is 99.9% failure", "Everything is interesting, even your doorstep", "It’s easy to be a competent photographer", "Photographers are detail workers"],
     borrowed: ["Terrain vague", "Convulsive beauty", "Et in Arcadia ego", "Transitional objects", "The flâneuse", "Memento mori", "The uncanny", "Edgelands", "Vernacular", "Wabi-sabi", "Are-bure-boke", "Making strange", "Mise en scène", "The sublime", "Mirrors and windows", "Happy accidents", "Mise en abyme", "Conversation piece", "Uncommon places", "The everyday", "Stupidly there", "What things look like photographed", "New facts", "Pictures within pictures", "The grey area", "Documentary uncertainty", "The poetic image", "The ethics of looking", "Paying attention", "Slowing down", "Personal effects", "Clocks for seeing", "The adventure of photography", "Objects and things", "Mirrors with a memory", "A vulgar addiction", "A pile of fragments", "Silent surfaces", "A universe of dots", "Certificates of presence", "Concrete fictions"],
     /* Ideas the tray leaves out (verbs, clauses) and singular ideas it makes plural */
     ideaSkip: ["attending to", "noticing", "finding", "getting lost", "re-photographing", "staging", "keeping things close", "the index", "what gets kept", "who gets under-represented", "who the city is for"],
@@ -263,6 +274,6 @@ window.WHERE = {
     /* Practical: the obvious questions a teacher would ask */
     practical: ["Which camera will you use? Why that one?", "Film or digital? What difference would it make?", "What time of day will you go?", "Do you need a tripod?", "Colour or black and white?", "Will you need to ask permission? Who from?", "How many photographs will you take on the first day? Try twelve.", "Landscape, portrait or square?", "Wide angle or close in?", "Where will you stand?", "Is anyone going with you?", "What will you do if it rains?", "Will you take notes as you go?", "What’s the light like there?", "How will you get there?"],
     /* Quizzical: suggestions in the spirit of Oblique Strategies */
-    quizzical: ["Start with the edges.", "Get too close.", "Do you need the viewfinder?", "Take some dice.", "Start at the end.", "Go back to your second idea.", "Make the mistake on purpose.", "Photograph what’s behind you.", "Only after dark.", "Within a hundred steps of home.", "Through a window.", "Only what’s left behind.", "What would you do if nobody would ever see it?", "Leave out the obvious.", "Make it smaller.", "Wait longer than is comfortable.", "One roll of film. No more.", "Turn round.", "What did you nearly photograph?", "What happens to the quality of your looking when you have your camera with you?", "How does a camera change your seeing?"]
+    quizzical: ["Start with the edges.", "Get too close.", "Do you need the viewfinder?", "Take some dice.", "Start at the end.", "Go back to your second idea.", "Make the mistake on purpose.", "Photograph what’s behind you.", "Only after dark.", "Within a hundred steps of home.", "Through a window.", "Only what’s left behind.", "What would you do if nobody would ever see it?", "Leave out the obvious.", "Make it smaller.", "Wait longer than is comfortable.", "One roll of film. No more.", "Turn round.", "What did you nearly photograph?", "What happens to the quality of your looking when you have your camera with you?", "How does a camera change your seeing?", "Finish the project you began. (Mark Power)", "Nothing happens when you sit at home. (Elliott Erwitt)", "Learn what to leave out. (after Gertrude Käsebier)"]
   },
 };
