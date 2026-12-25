@@ -589,6 +589,15 @@ footer a { color: var(--pink); text-decoration: none; }
         { duration: 1500, easing: 'cubic-bezier(.3,.6,.3,1)', fill: 'forwards' });
     });
   }
+  /* A little wobble when the pointer passes over a compass: it settles back where it was */
+  function jiggle(svg) {
+    var n = svg.querySelector('.needle'); if (!n || !n.animate || svg._jiggling) return;
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var a = needleAt, s = Math.random() < .5 ? -1 : 1; svg._jiggling = true;
+    var an = n.animate([a, a + s * 11, a - s * 7, a + s * 4, a - s * 1.5, a].map(function (v) { return { transform: 'rotate(' + v + 'deg)' }; }), { duration: 1100, easing: 'ease-out', fill: 'forwards' });
+    an.onfinish = an.oncancel = function () { svg._jiggling = false; };
+  }
+  [].forEach.call(document.querySelectorAll('.homecompass'), function (svg) { svg.addEventListener('pointerenter', function () { jiggle(svg); }); });
   function generate(allRandom) {
     wobble();
     var chosen = {}, auto = {};

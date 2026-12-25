@@ -35,6 +35,7 @@ p { margin-top: 12px; color: var(--soft); }
 .ex { margin-top: 16px; padding-left: 16px; border-left: 2px solid var(--border); }
 .ex b { display: block; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 22px; color: var(--text); line-height: 1.2; }
 .ex span { display: block; color: var(--soft); margin-top: 4px; }
+.compass .needle { transform-origin: 50px 50px; transform-box: view-box; transform: rotate(18deg); }
 .compass { float: right; width: 120px; height: 120px; margin: 4px 0 12px 24px; }
 .needle { transform-origin: 60px 52px; animation: wobble 6s ease-in-out infinite; }
 @keyframes wobble { 0% { transform: rotate(14deg); } 20% { transform: rotate(26deg); } 38% { transform: rotate(9deg); } 55% { transform: rotate(21deg); } 72% { transform: rotate(13deg); } 86% { transform: rotate(19deg); } 100% { transform: rotate(14deg); } }
@@ -86,7 +87,7 @@ footer a { color: var(--pink); text-decoration: none; }
     <svg class="compass" viewBox="0 0 100 100" aria-hidden="true">
       <circle cx="50" cy="50" r="44" fill="none" stroke="#3A3A40" stroke-width="1.6"/>
       <circle cx="50" cy="50" r="36" fill="none" stroke="#3A3A40" stroke-opacity=".22" stroke-width="1"/>
-      <g transform="rotate(18 50 50)"><polygon points="50,12 56,50 44,50" fill="#D02070"/><polygon points="50,88 56,50 44,50" fill="#C9C2B8"/></g>
+      <g class="needle"><polygon points="50,12 56,50 44,50" fill="#D02070"/><polygon points="50,88 56,50 44,50" fill="#C9C2B8"/></g>
       <circle cx="50" cy="50" r="3.5" fill="#fff" stroke="#3A3A40" stroke-width="1"/>
     </svg>
     <p>A heading is a title and also a direction of travel. Look closely at Heading’s compass: the needle hasn’t quite settled. A good working title is like that. It points somewhere without pinning you down, still undecided but going places.</p>
@@ -103,5 +104,19 @@ footer a { color: var(--pink); text-decoration: none; }
     <a href="./">Back to Heading</a>
   </footer>
 </div>
+<script>
+(function () {
+  var svg = document.querySelector('.compass'), n = svg && svg.querySelector('.needle'), busy = false;
+  if (!n || !n.animate) return;
+  svg.addEventListener('pointerenter', function () {
+    if (busy || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    var m = getComputedStyle(n).transform, c = 18;
+    if (m && m !== 'none') { var v = m.match(/matrix\(([^)]+)\)/); if (v) { var p = v[1].split(',').map(parseFloat); c = Math.round(Math.atan2(p[1], p[0]) * 180 / Math.PI); } }
+    var s = Math.random() < .5 ? -1 : 1; busy = true;
+    var an = n.animate([c, c + s * 12, c - s * 8, c + s * 4, c - s * 1.5, c].map(function (v) { return { transform: 'rotate(' + v + 'deg)' }; }), { duration: 1100, easing: 'ease-out' });
+    an.onfinish = an.oncancel = function () { busy = false; };
+  });
+})();
+</script>
 </body>
 </html>
