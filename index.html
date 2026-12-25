@@ -1086,7 +1086,9 @@ function saveMapImage() {
     mapImg = { blob: blob, url: URL.createObjectURL(blob), name: name + ' map.png' };
     out.src = mapImg.url; out.hidden = false; down.href = mapImg.url; down.download = mapImg.name; down.hidden = false;
     var file = new File([blob], mapImg.name, { type: 'image/png' });
-    if (navigator.canShare && navigator.canShare({ files: [file] })) { mapImg.file = file; share.hidden = false; }
+    var phone = /iPhone|iPad|iPod|Android/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+    /* Sharing a big picture from a computer's browser is unreliable (it can crash Chrome on a Mac), so computers just download */
+    if (phone && navigator.canShare && navigator.canShare({ files: [file] })) { mapImg.file = file; share.hidden = false; }
     msg.textContent = share.hidden ? 'Here’s your map. Download it to keep it or print it later, even at A3.' : 'Here’s your map. Save it to your photos to keep it or print it later, even at A3. You can also press and hold the picture.';
   }).catch(function () { wrap.remove(); msg.textContent = 'Sorry, the image couldn’t be made in this browser. You can still print the map, or take a screenshot.'; });
 }
