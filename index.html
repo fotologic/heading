@@ -50,7 +50,7 @@ button { font: inherit; cursor: pointer; }
 .introlinks a { color: var(--pink); font-weight: 700; text-underline-offset: 3px; }
 .introlinks .sep { color: var(--faint); }
 .homecompass { flex: none; width: 104px; height: 104px; margin-right: 4px; }
-.homecompass .needle { transform-origin: 60px 52px; transform-box: view-box; transform: rotate(18deg); }
+.homecompass .needle, .welcome .needle { transform-origin: 50px 50px; transform-box: view-box; transform: rotate(18deg); }
 @media (max-width: 760px) { .homecompass, .introlinks .sep { display: none; } .introlinks { flex-direction: column; gap: 8px; } }
 .lead { color: var(--soft); max-width: 44em; margin-top: 36px; font-size: 16px; }
 .stage { display: none; } .stage.on { display: block; }
@@ -215,6 +215,25 @@ footer a { color: var(--pink); text-decoration: none; }
 #sheet .foot { margin-top: 30px; font-size: 11px; color: var(--muted); }
 @media (max-width: 600px) { #sheet { padding: 28px 22px; } #sheet ul { columns: 1; } }
 
+
+/* Welcome, on a first visit, and from the name in the header */
+.welcome { position: fixed; inset: 0; z-index: 20; background: var(--bg); display: flex; align-items: center; justify-content: center; padding: 24px; transition: opacity .45s ease; }
+.welcome[hidden] { display: none; }
+.welcome.leaving { opacity: 0; }
+.welcomecard { text-align: center; max-width: 460px; }
+.welcomecompass { width: 132px; height: 132px; display: block; margin: 0 auto 22px; }
+.welcome h1 { font-family: 'Quicksand', sans-serif; font-weight: 500; font-size: 46px; letter-spacing: .01em; margin: 0 0 10px; color: var(--text); }
+.welcome p { color: var(--soft); font-size: 17px; line-height: 1.5; margin: 0 0 26px; }
+.welcome .btn { border-color: var(--pink); color: var(--pink); font-size: 16px; }
+.welcome .welcomefoot { font-size: 13px; color: var(--muted); margin: 28px 0 0; }
+.welcome .welcomefoot a { color: inherit; }
+.wordmark button.name { background: none; border: none; padding: 0; font-family: inherit; line-height: inherit; cursor: pointer; }
+.wordmark button.name:hover { color: var(--text); }
+@media (prefers-reduced-motion: no-preference) {
+  .welcome:not([hidden]) .needle { animation: settle 1.8s cubic-bezier(.3,.6,.3,1) both; }
+  @keyframes settle { 0% { transform: rotate(-60deg); } 35% { transform: rotate(40deg); } 60% { transform: rotate(8deg); } 80% { transform: rotate(23deg); } 100% { transform: rotate(18deg); } }
+}
+
 /* The map as an image */
 #imgBox { display: none; position: fixed; inset: 0; z-index: 13; background: rgba(40,36,30,.55); overflow: auto; }
 #imgBox.on { display: flex; align-items: flex-start; justify-content: center; }
@@ -225,6 +244,7 @@ footer a { color: var(--pink); text-decoration: none; }
 .mapexport { position: fixed; left: -20000px; top: 0; width: 1400px; padding: 24px 0 10px; background: var(--bg); }
 .mapexport .mapbar, .mapexport .mapkey { padding-left: 30px; padding-right: 30px; }
 .mapexport .mapstage { transform: none !important; }
+.mapexport .mapstage .n { box-shadow: none !important; }
 
 /* The map */
 #mapBox { display: none; position: fixed; inset: 0; background: var(--bg); z-index: 11; overflow: auto; }
@@ -322,12 +342,27 @@ footer a { color: var(--pink); text-decoration: none; }
 <body>
 <div class="wrap">
   <div class="top">
-    <div class="wordmark"><a href="https://www.photopedagogy.com" target="_blank" rel="noopener">Photo<span>Pedagogy</span></a><span class="name">Heading</span></div>
+    <div class="wordmark"><a href="https://www.photopedagogy.com" target="_blank" rel="noopener">Photo<span>Pedagogy</span></a><button type="button" class="name" id="showWelcome" title="What is Heading?">Heading</button></div>
     <nav class="steps" aria-label="Stages">
       <button type="button" data-step="1"><span class="n">1</span>Find</button>
       <button type="button" data-step="2"><span class="n">2</span>Work on it</button>
       <button type="button" data-step="3"><span class="n">3</span>Decide<span class="count" id="keptCount" hidden></span></button>
     </nav>
+  </div>
+
+  <div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-labelledby="welcomeName" hidden>
+    <div class="welcomecard">
+      <svg class="welcomecompass" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="44" fill="none" stroke="#3A3A40" stroke-width="1.6"/>
+        <circle cx="50" cy="50" r="36" fill="none" stroke="#3A3A40" stroke-opacity=".22" stroke-width="1"/>
+        <g class="needle"><polygon points="50,12 56,50 44,50" fill="#D02070"/><polygon points="50,88 56,50 44,50" fill="#C9C2B8"/></g>
+        <circle cx="50" cy="50" r="3.5" fill="#fff" stroke="#3A3A40" stroke-width="1"/>
+      </svg>
+      <h1 id="welcomeName">Heading</h1>
+      <p>An experimental title generator for photography projects.</p>
+      <button class="btn" type="button" id="welcomeGo">Where are you heading?</button>
+      <p class="welcomefoot"><a href="about.html">About Heading</a> · Made by <a href="https://www.photopedagogy.com" target="_blank" rel="noopener">PhotoPedagogy</a></p>
+    </div>
   </div>
 
   <!-- 1 FIND -->
@@ -339,15 +374,11 @@ footer a { color: var(--pink); text-decoration: none; }
         <p class="lead">Choose from one column or more, or leave it to chance. Heading gives you a few plain lines to start from. Change them one word at a time until something makes you laugh or makes you curious, then ask what you’d photograph first. Some of what you make will be daft. That’s often the way in. When you’ve decided, Heading makes you a sheet of what you chose and a map of how you got there.</p>
         <p class="introlinks"><a href="about.html">Why play with words? About Heading</a><span class="sep" aria-hidden="true">·</span><button type="button" class="textlink" id="openGallery">Or begin with a photograph</button></p>
       </div>
-      <svg class="homecompass" viewBox="0 0 120 120" aria-hidden="true">
-        <rect x="6" y="6" width="108" height="108" rx="6" fill="#fff" stroke="#3A3A40" stroke-width="3"/>
-        <circle cx="60" cy="52" r="30" fill="none" stroke="#3A3A40" stroke-width="3"/>
-        <g class="needle" id="homeNeedle">
-          <path d="M60 26 L67 52 L53 52 Z" fill="#D02070" stroke="#3A3A40" stroke-width="2.2" stroke-linejoin="round"/>
-          <path d="M60 78 L67 52 L53 52 Z" fill="#F7DEDE" stroke="#3A3A40" stroke-width="2.2" stroke-linejoin="round"/>
-        </g>
-        <circle cx="60" cy="52" r="3" fill="#3A3A40"/>
-        <rect x="24" y="92" width="72" height="8" rx="4" fill="#3A3A40"/>
+      <svg class="homecompass" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="44" fill="none" stroke="#3A3A40" stroke-width="1.6"/>
+        <circle cx="50" cy="50" r="36" fill="none" stroke="#3A3A40" stroke-opacity=".22" stroke-width="1"/>
+        <g class="needle" id="homeNeedle"><polygon points="50,12 56,50 44,50" fill="#D02070"/><polygon points="50,88 56,50 44,50" fill="#C9C2B8"/></g>
+        <circle cx="50" cy="50" r="3.5" fill="#fff" stroke="#3A3A40" stroke-width="1"/>
       </svg>
     </div>
     <section class="gallery" id="gallery" hidden>
@@ -376,15 +407,11 @@ footer a { color: var(--pink); text-decoration: none; }
         <p class="chosen" id="chosen" hidden></p>
         <p class="introlinks"><button type="button" class="textlink" id="dealAgain">Deal again</button><span class="sep" aria-hidden="true">·</span><button type="button" class="textlink" data-step="1">Back to the columns</button></p>
       </div>
-      <svg class="homecompass" viewBox="0 0 120 120" aria-hidden="true">
-        <rect x="6" y="6" width="108" height="108" rx="6" fill="#fff" stroke="#3A3A40" stroke-width="3"/>
-        <circle cx="60" cy="52" r="30" fill="none" stroke="#3A3A40" stroke-width="3"/>
-        <g class="needle">
-          <path d="M60 26 L67 52 L53 52 Z" fill="#D02070" stroke="#3A3A40" stroke-width="2.2" stroke-linejoin="round"/>
-          <path d="M60 78 L67 52 L53 52 Z" fill="#F7DEDE" stroke="#3A3A40" stroke-width="2.2" stroke-linejoin="round"/>
-        </g>
-        <circle cx="60" cy="52" r="3" fill="#3A3A40"/>
-        <rect x="24" y="92" width="72" height="8" rx="4" fill="#3A3A40"/>
+      <svg class="homecompass" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="44" fill="none" stroke="#3A3A40" stroke-width="1.6"/>
+        <circle cx="50" cy="50" r="36" fill="none" stroke="#3A3A40" stroke-opacity=".22" stroke-width="1"/>
+        <g class="needle"><polygon points="50,12 56,50 44,50" fill="#D02070"/><polygon points="50,88 56,50 44,50" fill="#C9C2B8"/></g>
+        <circle cx="50" cy="50" r="3.5" fill="#fff" stroke="#3A3A40" stroke-width="1"/>
       </svg>
     </div>
     <p class="empty-bench" id="noWords" hidden>No words yet. Go back to <button class="link" type="button" data-step="1">Find</button>, choose from the columns or begin with a photograph, then press “Show me some words”.</p>
@@ -1002,7 +1029,7 @@ function saveMapImage() {
   window.HeadingMap.stop();
   var wrap = document.createElement('div'); wrap.className = 'mapexport';
   wrap.innerHTML = '<div class="mapbar"><span class="mapwm">The map of your working title</span></div>';
-  var key = document.querySelector('#mapBox .mapkey').cloneNode(true); key.querySelector('.maphint') && key.querySelector('.maphint').remove(); wrap.appendChild(key);
+  var key = document.querySelector('#mapBox .mapkey').cloneNode(true); [].forEach.call(key.querySelectorAll('.maphint, .phoneonly'), function (e) { e.remove(); }); wrap.appendChild(key);
   var st = stage.cloneNode(true); st.removeAttribute('id'); st.classList.remove('focus', 'linking'); st.style.transform = 'none';
   [].forEach.call(st.querySelectorAll('.ox, .olink'), function (e) { e.remove(); });
   [].forEach.call(st.querySelectorAll('.cap'), function (e) { if (!e.textContent.trim()) e.remove(); else e.removeAttribute('contenteditable'); });
@@ -1055,6 +1082,26 @@ function prepMapPrint() {
 }
 window.addEventListener('beforeprint', prepMapPrint);
 window.addEventListener('afterprint', function () { document.body.classList.remove('portraitprint'); var s = document.getElementById('mapPage'); if (s) s.remove(); });
+</script>
+<script>
+/* Welcome: on a first visit with nothing saved, and whenever the name in the header is pressed */
+(function () {
+  var w = document.getElementById('welcome'), go = document.getElementById('welcomeGo'), KEY = 'heading-welcomed';
+  function open(e) { w.classList.remove('leaving'); w.hidden = false; if (e) go.focus(); }
+  function close() {
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    var n = w.querySelector('.needle'), still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (n && n.animate && !still) n.animate([18, 70, -30, 35, 10].map(function (v) { return { transform: 'rotate(' + v + 'deg)' }; }), { duration: 700, easing: 'ease-out', fill: 'forwards' });
+    setTimeout(function () { w.classList.add('leaving'); }, still ? 0 : 450);
+    setTimeout(function () { w.hidden = true; var n2 = w.querySelector('.needle'); n2 && n2.getAnimations && n2.getAnimations().forEach(function (a) { a.cancel(); }); }, still ? 50 : 900);
+  }
+  go.addEventListener('click', close);
+  document.getElementById('showWelcome').addEventListener('click', open);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !w.hidden) close(); });
+  var seen = false; try { seen = localStorage.getItem(KEY) === '1'; } catch (e) {}
+  var busy = !document.getElementById('returning').hidden || /#sheet=/.test(location.hash);
+  if (!seen && !busy) open();
+})();
 </script>
 </body>
 </html>
