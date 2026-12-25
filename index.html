@@ -354,7 +354,7 @@ footer a { color: var(--pink); text-decoration: none; }
     <div class="wordmark"><a href="https://www.photopedagogy.com" target="_blank" rel="noopener">Photo<span>Pedagogy</span></a><button type="button" class="name" id="showWelcome" title="What is Heading?">Heading</button></div>
     <nav class="steps" aria-label="Stages">
       <button type="button" data-step="1"><span class="n">1</span>Find</button>
-      <button type="button" data-step="2"><span class="n">2</span>Work on it</button>
+      <button type="button" data-step="2"><span class="n">2</span>Develop</button>
       <button type="button" data-step="3"><span class="n">3</span>Decide<span class="count" id="keptCount" hidden></span></button>
     </nav>
   </div>
@@ -763,7 +763,7 @@ footer a { color: var(--pink); text-decoration: none; }
     $('keptList').innerHTML = state.kept.length ? state.kept.map(function (k, i) {
       return '<li><div class="kt">' + esc(k.t) + '</div><div class="ks">' + esc(k.s) + '</div>' +
         '<div class="ka"><button class="link go" type="button" data-use="' + i + '">Use as my starting point</button>' +
-        '<button class="link" type="button" data-rework="' + i + '">Work on it again</button>' +
+        '<button class="link" type="button" data-rework="' + i + '">Develop it again</button>' +
         '<button class="link" type="button" data-drop="' + i + '">Remove</button></div></li>';
     }).join('') : '<li class="ks">Nothing kept yet. Press Keep under any title you like.</li>';
     /* Arriving with nothing written yet: start from the heading last taken on to Decide, or the last one kept */

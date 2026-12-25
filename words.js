@@ -135,8 +135,8 @@ window.WHERE = {
       titles: ["Heads or tails", "House rules", "Pick a card", "Left to chance", "Rules of the game", "Undecided", "A roll of the dice", "Freedom and constraint", "Unpredictable", "Viewfinders", "The cards", "Sleight of hand", "Chance-sent things", "Serendipity", "Shooting from the hip", "A cast of the dice", "Playing games, breaking the rules", "More or less", "Surprise, surprise"] },
 
     { id: "darkroom", label: "Darkroom experiments",
-      gloss: "Working with light-sensitive materials and chemistry: photograms, chemigrams, enlargements and mistakes worth keeping.", s: ["leaves", "lace", "hands", "things that cast shadows", "old negatives", "feathers", "glass", "keys", "threads", "flowers", "liquids"],
-      think: ["light", "chemistry", "the accidental", "the photogram", "materiality", "touch", "the index", "transformation"],
+      gloss: "Working with light, chemistry and light-sensitive materials. Photograms, cyanotypes, lumen prints, pinhole cameras and mistakes worth keeping.", s: ["leaves", "lace", "hands", "things that cast shadows", "old negatives", "feathers", "glass", "keys", "threads", "flowers", "liquids", "sunlight", "things on a windowsill"],
+      think: ["light", "chemistry", "the accidental", "the photogram", "materiality", "touch", "the index", "transformation", "cyanotype", "the ambrotype", "the lumen print", "the pinhole camera"],
       verbs: ["Developing", "Printing", "Drawing with light on", "Dealing with", "Observing the effects of", "Experimenting with"], short: "Darkroom",
       titles: ["Safelight", "Fixed", "Contact", "Wet prints", "Under the enlarger", "Focus finding", "The cutting room", "Lights out", "Atmosphere", "Developing", "Hanging up to dry", "The right filter", "Stop bath", "Chemical reactions", "Happy accidents"] },
 

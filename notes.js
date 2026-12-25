@@ -373,5 +373,9 @@ window.HEADING_NOTES = {
  "the still and the moving": "The line between photography and film. A still can feel full of movement, and a long, unmoving shot in a film can feel like a photograph.",
  "the single take": "Filming in one continuous shot, with no cuts. It asks for planning and patience, and it gives the viewer real time.",
  "stop motion": "Animation made by photographing objects a tiny step at a time and playing the frames in sequence. Everyday things can come alive.",
- "found footage": "Film or video made by someone else, such as home movies, CCTV, old newsreels and adverts, reused in new work. It raises the same questions as appropriation."
+ "found footage": "Film or video made by someone else, such as home movies, CCTV, old newsreels and adverts, reused in new work. It raises the same questions as appropriation.",
+ "cyanotype": "A camera-free process invented by John Herschel in 1842 that prints in Prussian blue. Paper is coated with iron salts and objects are laid on top, then the sun does the work. Anna Atkins used it for her seaweed specimens.",
+ "the ambrotype": "A one-off photograph on glass, made with the wet collodion process from the 1850s. The glass negative looks like a positive against a dark backing. The chemicals are hazardous, so it needs careful supervision.",
+ "the lumen print": "A print made by leaving objects on black-and-white photographic paper in sunlight, with no developer. The paper turns unexpected pinks, browns, purples and golds, which shift again when it is fixed.",
+ "the pinhole camera": "A camera with no lens, just a tiny hole in a light-tight box. Exposures take seconds or minutes, and almost anything can become a camera, from a biscuit tin to a whole room."
 };
