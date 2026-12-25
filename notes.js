@@ -361,5 +361,17 @@ window.HEADING_NOTES = {
  "the ineffable": "Too great or strange to be described. Some photographs move us in ways we can’t explain.",
  "silence": "Quiet, or the absence of words. Photographs are silent, which can make them powerful.",
  "the punctum": "Roland Barthes’s word for the small detail in a photograph that pricks you personally, often something the photographer never intended. He wrote about it in Camera Lucida (1980).",
- "what stays unsaid": "What’s left out or hinted at. Leaving things unsaid gives viewers room to bring their own meaning."
+ "what stays unsaid": "What’s left out or hinted at. Leaving things unsaid gives viewers room to bring their own meaning.",
+ "the long exposure": "Leaving the shutter open for seconds, minutes or even hours. Moving things blur or vanish while still things stay sharp, and time piles up in a single frame.",
+ "light painting": "Moving a torch, sparkler or phone light in front of the camera during a long exposure. The light draws lines in the picture that the eye never saw all at once.",
+ "timelapse": "A series of photographs taken at intervals and played back fast. Clouds race, flowers open, shadows sweep and cities seem to breathe.",
+ "the sequence": "A strip of frames showing a movement step by step. In the 1870s Eadweard Muybridge used rows of cameras to show how a horse gallops.",
+ "the cinematic": "Still photographs that look like moments from a film, with dramatic lighting, staged scenes and a story you can only guess at. Gregory Crewdson and Jeff Wall work this way, and so did Cindy Sherman in her Film Stills.",
+ "the edit": "Choosing which shots to keep and putting them in order. In film, the edit makes the meaning, much as sequencing does in a photobook.",
+ "sound": "What we hear changes what we see. Music, voices, silence and background noise can make the same pictures feel completely different.",
+ "the loop": "A clip that repeats endlessly, like a GIF. Loops can be hypnotic, funny, calming or unsettling, because nothing ever ends.",
+ "the still and the moving": "The line between photography and film. A still can feel full of movement, and a long, unmoving shot in a film can feel like a photograph.",
+ "the single take": "Filming in one continuous shot, with no cuts. It asks for planning and patience, and it gives the viewer real time.",
+ "stop motion": "Animation made by photographing objects a tiny step at a time and playing the frames in sequence. Everyday things can come alive.",
+ "found footage": "Film or video made by someone else, such as home movies, CCTV, old newsreels and adverts, reused in new work. It raises the same questions as appropriation."
 };

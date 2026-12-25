@@ -142,7 +142,7 @@ window.WHERE = {
 
     { id: "studio", label: "The Studio",
       gloss: "Controlling the light, the background and the pose. You build the picture instead of finding it.", s: ["objects on a table", "faces", "fabric", "fruit", "flowers", "props", "hands", "friends posing", "backdrops"],
-      think: ["control", "artifice", "the set-up", "lighting", "performance", "illusion", "staging", "precision"],
+      think: ["control", "artifice", "the set-up", "lighting", "performance", "illusion", "staging", "precision", "the cinematic"],
       verbs: ["Staging", "Arranging", "Lighting", "Adjusting", "Judging", "Controlling"], short: "Studio",
       titles: ["Against a white wall", "Hold still", "Set pieces", "On the table", "Backdrop", "Reflectors", "Flash light", "Tethered", "Controlled chaos", "Dressing up", "The eyes", "High lights, low lights", "Raising the tripod", "Look this way"] },
 
@@ -165,11 +165,18 @@ window.WHERE = {
       titles: ["Small print", "Caption required", "Some of the wrong words", "Footnotes", "In other words", "See it, say it", "This is not a pipe", "Misleading statements", "Typophoto", "One thing or another", "Photo stories", "Photopoetry"] },
 
     { id: "movement", label: "Movement",
-      gloss: "Photographing things in motion, with blur, long exposures or a sequence of frames.", s: ["dancers", "traffic", "crowds", "water", "wind", "sport", "trains", "animals", "swings", "lights at night"],
-      think: ["speed", "blur", "energy", "time", "rhythm", "the decisive moment", "flow", "duration"],
+      gloss: "Photographing things in motion, with blur, long exposures or a sequence of frames.", s: ["dancers", "traffic", "crowds", "water", "wind", "sport", "trains", "animals", "swings", "lights at night", "light trails", "fireworks", "clouds", "the night sky"],
+      think: ["speed", "blur", "energy", "time", "rhythm", "the decisive moment", "flow", "duration", "the long exposure", "light painting", "timelapse", "the sequence"],
       verbs: ["Following", "Chasing", "Blurring", "Waiting for", "Anticipating", "Describing"], short: "Movement",
       titles: ["Blur", "On the move", "Thirty seconds", "Not quite still", "Passing through", "Still moving", "Smudges", "In motion", "Gritty, grainy, blurry", "Streaks", "Light leaks", "Speed freak", "Timelapses", "Move it"] },
 
+    { id: "moving", label: "Moving image",
+      gloss: "Film, video and animation made with a camera. Duration, sound and the edit join the frame as things to decide.",
+      s: ["stop motion", "GIFs and loops", "a short film", "a single take", "a day in a minute", "hands at work", "a walk filmed", "the view from a window", "found footage", "your street on film"],
+      think: ["the edit", "sound", "the loop", "the still and the moving", "the cinematic", "the single take", "stop motion", "found footage"],
+      verbs: ["Filming", "Editing", "Looping", "Animating", "Cutting", "Sequencing"],
+      short: "Moving image",
+      titles: ["Rolling", "Take one", "Cut", "Loop", "Twenty-four frames", "Slow motion", "Fade to black", "Rewind", "Moving pictures", "The long take", "Frame by frame", "Credits"] },
     { id: "walking", label: "Walking",
       gloss: "Making work on foot: drifting, following a route, mapping. The walk shapes the pictures as much as the camera does.", s: ["routes", "paths", "corners", "what you pass", "edges", "footbridges", "alleys", "signposts", "the way home", "shortcuts"],
       think: ["the dérive", "wandering", "getting lost", "the journey", "mapping", "rhythm", "drifting", "attention"],
