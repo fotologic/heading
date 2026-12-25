@@ -28,6 +28,7 @@ body { background: var(--bg); color: var(--text); font-family: 'Quicksand', sans
 .back:hover, .wordmark a:hover { text-decoration: underline; }
 article { max-width: 40em; margin-top: 44px; }
 h1 { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(36px, 5vw, 52px); line-height: 1.05; }
+.motto { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 22px; color: var(--muted); margin: 6px 0 22px; }
 .intro { font-family: 'Cormorant Garamond', serif; font-size: 23px; line-height: 1.4; color: var(--soft); margin-top: 18px; }
 h2 { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; margin-top: 44px; color: var(--pink); }
 p { margin-top: 12px; color: var(--soft); }
@@ -52,6 +53,7 @@ footer a { color: var(--pink); text-decoration: none; }
 
   <article>
     <h1>About Heading</h1>
+    <p class="motto">Words that might help.</p>
     <p class="intro">Heading is about how words can lead to pictures. Sometimes you need a sign to show you a way: a few words to indicate a possible direction. Heading helps you find the words.</p>
     <p>It can get you started with a photography project. It can help you keep going when you’re a bit stuck. It can help you find words to match images you’ve already made.</p>
 
@@ -81,21 +83,18 @@ footer a { color: var(--pink); text-decoration: none; }
     <div class="ex"><b>Rewilding / Paying attention to getting dressed</b><span>What happens if you treat your wardrobe as a wilderness?</span></div>
 
     <h2>A sort-of direction</h2>
-    <svg class="compass" viewBox="0 0 120 120" aria-hidden="true">
-      <rect x="6" y="6" width="108" height="108" rx="6" fill="#fff" stroke="#3A3A40" stroke-width="3"/>
-      <circle cx="60" cy="52" r="30" fill="none" stroke="#3A3A40" stroke-width="3"/>
-      <g class="needle">
-        <path d="M60 26 L67 52 L53 52 Z" fill="#D02070" stroke="#3A3A40" stroke-width="2.2" stroke-linejoin="round"/>
-        <path d="M60 78 L67 52 L53 52 Z" fill="#F7DEDE" stroke="#3A3A40" stroke-width="2.2" stroke-linejoin="round"/>
-      </g>
-      <circle cx="60" cy="52" r="3" fill="#3A3A40"/>
-      <rect x="24" y="92" width="72" height="8" rx="4" fill="#3A3A40"/>
+    <svg class="compass" viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="44" fill="none" stroke="#3A3A40" stroke-width="1.6"/>
+      <circle cx="50" cy="50" r="36" fill="none" stroke="#3A3A40" stroke-opacity=".22" stroke-width="1"/>
+      <g transform="rotate(18 50 50)"><polygon points="50,12 56,50 44,50" fill="#D02070"/><polygon points="50,88 56,50 44,50" fill="#C9C2B8"/></g>
+      <circle cx="50" cy="50" r="3.5" fill="#fff" stroke="#3A3A40" stroke-width="1"/>
     </svg>
-    <p>A heading is a title and also a direction of travel. Look closely at the compass in Heading’s icon: the needle hasn’t quite settled. A good working title is like that. It points somewhere without pinning you down, still undecided but going places.</p>
+    <p>A heading is a title and also a direction of travel. Look closely at Heading’s compass: the needle hasn’t quite settled. A good working title is like that. It points somewhere without pinning you down, still undecided but going places.</p>
 
     <h2>Relatives and thanks</h2>
     <p>Heading is one of a family of free PhotoPedagogy apps. <a href="https://convivial.photopedagogy.com">Convivial</a> plays games with looking at photographs together. Heading plays with the words that go beside them. <a href="https://diptych.photopedagogy.com">Diptych</a>, <a href="https://sequence.photopedagogy.com">Sequence</a> and <a href="https://two-or-three.photopedagogy.com">Two or Three</a> are about putting photographs together.</p>
     <p>The statements and borrowed terms come from photographers, critics and writers, who are named where Heading uses them.</p>
+    <p>Heading’s motto, “words that might help”, is a deliberate misquotation of Robert Adams’s <a href="https://beyondwords.co.uk/words-that-helped" target="_blank" rel="noopener"><i>Words That Helped</i></a>.</p>
     <p>Interrupt was Will Nicholls’s idea. The photographs in the gallery were made by former students at Thomas Tallis School, with thanks.</p>
   </article>
 
