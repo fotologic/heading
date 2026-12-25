@@ -92,11 +92,18 @@ window.WHERE = {
   /* Column 2: how you work */
   methods: [
     { id: "documentary", label: "Documentary style",
-      gloss: "Straight, unstaged photographs of the world as it is, made with care for form. A record that is also a picture.", s: ["shopfronts", "workplaces", "high streets", "people at work", "signs", "buildings as they are", "everyday interiors", "small towns", "markets", "the way things are"],
-      think: ["the record", "the document", "witness", "objectivity", "the vernacular", "plainness", "evidence", "care"],
+      gloss: "Pictures with the plain look of a record, made with an artist’s eye. Walker Evans’s term for work in the grey area between document and art.", s: ["shopfronts", "workplaces", "high streets", "people at work", "signs", "buildings as they are", "everyday interiors", "small towns", "markets", "the way things are"],
+      think: ["the record", "the document", "the grey area", "the look of a document", "objectivity", "the vernacular", "plainness", "evidence", "care", "the mugshot", "the medical image", "the crime scene"],
       verbs: ["Documenting", "Recording", "Observing", "Analysing", "Noticing", "Framing"], short: "Documentary style",
       titles: ["As found", "On record", "Matter of fact", "Fly on the wall", "Field work", "Witness", "Day in, day out", "The facts of the matter", "Nothing added", "In plain view", "Straight photography"] },
 
+    { id: "news", label: "Photojournalism",
+      gloss: "Photographs that report what is happening, for the news and the public record. Now anyone with a phone can do it.",
+      s: ["local events", "protests and marches", "the morning after", "community meetings", "a story in your area", "people affected by a decision", "queues", "notices and announcements", "what’s happening on your street", "the aftermath"],
+      think: ["the story", "the event", "citizen journalism", "witness", "access", "the courtroom", "the photo essay", "news value", "the front page", "ethics", "the deadline"],
+      verbs: ["Reporting", "Covering", "Following", "Witnessing", "Investigating", "Telling"],
+      short: "Photojournalism",
+      titles: ["On the ground", "Eyewitness", "Developing story", "The day after", "Below the fold", "Local news", "Off the record", "Caught on camera", "Here and now", "Breaking"] },
     { id: "portrait", label: "Environmental portraiture",
       gloss: "Photographing people out in the world. The location tells us something a studio couldn’t.", s: ["people at work", "neighbours", "shopkeepers", "people in their rooms", "people and their things", "local characters", "people where they belong", "club members", "people at home"],
       think: ["encounter", "respect", "consent", "the gaze", "belonging", "identity", "dignity", "collaboration"],
