@@ -234,6 +234,15 @@ footer a { color: var(--pink); text-decoration: none; }
   @keyframes settle { 0% { transform: rotate(-60deg); } 35% { transform: rotate(40deg); } 60% { transform: rotate(8deg); } 80% { transform: rotate(23deg); } 100% { transform: rotate(18deg); } }
 }
 
+
+/* Notes on words to think about */
+.nw { background: none; border: none; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; text-decoration: underline dotted; text-decoration-color: #b9b2a8; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.nw:hover, .nw[aria-expanded="true"] { color: var(--pink); text-decoration-color: var(--pink); }
+.nw:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; border-radius: 2px; }
+.notepop { position: absolute; z-index: 30; max-width: 320px; background: #fff; border: 1px solid var(--border); border-left: 3px solid var(--pink); border-radius: 4px; padding: 11px 14px 12px; box-shadow: 0 8px 24px rgba(0,0,0,.10); font-size: 14px; line-height: 1.5; color: var(--soft); }
+.notepop[hidden] { display: none; }
+.notepop b { display: block; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: 18px; color: var(--text); margin-bottom: 3px; }
+
 /* The map as an image */
 #imgBox { display: none; position: fixed; inset: 0; z-index: 13; background: rgba(40,36,30,.55); overflow: auto; }
 #imgBox.on { display: flex; align-items: flex-start; justify-content: center; }
@@ -493,6 +502,7 @@ footer a { color: var(--pink); text-decoration: none; }
 </div>
 
 <script src="words.js"></script>
+<script src="notes.js"></script>
 <script src="gallery.js"></script>
 <script src="map.js"></script>
 <script>
@@ -531,6 +541,9 @@ footer a { color: var(--pink); text-decoration: none; }
   function drawCount() { var c = $('keptCount'); c.hidden = !state.kept.length; c.textContent = state.kept.length; }
 
   /* ---------- Stage 1: columns ---------- */
+  /* A word with a note becomes a button that opens it */
+  var NOTES = window.HEADING_NOTES || {};
+  function nw(w) { return NOTES[w] ? '<button type="button" class="nw" data-note="' + esc(w) + '" aria-expanded="false">' + esc(w) + '</button>' : esc(w); }
   function drawCols() {
     $('cols').innerHTML = COLS.map(function (c, n) {
       var sel = state.pick[c.key].map(function (id) { return find(c.key, id); });
@@ -544,8 +557,8 @@ footer a { color: var(--pink); text-decoration: none; }
         '<div class="gloss' + (sel.length ? '' : ' empty') + '">' +
         (sel.length ? sel.map(function (e) { var ways = e.ways || (Array.isArray(e.s) ? e.s : null);
           return '<div class="gblock"><p class="gl">' + (sel.length > 1 ? '<b>' + esc(e.label) + '.</b> ' : '') + esc(e.gloss) + '</p>' +
-            (ways ? '<div class="ways"><span class="wl">Some ways in</span>' + ways.map(esc).join(' · ') + '</div>' : '') +
-            (e.think ? '<div class="think"><span class="wl">To think about</span>' + e.think.map(esc).join(' · ') + '</div>' : '') +
+            (ways ? '<div class="ways"><span class="wl">Some ways in</span>' + ways.map(nw).join(' · ') + '</div>' : '') +
+            (e.think ? '<div class="think"><span class="wl">To think about</span>' + e.think.map(nw).join(' · ') + '</div>' : '') +
             (e.history ? '<details class="hist"><summary>A bit of history</summary><p>' + esc(e.history) + '</p></details>' : '') + '</div>'; }).join('') : 'Choose one, or leave this column out.') +
         '</div></section>';
     }).join('');
@@ -1110,6 +1123,34 @@ window.addEventListener('afterprint', function () { document.body.classList.remo
   var seen = false; try { seen = localStorage.getItem(KEY) === '1'; } catch (e) {}
   var busy = !document.getElementById('returning').hidden || /#sheet=/.test(location.hash);
   if (!seen && !busy) open();
+})();
+</script>
+<div class="notepop" id="notePop" role="note" aria-live="polite" hidden></div>
+<script>
+/* One small note at a time, under the word that was tapped */
+(function () {
+  var pop = document.getElementById('notePop'), cur = null, NOTES = window.HEADING_NOTES || {};
+  function close() { pop.hidden = true; if (cur) cur.setAttribute('aria-expanded', 'false'); cur = null; }
+  function open(b) {
+    var w = b.getAttribute('data-note'), n = NOTES[w]; if (!n) return;
+    if (cur) cur.setAttribute('aria-expanded', 'false');
+    cur = b; b.setAttribute('aria-expanded', 'true');
+    pop.innerHTML = ''; var h = document.createElement('b'); h.textContent = w; var p = document.createElement('span'); p.textContent = n;
+    pop.appendChild(h); pop.appendChild(p); pop.hidden = false;
+    var r = b.getBoundingClientRect(), vw = document.documentElement.clientWidth, pw = Math.min(320, vw - 24);
+    pop.style.maxWidth = pw + 'px';
+    var left = Math.max(12, Math.min(r.left + window.scrollX, window.scrollX + vw - pop.offsetWidth - 12));
+    var top = r.bottom + window.scrollY + 8;
+    if (r.bottom + pop.offsetHeight + 16 > window.innerHeight && r.top > pop.offsetHeight + 16) top = r.top + window.scrollY - pop.offsetHeight - 8;
+    pop.style.left = left + 'px'; pop.style.top = top + 'px';
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.nw');
+    if (b) { e.preventDefault(); if (b === cur) close(); else open(b); return; }
+    if (!pop.contains(e.target)) close();
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pop.hidden) { var b = cur; close(); b && b.focus(); } });
+  window.addEventListener('resize', close);
 })();
 </script>
 </body>
