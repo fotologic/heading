@@ -381,7 +381,7 @@ footer a { color: var(--pink); text-decoration: none; }
   <section class="stage" id="stage1">
     <div class="introrow">
       <div class="introtext">
-        <p class="lead">Choose from one column or more, or leave it to chance. Heading gives you a few plain lines to start from. Change them one word at a time until something makes you laugh or makes you curious, then ask what you’d photograph first. Some of what you make will be daft. That’s often the way in. When you’ve decided, Heading makes you a sheet of what you chose and a map of how you got there.</p>
+        <p class="lead">Choose from one column or more, or leave it to chance. Heading gives you a few lines to start from. Change them one word at a time until something makes you laugh or makes you curious, then ask what you’d photograph first. Some of what you make will be daft. That’s often the way in. When you’ve decided, Heading makes you a sheet of what you chose and a map of how you got there.</p>
         <p class="introlinks"><a href="about.html">Why play with words? About Heading</a><span class="sep" aria-hidden="true">·</span><button type="button" class="textlink" id="openGallery">Or begin with a photograph</button></p>
       </div>
       <svg class="homecompass" viewBox="0 0 100 100" aria-hidden="true">
@@ -686,7 +686,7 @@ footer a { color: var(--pink); text-decoration: none; }
     var keepT = $('cT') ? $('cT').textContent : '', keepS = $('cS') ? $('cS').textContent : '';
     $('results').className = 'results build';
     $('results').innerHTML =
-      '<div class="bpanel"><h3>Seeds for a subtitle</h3><p class="bsub">Start here: four plain lines made from your choices. Tap an underlined word to swap it. Try something you wouldn’t expect.</p><div id="seedList"></div>' +
+      '<div class="bpanel"><h3>Seeds for a subtitle</h3><p class="bsub">Start here: four lines made from your choices. Tap an underlined word to swap it. Try something you wouldn’t expect.</p><div id="seedList"></div>' +
       '<div class="tblock"><h3>Titles</h3><p class="bsub">Tap one to use it as your title.</p>' +
       '<p class="tgroup-h">From your choices</p><div class="frags">' + titles.map(fragB).join('') + '</div>' +
       '<p class="tgroup-h">Statements</p><div class="frags">' + shuffle(T.statements || []).slice(0, 4).map(fragB).join('') + '</div>' +
