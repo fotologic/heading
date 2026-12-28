@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://heading.photopedagogy.com/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Nunito:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root { --pink: #CB216E; --text: #1c1c1a; --soft: #4a4741; --muted: #7a766f; --faint: #9a9690; --border: #e4e0da; --bg: #f6f4ef; --ink: #3A3A40; }
@@ -20,10 +20,10 @@ html { -webkit-text-size-adjust: 100%; }
 body { background: var(--bg); color: var(--text); font-family: 'Quicksand', sans-serif; font-size: 16px; line-height: 1.6; font-weight: 500; }
 .wrap { max-width: 1100px; margin: 0 auto; padding: 56px 22px 64px; }
 .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; }
-.wordmark { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; }
+.wordmark { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; }
 .wordmark a { font-size: 15px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; text-decoration: none; color: var(--text); }
 .wordmark a span { font-weight: 500; color: var(--faint); }
-.wordmark a.name { color: var(--pink); }
+.wordmark a.name { font-size: 10px; font-weight: 500; letter-spacing: .14em; color: var(--faint); }
 .back { color: var(--pink); font-weight: 700; font-size: 14px; text-decoration: none; }
 .back:hover, .wordmark a:hover { text-decoration: underline; }
 article { max-width: 40em; margin-top: 44px; }
@@ -43,6 +43,10 @@ p { margin-top: 12px; color: var(--soft); }
 a { color: var(--pink); }
 footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
 footer a { color: var(--pink); text-decoration: none; }
+
+/* Type: Nunito for reading, Quicksand for labels, headings and links */
+body { font-family: 'Nunito', sans-serif; }
+h1, h2, h3, .wordmark, .back, footer { font-family: 'Quicksand', sans-serif; }
 </style>
 </head>
 <body>
