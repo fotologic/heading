@@ -388,7 +388,7 @@ h1, h2, h3, h4, .wordmark, .steps button, .chip, .btn, .link, .textlink, .introl
   <section class="stage" id="stage1">
     <div class="introrow">
       <div class="introtext">
-        <p class="lead">Choose from one column or more, or leave it to chance. Heading gives you a few lines to start from. Change them one word at a time until something makes you laugh or makes you curious, then ask what you’d photograph first. Some of what you make will be daft. That’s often the way in. When you’ve decided, Heading makes you a sheet of what you chose and a map of how you got there.</p>
+        <p class="lead">Choose from one column or more, or leave it to chance. Start with whichever column you like. You don’t need all three yet, and what a project is about often arrives last. Heading gives you a few lines to start from. Change them one word at a time until something makes you laugh or makes you curious, then ask what you’d photograph first. Some of what you make will be daft. That’s often the way in. When you’ve decided, Heading makes you a sheet of what you chose and a map of how you got there.</p>
         <p class="introlinks"><a href="about.html">Why play with words? About Heading</a><span class="sep" aria-hidden="true">·</span><button type="button" class="textlink" id="openGallery">Or begin with a photograph</button></p>
       </div>
       <svg class="homecompass" viewBox="0 0 100 100" aria-hidden="true">
@@ -509,10 +509,10 @@ h1, h2, h3, h4, .wordmark, .steps button, .chip, .btn, .link, .textlink, .introl
   <div id="sheet"></div>
 </div>
 
-<script src="words.js?v=20261230"></script>
-<script src="notes.js?v=20261230"></script>
-<script src="gallery.js?v=20261230"></script>
-<script src="map.js?v=20261230"></script>
+<script src="words.js?v=20261231"></script>
+<script src="notes.js?v=20261231"></script>
+<script src="gallery.js?v=20261231"></script>
+<script src="map.js?v=20261231"></script>
 <script>
 (function () {
   var W = window.WHERE;
@@ -555,9 +555,9 @@ h1, h2, h3, h4, .wordmark, .steps button, .chip, .btn, .link, .textlink, .introl
   function drawCols() {
     $('cols').innerHTML = COLS.map(function (c, n) {
       var sel = state.pick[c.key].map(function (id) { return find(c.key, id); });
-      return '<section class="col"><div class="colhead"><h2><span class="num">' + (n + 1) + '</span>' + c.title + '</h2>' +
+      return '<section class="col"><div class="colhead"><h2>' + c.title + '</h2>' +
         '<button class="link" type="button" data-dice="' + c.key + '">Surprise me</button></div>' +
-        '<p class="hint">Choose one or two.</p>' +
+        '<p class="hint">Choose up to two.</p>' +
         '<div class="chips" role="group" aria-label="' + esc(c.title) + '">' +
         W[c.key].map(function (e) {
           return '<button class="chip" type="button" data-col="' + c.key + '" data-id="' + e.id + '" aria-pressed="' + (state.pick[c.key].indexOf(e.id) >= 0) + '">' + esc(e.label) + '</button>';
@@ -567,7 +567,7 @@ h1, h2, h3, h4, .wordmark, .steps button, .chip, .btn, .link, .textlink, .introl
           return '<div class="gblock"><p class="gl">' + (sel.length > 1 ? '<b>' + esc(e.label) + '.</b> ' : '') + esc(e.gloss) + '</p>' +
             (ways ? '<div class="ways"><span class="wl">Some ways in</span>' + ways.map(nw).join(' · ') + '</div>' : '') +
             (e.think ? '<div class="think"><span class="wl">To think about</span>' + e.think.map(nw).join(' · ') + '</div>' : '') +
-            (e.history ? '<details class="hist"><summary>A bit of history</summary><p>' + esc(e.history) + '</p></details>' : '') + '</div>'; }).join('') : 'Choose one, or leave this column out.') +
+            (e.history ? '<details class="hist"><summary>A bit of history</summary><p>' + esc(e.history) + '</p></details>' : '') + '</div>'; }).join('') : 'Or leave it out for now.') +
         '</div></section>';
     }).join('');
   }
