@@ -519,11 +519,11 @@ h1, h2, h3, h4, .wordmark, .steps button, .chip, .btn, .link, .textlink, .introl
   <div id="sheet"></div>
 </div>
 
-<script src="words.js?v=20270101f"></script>
-<script src="notes.js?v=20270101f"></script>
-<script src="try.js?v=20270101f"></script>
-<script src="gallery.js?v=20270101f"></script>
-<script src="map.js?v=20270101f"></script>
+<script src="words.js?v=20270101g"></script>
+<script src="notes.js?v=20270101g"></script>
+<script src="try.js?v=20270101g"></script>
+<script src="gallery.js?v=20270101g"></script>
+<script src="map.js?v=20270101g"></script>
 <script>
 (function () {
   var W = window.WHERE;
@@ -836,29 +836,62 @@ h1, h2, h3, h4, .wordmark, .steps button, .chip, .btn, .link, .textlink, .introl
     $('intrAns').addEventListener('input', function () { state.mine.intr.answer = this.value; save(); });
   }
   /* ---------- Something to try ---------- */
-  /* One experiment at a time. The ways of working the student chose come first, with the ones for anyone mixed in; the rest follow. */
-  var tryDeck = [], tryFor = '';
-  function nextTry() {
-    var T = window.HEADING_TRY, ms = ((state.mine.ctx || {}).methods || []), key = ms.join(), now = state.mine.tryit;
-    if (!tryDeck.length || tryFor !== key) {
-      var mine = T.list.filter(function (x) { return ms.indexOf(x.m) >= 0; });
-      var any = T.list.filter(function (x) { return x.m === 'any'; });
-      var rest = T.list.filter(function (x) { return x.m !== 'any' && ms.indexOf(x.m) < 0; });
-      tryFor = key;
-      if (mine.length) {
-        mine = shuffle(mine); any = shuffle(any);
-        tryDeck = [mine[0]].concat(shuffle(mine.slice(1).concat(any.slice(0, 3))), shuffle(rest.concat(any.slice(3))));
-      } else tryDeck = shuffle(T.list);
-      if (now) tryDeck = tryDeck.filter(function (x) { return x.t !== now.t; });
+  /* One experiment at a time, the nearest first. Each is scored against what the student chose in the columns (or the photograph
+     they began with) and the words in their title and subtitle. Those for anyone are mixed in; the unrelated ones come last. */
+  var tryDeck = [], tryFor = null, trySeen = [];
+  var TRYSTOP = ' a an and are as at be by for from has have how i in into is it its me my no not of on or our out some that the their them there these they this to up us was we what when where which who why will with you your photograph photographs photographing photography picture pictures look looking study record exploration journey poetry politics ethics art see make making thing things world something nothing ';
+  function stem(w) { return w.length > 3 && /s$/.test(w) && !/ss$/.test(w) ? w.replace(/ies$/, 'y').replace(/(sh|ch|x)es$/, '$1').replace(/s$/, '') : w; }
+  function wordsIn(t) { return (t || '').toLowerCase().replace(/[’']s\b/g, '').split(/[^a-z\u00c0-\u024f]+/).filter(function (w) { return w.length > 2; }).map(stem); }
+  function dealTry() {
+    var T = window.HEADING_TRY, c = state.mine.ctx || {}, text = (state.mine.myTitle || '') + ' ' + (state.mine.mySub || '');
+    var key = JSON.stringify([c.subjects, c.methods, c.ideas, c.pics, text]);
+    if (tryFor === key && tryDeck.length) return;
+    var w = {}; function add(k, n) { w[k] = Math.max(w[k] || 0, n); }
+    (c.methods || []).forEach(function (id) { add('m:' + id, 5); });
+    (c.subjects || []).forEach(function (id) { add('s:' + id, 2); });
+    (c.ideas || []).forEach(function (id) { add('i:' + id, 2); });
+    if (window.GALLERY) GALLERY.pictures.forEach(function (p) {
+      if ((c.pics || []).indexOf(p.file) < 0) return;
+      if (p.method) add('m:' + p.method, 4); if (p.subject) add('s:' + p.subject, 2); if (p.idea) add('i:' + p.idea, 2);
+    });
+    /* the words themselves: "windows" is a thing to photograph under The home and The street, so those count too */
+    var mine = wordsIn(text).filter(function (x) { return TRYSTOP.indexOf(' ' + x + ' ') < 0; });
+    [['s', 'subjects'], ['i', 'ideas']].forEach(function (k) {
+      W[k[1]].forEach(function (e) {
+        var has = wordsIn([].concat(e.label, e.s || [], e.ways || [], e.think || []).join(' '));
+        if (mine.some(function (x) { return has.indexOf(x) >= 0; })) add(k[0] + ':' + e.id, 1);
+      });
+    });
+    function list(x) { return x ? x.split(' ') : []; }
+    function score(x) {
+      var n = x.m === 'any' ? 1 : w['m:' + x.m] || 0;
+      n += Math.max.apply(null, [0].concat(list(x.s).map(function (id) { return w['s:' + id] || 0; })));
+      n += Math.max.apply(null, [0].concat(list(x.i).map(function (id) { return w['i:' + id] || 0; })));
+      if (list(x.k).some(function (k) { return mine.indexOf(k) >= 0; })) n += 5;
+      return n;
     }
-    return tryDeck.shift();
+    tryFor = key;
+    var left = T.list.filter(function (x) { return trySeen.indexOf(x.t) < 0; });
+    if (!left.length) { trySeen = []; left = T.list.slice(); }
+    tryDeck = left.map(function (x) { var n = score(x); return { x: x, n: n ? n + Math.random() * 1.8 : 0, r: Math.random() }; })
+      .sort(function (p, q) { return q.n - p.n || p.r - q.r; }).map(function (o) { return o.x; });
+  }
+  function nextTry() {
+    var now = state.mine.tryit; dealTry();
+    var x = tryDeck.shift(); if (now && x.t === now.t && tryDeck.length) x = tryDeck.shift();
+    trySeen.push(x.t); return x;
+  }
+  function tryWith(x) {
+    if (!x.w) return '';
+    var subj = subjectIn(state.mine.myTitle || '') || subjectIn(state.mine.mySub || '');
+    return subj ? 'Try it with ' + low(subj) + '.' : '';
   }
   function drawTry() {
     var box = $('try'), T = window.HEADING_TRY, x = state.mine.tryit; if (!box || !T) return;
     if (!x) { box.innerHTML = '<button class="link" style="font-size:14px" type="button" id="tryGo">Not sure? Here’s something to try</button>'; return; }
     var how = x.m === 'any' ? null : find('methods', x.m);
     box.innerHTML = '<div class="try-out"><div class="intr-kind">' + (x.yes ? 'I’m going to try this' : 'Something to try') + (how ? ' · ' + esc(how.label) : '') + '</div>' +
-      '<div class="try-t">' + esc(x.t) + '</div>' +
+      '<div class="try-t">' + esc(x.t) + '</div>' + (x.wi ? '<p class="try-n">' + esc(x.wi) + '</p>' : '') +
       (x.a ? '<p class="try-a">After ' + esc(x.a) + ', in <a href="' + esc(T.book) + '" target="_blank" rel="noopener"><i>The Photographer’s Playbook</i></a></p>' : '') +
       (x.go ? '<p class="try-n">' + esc(T.safe) + '</p>' : '') +
       (x.yes ? '<p class="try-n">It’ll be on your sheet. ' + esc(T.after) + '</p>' : '') +
@@ -866,7 +899,7 @@ h1, h2, h3, h4, .wordmark, .steps button, .chip, .btn, .link, .textlink, .introl
       '<button class="link" type="button" id="tryNext">' + (x.yes ? 'Try something else' : 'Show me another') + '</button>' +
       '<button class="link" type="button" id="tryNo">' + (x.yes ? 'Take it off' : 'No thanks') + '</button></div></div>';
   }
-  function tryNote(m) { var x = m.tryit; return x && x.yes ? 'Something to try: ' + x.t + (x.a ? ' (after ' + x.a + ')' : '') + '\n' + window.HEADING_TRY.after : ''; }
+  function tryNote(m) { var x = m.tryit; return x && x.yes ? 'Something to try: ' + x.t + (x.wi ? ' ' + x.wi : '') + (x.a ? ' (after ' + x.a + ')' : '') + '\n' + window.HEADING_TRY.after : ''; }
   function tryLine(m) { var n = tryNote(m); return n ? '<div class="tries">' + esc(n).replace(/\n/g, '<br>') + '</div>' : ''; }
   function sheetHTML() {
     var m = state.mine, d = new Date();
@@ -928,7 +961,7 @@ h1, h2, h3, h4, .wordmark, .steps button, .chip, .btn, .link, .textlink, .introl
       state.mine.intr = interrupt(mt, ms); save(); drawIntr(); return;
     }
     if (b.id === 'tryGo' || b.id === 'tryNext') {
-      var nx = nextTry(); state.mine.tryit = { m: nx.m, t: nx.t, a: nx.a || '', go: !!nx.go, yes: false };
+      var nx = nextTry(); state.mine.tryit = { m: nx.m, t: nx.t, a: nx.a || '', go: !!nx.go, wi: tryWith(nx), yes: false };
       save(); drawTry(); if ($('tryNext')) $('tryNext').focus({ preventScroll: true }); return;
     }
     if (b.id === 'tryYes') { state.mine.tryit.yes = true; save(); drawTry(); return; }
