@@ -184,6 +184,15 @@ textarea { min-height: 72px; resize: vertical; }
 .intr-ans { width: 100%; margin-top: 12px; font: inherit; font-size: 15px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; background: #fff; color: var(--text); resize: vertical; }
 .intr-was { color: var(--muted); font-size: 13px; margin-top: 8px; }
 #sheet .intrs { margin-top: 10px; font-size: 13px; color: #7a766f; }
+/* Something to try: a nudge under "What will you photograph next?" */
+.try { margin-top: 8px; }
+.try-out { padding: 14px 16px; background: var(--pink-soft); border-radius: 10px; }
+.try-t { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 24px; line-height: 1.15; margin-top: 6px; }
+.try-a, .try-n { color: var(--soft); font-size: 14px; margin-top: 6px; }
+.try-a a { color: var(--pink); }
+.try-acts { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px; }
+.try-acts .link { font-size: 14px; padding: 4px 0; }
+#sheet .tries { margin-top: 8px; font-size: 14px; color: #4a4741; }
 
 footer { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted); letter-spacing: .04em; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 footer a { color: var(--pink); text-decoration: none; }
@@ -451,6 +460,7 @@ h1, h2, h3, h4, .wordmark, .steps button, .chip, .btn, .link, .textlink, .introl
         <div class="intr" id="intr"></div>
         <h3 class="wdtp-h">Where does this point?</h3>
         <div class="field"><label for="q1">What will you photograph next?</label><textarea id="q1"></textarea></div>
+        <div class="try" id="try"></div>
         <div class="field"><label for="q2">What questions do you have?</label><textarea id="q2"></textarea></div>
         <div class="field"><label for="q3">Where will you get support?</label><textarea id="q3"></textarea></div>
         <div class="actions">
@@ -509,10 +519,11 @@ h1, h2, h3, h4, .wordmark, .steps button, .chip, .btn, .link, .textlink, .introl
   <div id="sheet"></div>
 </div>
 
-<script src="words.js?v=20270101e"></script>
-<script src="notes.js?v=20270101e"></script>
-<script src="gallery.js?v=20270101e"></script>
-<script src="map.js?v=20270101e"></script>
+<script src="words.js?v=20270101f"></script>
+<script src="notes.js?v=20270101f"></script>
+<script src="try.js?v=20270101f"></script>
+<script src="gallery.js?v=20270101f"></script>
+<script src="map.js?v=20270101f"></script>
 <script>
 (function () {
   var W = window.WHERE;
@@ -780,7 +791,7 @@ h1, h2, h3, h4, .wordmark, .steps button, .chip, .btn, .link, .textlink, .introl
       if (from) { state.mine.myTitle = from.t === 'Untitled, for now' ? '' : from.t; state.mine.mySub = from.s || ''; if (from.ctx) state.mine.ctx = from.ctx; save(); }
     }
     ['myTitle', 'mySub', 'q1', 'q2', 'q3'].forEach(function (id) { $(id).value = state.mine[id] || ''; });
-    drawIntr();
+    drawIntr(); drawTry();
   }
 
   function standalone() { return window.navigator.standalone === true || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches); }
@@ -824,6 +835,39 @@ h1, h2, h3, h4, .wordmark, .steps button, .chip, .btn, .link, .textlink, .introl
       '</div>' + credit;
     $('intrAns').addEventListener('input', function () { state.mine.intr.answer = this.value; save(); });
   }
+  /* ---------- Something to try ---------- */
+  /* One experiment at a time. The ways of working the student chose come first, with the ones for anyone mixed in; the rest follow. */
+  var tryDeck = [], tryFor = '';
+  function nextTry() {
+    var T = window.HEADING_TRY, ms = ((state.mine.ctx || {}).methods || []), key = ms.join(), now = state.mine.tryit;
+    if (!tryDeck.length || tryFor !== key) {
+      var mine = T.list.filter(function (x) { return ms.indexOf(x.m) >= 0; });
+      var any = T.list.filter(function (x) { return x.m === 'any'; });
+      var rest = T.list.filter(function (x) { return x.m !== 'any' && ms.indexOf(x.m) < 0; });
+      tryFor = key;
+      if (mine.length) {
+        mine = shuffle(mine); any = shuffle(any);
+        tryDeck = [mine[0]].concat(shuffle(mine.slice(1).concat(any.slice(0, 3))), shuffle(rest.concat(any.slice(3))));
+      } else tryDeck = shuffle(T.list);
+      if (now) tryDeck = tryDeck.filter(function (x) { return x.t !== now.t; });
+    }
+    return tryDeck.shift();
+  }
+  function drawTry() {
+    var box = $('try'), T = window.HEADING_TRY, x = state.mine.tryit; if (!box || !T) return;
+    if (!x) { box.innerHTML = '<button class="link" style="font-size:14px" type="button" id="tryGo">Not sure? Here’s something to try</button>'; return; }
+    var how = x.m === 'any' ? null : find('methods', x.m);
+    box.innerHTML = '<div class="try-out"><div class="intr-kind">' + (x.yes ? 'I’m going to try this' : 'Something to try') + (how ? ' · ' + esc(how.label) : '') + '</div>' +
+      '<div class="try-t">' + esc(x.t) + '</div>' +
+      (x.a ? '<p class="try-a">After ' + esc(x.a) + ', in <a href="' + esc(T.book) + '" target="_blank" rel="noopener"><i>The Photographer’s Playbook</i></a></p>' : '') +
+      (x.go ? '<p class="try-n">' + esc(T.safe) + '</p>' : '') +
+      (x.yes ? '<p class="try-n">It’ll be on your sheet. ' + esc(T.after) + '</p>' : '') +
+      '<div class="try-acts">' + (x.yes ? '' : '<button class="link" type="button" id="tryYes">I’ll try this</button>') +
+      '<button class="link" type="button" id="tryNext">' + (x.yes ? 'Try something else' : 'Show me another') + '</button>' +
+      '<button class="link" type="button" id="tryNo">' + (x.yes ? 'Take it off' : 'No thanks') + '</button></div></div>';
+  }
+  function tryNote(m) { var x = m.tryit; return x && x.yes ? 'Something to try: ' + x.t + (x.a ? ' (after ' + x.a + ')' : '') + '\n' + window.HEADING_TRY.after : ''; }
+  function tryLine(m) { var n = tryNote(m); return n ? '<div class="tries">' + esc(n).replace(/\n/g, '<br>') + '</div>' : ''; }
   function sheetHTML() {
     var m = state.mine, d = new Date();
     var date = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -831,7 +875,7 @@ h1, h2, h3, h4, .wordmark, .steps button, .chip, .btn, .link, .textlink, .introl
     return '<div class="kicker">My working title · ' + date + '</div>' +
       '<h1>' + esc(m.myTitle || 'Untitled, for now') + '</h1>' + (creditOf(m.myTitle) ? '<div class="credit">Title after ' + esc(creditOf(m.myTitle)) + '</div>' : '') +
       (m.mySub ? '<div class="subt">' + esc(m.mySub) + '</div>' : '') + intrLine(m) +
-      '<div class="wdtp">Where does this point?</div>' + a('q1', 'What will you photograph next?') + a('q2', 'What questions do you have?') + a('q3', 'Where will you get support?') +
+      '<div class="wdtp">Where does this point?</div>' + a('q1', 'What will you photograph next?') + tryLine(m) + a('q2', 'What questions do you have?') + a('q3', 'Where will you get support?') +
       (state.kept.length ? '<h2>Kept along the way</h2><ul>' + state.kept.map(function (k) { return '<li><b>' + esc(k.t) + '</b><br>' + esc(k.s) + '</li>'; }).join('') + '</ul>' : '') +
       '<div class="foot">Made with Heading · PhotoPedagogy</div>';
   }
@@ -843,7 +887,7 @@ h1, h2, h3, h4, .wordmark, .steps button, .chip, .btn, .link, .textlink, .introl
   function sheetText() {
     var m = state.mine;
     var lines = ['MY WORKING TITLE', (m.myTitle || 'Untitled, for now') + (creditOf(m.myTitle) ? ' (after ' + creditOf(m.myTitle) + ')' : ''), (m.mySub || ''), intrNote(m), '', 'WHERE DOES THIS POINT?', '',
-      'What will you photograph next?', m.q1 || '', '', 'What questions do you have?', m.q2 || '', '', 'Where will you get support?', m.q3 || ''];
+      'What will you photograph next?', m.q1 || '', tryNote(m), '', 'What questions do you have?', m.q2 || '', '', 'Where will you get support?', m.q3 || ''];
     if (state.kept.length) { lines.push('', 'KEPT ALONG THE WAY'); state.kept.forEach(function (k) { lines.push(k.t, k.s, ''); }); }
     return lines.join('\n');
   }
@@ -883,6 +927,12 @@ h1, h2, h3, h4, .wordmark, .steps button, .chip, .btn, .link, .textlink, .introl
       if (!mt && !ms) { $('myTitle').focus(); b.textContent = 'Write your title first'; setTimeout(function () { b.textContent = 'Interrupt me'; }, 1600); return; }
       state.mine.intr = interrupt(mt, ms); save(); drawIntr(); return;
     }
+    if (b.id === 'tryGo' || b.id === 'tryNext') {
+      var nx = nextTry(); state.mine.tryit = { m: nx.m, t: nx.t, a: nx.a || '', go: !!nx.go, yes: false };
+      save(); drawTry(); if ($('tryNext')) $('tryNext').focus({ preventScroll: true }); return;
+    }
+    if (b.id === 'tryYes') { state.mine.tryit.yes = true; save(); drawTry(); return; }
+    if (b.id === 'tryNo') { delete state.mine.tryit; save(); drawTry(); $('tryGo').focus({ preventScroll: true }); return; }
     if (b.id === 'download') {
       $('sheet').innerHTML = sheetHTML(); $('sheetBox').classList.add('on');
       /* Phones won't print from a web app saved to the home screen, so offer Share there instead */
