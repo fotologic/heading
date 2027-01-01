@@ -23,14 +23,14 @@ window.WHERE = {
       gloss: "Things you walk past or use all the time. How does photographing them change what they mean for you and for others?",
       history: "Some of the very first photographs show nothing remarkable: a view from an upstairs window, a broom propped in a doorway. Early exposures were so long that only still, ordinary things could be recorded, and the camera took in everything in front of it, the overlooked included. Photographers have returned to the unspectacular ever since, in books and magazines and, from the 1970s, in colour, which many critics then thought too commercial for art. The camera phone is the newest chapter of a very old interest: looking hard at what everyone else walks past.",
       s: ["ordinary things", "the overlooked", "things I use every day", "what I walk past", "daily routines", "small things", "the journey to school", "breakfast", "queues", "bins and recycling", "kitchen cupboards", "screens", "receipts and tickets", "waiting rooms", "the same view every day", "lost property", "pavements", "gutters", "fences", "waiting", "journeys", "the unspectacular", "abandoned things", "things out of place", "the unnoticed"],
-      think: ["the mundane", "the extraordinary in the ordinary", "the marvellous in the everyday", "everydayness", "this-ness", "routine", "the liminal", "the undervalued", "the marginal", "who gets under-represented", "noticing", "attending to"],
+      think: ["the mundane", "the extraordinary in the ordinary", "the marvellous in the everyday", "the infra-ordinary", "everydayness", "this-ness", "routine", "the liminal", "the undervalued", "the marginal", "who gets under-represented", "noticing", "attending to"],
       titles: ["Nothing much", "The usual", "Things as they are", "Ordinary time", "Same as ever", "Most days", "The overlooked", "Missing, presumed unseen", "Repetitions", "Here, there and everywhere", "Something and nothing", "Never noticed, honest"] },
 
     { id: "family", label: "Friends and family",
       gloss: "The people you’re closest to. You’re an insider with a privileged view. Intimacy brings responsibility.",
       history: "Portraits were what most people wanted from photography from the start. By the 1860s there were studios on high streets all over Britain, and small card portraits were swapped and collected in albums. Cheap cameras at the end of the century made the family the most photographed subject there is. The family album tends to keep the happy version, birthdays and holidays. Photographers have often turned to what albums leave out, such as illness, ageing, arguments and boredom, using the privileged view that only someone close can have.",
       s: ["the people closest to me", "my family", "my friends", "the people I live with", "family rituals", "the people I grew up with", "grandparents", "brothers and sisters", "family celebrations", "mealtimes", "old family photographs", "the people who look after me", "friendships", "cousins", "family traditions", "special occasions", "parties", "celebrations", "the people I trust", "the company I keep", "the languages we speak at home"],
-      think: ["portraiture", "eye contact", "closeness", "familiarity", "trust", "sharing", "heritage", "language", "culture", "being included", "love", "comfort", "safety", "being known", "being held", "what gets kept"],
+      think: ["portraiture", "eye contact", "closeness", "familiarity", "trust", "sharing", "heritage", "language", "culture", "being included", "love", "comfort", "safety", "being known", "being held", "what gets kept", "the snapshot aesthetic"],
       titles: ["Next of kin", "Present company", "Family resemblance", "Our side", "Close relations", "Our space", "You and me", "We too", "Understandings", "Love language", "Sharing and caring", "Nurtured", "Growing up", "Family snaps", "Framing the family", "Not just a family affair"] },
 
     { id: "me", label: "The self",
@@ -44,7 +44,7 @@ window.WHERE = {
       gloss: "The unpredictable collision of bodies, movement, signs and transport in public places. How much permission do you need?",
       history: "The street was a problem for early photographers. Exposures took minutes, so anything moving vanished: one of the earliest street views, made in Paris in 1838, shows a busy boulevard that looks empty apart from a man standing still to have his boots polished. Faster film and small handheld cameras, especially from the 1920s, let photographers work in crowds, often unnoticed. That raised questions about permission and privacy that have never been settled. Street photography has always been driven by chance encounters with strangers, and by the uneasy pleasure of watching people who don’t know they are being watched.",
       s: ["strangers in public", "the high street", "people on the move", "crowds", "street corners", "public life", "markets", "bus stops", "shop windows", "protests", "rush hour", "the streets at night", "signs and graffiti", "people waiting", "festivals", "pavements", "advertising", "public space", "encounters", "shops", "people watching"],
-      think: ["anonymity", "observation", "presence", "confrontation", "encounter", "negotiation", "voyeurism", "the spectacular", "serendipity", "chance", "proximity and distance", "alienation", "confusion", "boredom", "noise", "getting lost", "commerce"],
+      think: ["anonymity", "observation", "presence", "confrontation", "encounter", "negotiation", "voyeurism", "the spectacular", "serendipity", "chance", "proximity and distance", "alienation", "confusion", "boredom", "noise", "getting lost", "the snapshot aesthetic", "commerce"],
       titles: ["Request stop", "Excuse me", "Rush hour", "Everyone else", "Passing through", "Strange meeting", "Ghosts", "Shadowplay", "In transit", "Undercover", "Crossing place", "Moving on"] },
 
     { id: "events", label: "Events",
@@ -99,7 +99,7 @@ window.WHERE = {
   methods: [
     { id: "documentary", label: "Documentary style",
       gloss: "Pictures with the look of a record, made with an artist’s eye. Walker Evans’s term for work in the grey area between document and art.", s: ["shopfronts", "workplaces", "high streets", "people at work", "signs", "buildings as they are", "everyday interiors", "small towns", "markets", "the way things are"],
-      think: ["the record", "the document", "the grey area", "the look of a document", "objectivity", "the vernacular", "plainness", "evidence", "care", "the mugshot", "the medical image", "the crime scene"],
+      think: ["the record", "the document", "the grey area", "the look of a document", "objectivity", "the vernacular", "plainness", "deadpan", "evidence", "care", "the mugshot", "the medical image", "the crime scene"],
       verbs: ["Documenting", "Recording", "Observing", "Analysing", "Noticing", "Framing"], short: "Documentary style",
       titles: ["As found", "On record", "Matter of fact", "Fly on the wall", "Field work", "Witness", "Day in, day out", "The facts of the matter", "Nothing added", "In plain view", "Straight photography"] },
 
@@ -118,7 +118,7 @@ window.WHERE = {
 
     { id: "typology", label: "Typologies",
       gloss: "Photographing many examples of one kind of thing in exactly the same way, then showing them together so the differences appear.", s: ["front doors", "shop shutters", "chicken shops", "front gardens", "satellite dishes", "estate signs", "corner shops", "bus stops", "plastic bags", "the same thing in many places", "post boxes", "manhole covers", "shoes", "houses on one street"],
-      think: ["classification", "difference", "repetition", "sameness", "the collection", "order", "comparison", "the archive"],
+      think: ["classification", "difference", "repetition", "sameness", "the collection", "order", "comparison", "deadpan", "the archive"],
       verbs: ["Collecting", "Cataloguing", "Sorting", "Comparing", "Displaying", "Arranging"], short: "Typology",
       titles: ["Same again", "The full set", "Catalogue", "Examples", "One of each", "Collections", "Filing system", "Behind glass", "Display strategy", "Countdown", "Tally sheet", "Patterns and templates", "Repetition and pattern"] },
 
@@ -160,32 +160,32 @@ window.WHERE = {
 
     { id: "text", label: "Image and text",
       gloss: "Putting words with your photographs, whether captions, found text or your own writing, and watching each change the other.", s: ["signs", "handwriting", "letters", "labels", "diaries", "captions", "notices", "maps", "receipts", "overheard words"],
-      think: ["meaning", "narrative", "context", "the gap between word and image", "storytelling", "irony", "voice"],
+      think: ["meaning", "narrative", "context", "the gap between word and image", "storytelling", "the implied story", "irony", "voice"],
       verbs: ["Writing about", "Captioning", "Naming", "Editing", "Juxtaposing", "Changing", "Affecting"], short: "Image and text",
       titles: ["Small print", "Caption required", "Some of the wrong words", "Footnotes", "In other words", "See it, say it", "This is not a pipe", "Misleading statements", "Typophoto", "One thing or another", "Photo stories", "Photopoetry"] },
 
     { id: "movement", label: "Movement",
       gloss: "Photographing things in motion, with blur, long exposures or a sequence of frames.", s: ["dancers", "traffic", "crowds", "water", "wind", "sport", "trains", "animals", "swings", "lights at night", "light trails", "fireworks", "clouds", "the night sky"],
-      think: ["speed", "blur", "energy", "time", "rhythm", "the decisive moment", "flow", "duration", "the long exposure", "light painting", "timelapse", "the sequence"],
+      think: ["speed", "blur", "energy", "time", "rhythm", "the decisive moment", "flow", "duration", "the long exposure", "light painting", "timelapse", "the sequence", "the optical unconscious"],
       verbs: ["Following", "Chasing", "Blurring", "Waiting for", "Anticipating", "Describing"], short: "Movement",
       titles: ["Blur", "On the move", "Thirty seconds", "Not quite still", "Passing through", "Still moving", "Smudges", "In motion", "Gritty, grainy, blurry", "Streaks", "Light leaks", "Speed freak", "Timelapses", "Move it"] },
 
     { id: "moving", label: "Moving image",
       gloss: "Film, video and animation made with a camera. Duration, sound and the edit join the frame as things to decide.",
       s: ["stop motion", "GIFs and loops", "a short film", "a single take", "a day in a minute", "hands at work", "a walk filmed", "the view from a window", "found footage", "your street on film"],
-      think: ["the edit", "sound", "the loop", "the still and the moving", "the cinematic", "the single take", "stop motion", "found footage"],
+      think: ["the edit", "film montage", "sound", "the loop", "the still and the moving", "the cinematic", "the single take", "stop motion", "found footage"],
       verbs: ["Filming", "Editing", "Looping", "Animating", "Cutting", "Sequencing"],
       short: "Moving image",
       titles: ["Rolling", "Take one", "Cut", "Loop", "Twenty-four frames", "Slow motion", "Fade to black", "Rewind", "Moving pictures", "The long take", "Frame by frame", "Credits"] },
     { id: "walking", label: "Walking",
       gloss: "Making work on foot: drifting, following a route, mapping. The walk shapes the pictures as much as the camera does.", s: ["routes", "paths", "corners", "what you pass", "edges", "footbridges", "alleys", "signposts", "the way home", "shortcuts"],
-      think: ["the dérive", "wandering", "getting lost", "the journey", "mapping", "rhythm", "drifting", "attention"],
+      think: ["the dérive", "wandering", "getting lost", "the journey", "mapping", "desire lines", "rhythm", "drifting", "attention"],
       verbs: ["Walking through", "Wandering through", "Mapping", "Getting lost in", "Discovering", "Becoming aware of"], short: "Walking",
       titles: ["On foot","The long way round","Detours","Off the map","Wandering","Route planner","Footnotes","Lost and found"] },
 
     { id: "close", label: "Close-up",
       gloss: "Getting near: details, textures and things too small to notice. Scale changes what a thing seems to be.", s: ["skin", "surfaces", "insects", "fabric", "cracks", "peeling paint", "rust", "fingertips", "leaves", "the inside of flowers"],
-      think: ["scale", "texture", "detail", "abstraction", "intimacy", "the unseen", "magnification", "touch"],
+      think: ["scale", "texture", "detail", "abstraction", "intimacy", "the unseen", "the optical unconscious", "magnification", "touch"],
       verbs: ["Getting close to", "Magnifying", "Examining", "Analysing", "Observing", "Objectifying"], short: "Close-up",
       titles: ["Up close", "In detail", "Closer still", "Magnified", "Grain", "The small print", "Under the lens", "Within reach", "Too close for comfort", "Fine detail", "Near enough"] },
 
@@ -239,10 +239,10 @@ window.WHERE = {
       gloss: "Light as the subject: shadows, reflections, the time of day.", noun: "light", ways: ["radiant energy", "shadow", "exposure", "darkness", "reflection", "the index", "the time of day"],
       titles: ["Darkness, backlit", "A change in the light", "The curtain edges", "Light works", "First light", "Dusk", "Before sunrise", "Shadowplay", "Falloff", "The surface of things", "Reflected glory", "The blue hour", "Equivalents", "Aubade", "Noticing the light", "Shadow catchers", "Light travels in straight lines", "A window on the world", "Magic", "Light left on the screen", "Shadows fixed forever"] },
     { id: "space", label: "Space",
-      gloss: "What happens when the world is flattened into a rectangle. Depth, distance, focus, and what the camera brings together or pulls apart.", noun: "space", ways: ["flattening", "depth of field", "focus", "perspective", "foreground and background", "scale", "near and far", "the frame", "empty space", "layers", "what’s hidden behind", "the picture plane"],
+      gloss: "What happens when the world is flattened into a rectangle. Depth, distance, focus, and what the camera brings together or pulls apart.", noun: "space", ways: ["flattening", "depth of field", "focus", "perspective", "the vantage point", "foreground and background", "scale", "near and far", "the frame", "cropping", "empty space", "layers", "what’s hidden behind", "the picture plane"],
       titles: ["Near and far", "Flatland", "Depth of field", "The picture plane", "Foreground", "Shallow focus", "Vanishing points", "In between", "Negative space", "Out of reach", "Folded space", "Room to breathe"] },
     { id: "material", label: "Materiality",
-      gloss: "The photograph as a thing: the print, the paper, the chemistry, the book, the zine, the wall and the screen. What a photograph is made of changes what it means.", noun: "materiality", ways: ["the print", "paper and surface", "chemistry", "the size of the print", "the book", "the zine", "the wall", "photosculpture", "touch", "the screen", "damage and wear", "the object"],
+      gloss: "The photograph as a thing: the print, the paper, the chemistry, the book, the zine, the wall and the screen. What a photograph is made of changes what it means.", noun: "materiality", ways: ["the print", "paper and surface", "grain and noise", "chemistry", "the size of the print", "the book", "the zine", "the wall", "photosculpture", "touch", "the screen", "damage and wear", "the object"],
       titles: ["Handle with care", "Object lesson", "Fibre based", "Silver and gelatin", "Surface tension", "Fold here", "Wet print", "Print run", "The thing itself", "Not to scale", "Paper weight", "Hold it in your hands"] },
 
     { id: "truth", label: "Truth and fiction",
@@ -262,7 +262,7 @@ window.WHERE = {
 
     { id: "meaning", label: "Meaning and context",
       gloss: "How photographs mean: what’s in them, how they’re made, and where and how they’re seen. Move a picture and its meaning moves too.", noun: "meaning",
-      ways: ["content","form","context","the frame","juxtaposition","sequence","captions","display","persuasion","circulation"],
+      ways: ["content","form","context","the frame","cropping","juxtaposition","sequence","the implied story","captions","display","persuasion","circulation","indeterminacy","the wildness of photographs"],
       titles: ["In context","Out of context","Reading between the lines","Second reading","Depends who’s asking","Change of scene","Messages without a code"] },
 
     { id: "unsayable", label: "The ineffable",
