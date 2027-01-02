@@ -21,7 +21,7 @@
   /* ---------- What goes on the map ---------- */
   function build(mine, kept, R) {
     var ctx = mine.ctx; if (!ctx) return null;
-    var used = [mine.myTitle, mine.mySub, mine.q1, mine.q2, mine.q3, mine.intr && mine.intr.q, mine.intr && mine.intr.answer]
+    var used = [mine.myTitle, mine.mySub, mine.q1, mine.q2, mine.q3, mine.intr && mine.intr.q, mine.intr && mine.intr.answer, mine.tryit && mine.tryit.yes ? mine.tryit.t : '']
       .concat((kept || []).map(function (k) { return k.t + ' ' + (k.s || ''); })).join(' ').toLowerCase();
     var isUsed = function (w) { var l = String(w).toLowerCase(); return used.indexOf(l) >= 0 || stems(l).some(function (s) { return s.length >= 5 && used.indexOf(s) >= 0; }); };
     var N = [], byId = {}, X = [], C = [];
@@ -73,9 +73,12 @@
     var notes = [];
     if (mine.intr && mine.intr.q) notes.push({ id: 'n0', h: 'Interrupted by', t: mine.intr.q + ((mine.intr.answer || '').trim() ? '\n“' + mine.intr.answer.trim() + '”' : '') });
     if ((mine.q1 || '').trim()) notes.push({ id: 'n1', h: 'Next', t: mine.q1.trim() });
+    /* an experiment from Something to try, only if they said they'd try it */
+    var tr = mine.tryit && mine.tryit.yes ? mine.tryit : null;
+    if (tr) notes.push({ id: 'n4', h: 'Going to try', t: tr.t + (tr.wi ? ' ' + tr.wi : ''), by: tr.a || '' });
     if ((mine.q2 || '').trim()) notes.push({ id: 'n2', h: 'A question', t: mine.q2.trim() });
     if ((mine.q3 || '').trim()) notes.push({ id: 'n3', h: 'Support', t: mine.q3.trim() });
-    notes.forEach(function (n) { add({ id: n.id, kind: 'note', used: true, parent: 'title', note: n.t, html: '<b>' + n.h + '</b>' + esc(n.t).replace(/\n/g, '<br>') }); });
+    notes.forEach(function (n) { add({ id: n.id, kind: 'note', used: true, parent: 'title', note: n.t, html: '<b>' + n.h + '</b>' + esc(n.t).replace(/\n/g, '<br>') + (n.by ? '<br>(after ' + esc(n.by) + ')' : '') }); });
 
     /* threads between shared ideas: across branches, from notes, and from photographs */
     var words = N.filter(function (n) { return n.L >= 2 && n.L <= 3; });
@@ -115,7 +118,7 @@
     var N = M.N, byId = M.byId, j = function (a) { return (R() - .5) * a; };
     var base = ANG[Math.max(1, Math.min(5, M.branches))] || ANG[3], radius = { 1: 205, 2: 330, 3: 450, 4: 560 }, count = {}, seen = {};
     N.forEach(function (n) { if (n.L) { var key = n.b + ':' + n.L; count[key] = (count[key] || 0) + 1; } });
-    var notePos = [[-330, 200], [310, 180], [-90, 340], [200, 330]], credPos = [[0, -440], [-610, -40], [600, -220], [540, 380]], ni = 0, ki = 0, pi = 0;
+    var notePos = [[-330, 200], [310, 180], [-90, 340], [200, 330], [-340, -210]], credPos = [[0, -440], [-610, -40], [600, -220], [540, 380]], ni = 0, ki = 0, pi = 0;
     N.forEach(function (n) {
       if (n.id === 'title') { n.x = CX - n.w / 2; n.y = CY - n.h / 2; n.r = j(2); return; }
       if (n.kind === 'photo') {
@@ -130,7 +133,7 @@
         var a = (base[n.b] + (m > 1 ? (i / (m - 1) - .5) * span : 0) + j(10)) * Math.PI / 180, r = radius[n.L] + j(60);
         n.x = CX + Math.cos(a) * r * 1.28 - n.w / 2; n.y = CY + Math.sin(a) * r * .86 - n.h / 2; n.r = j(n.kind === 'chip' ? 4 : 7); return;
       }
-      if (n.kind === 'note') { var p = notePos[ni++ % 4]; n.x = CX + p[0] + j(60) - n.w / 2; n.y = CY + p[1] + j(40); n.r = j(6); return; }
+      if (n.kind === 'note') { var p = notePos[ni++ % 5]; n.x = CX + p[0] + j(60) - n.w / 2; n.y = CY + p[1] + j(40); n.r = j(6); return; }
       if (n.kind === 'cred') { var q = credPos[ki++ % 4]; n.x = CX + q[0] + j(50) - n.w / 2; n.y = CY + q[1] + j(40); n.r = j(3); }
     });
     var clamp = function (n) { n.x = Math.max(10, Math.min(SW - 10 - n.w, n.x)); n.y = Math.max(10, Math.min(SH - 10 - n.h, n.y)); };

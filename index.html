@@ -519,11 +519,11 @@ h1, h2, h3, h4, .wordmark, .steps button, .chip, .btn, .link, .textlink, .introl
   <div id="sheet"></div>
 </div>
 
-<script src="words.js?v=20270101g"></script>
-<script src="notes.js?v=20270101g"></script>
-<script src="try.js?v=20270101g"></script>
-<script src="gallery.js?v=20270101g"></script>
-<script src="map.js?v=20270101g"></script>
+<script src="words.js?v=20270101h"></script>
+<script src="notes.js?v=20270101h"></script>
+<script src="try.js?v=20270101h"></script>
+<script src="gallery.js?v=20270101h"></script>
+<script src="map.js?v=20270101h"></script>
 <script>
 (function () {
   var W = window.WHERE;
@@ -894,7 +894,7 @@ h1, h2, h3, h4, .wordmark, .steps button, .chip, .btn, .link, .textlink, .introl
       '<div class="try-t">' + esc(x.t) + '</div>' + (x.wi ? '<p class="try-n">' + esc(x.wi) + '</p>' : '') +
       (x.a ? '<p class="try-a">After ' + esc(x.a) + ', in <a href="' + esc(T.book) + '" target="_blank" rel="noopener"><i>The Photographer’s Playbook</i></a></p>' : '') +
       (x.go ? '<p class="try-n">' + esc(T.safe) + '</p>' : '') +
-      (x.yes ? '<p class="try-n">It’ll be on your sheet. ' + esc(T.after) + '</p>' : '') +
+      (x.yes ? '<p class="try-n">It’ll be on your sheet and your map. ' + esc(T.after) + '</p>' : '') +
       '<div class="try-acts">' + (x.yes ? '' : '<button class="link" type="button" id="tryYes">I’ll try this</button>') +
       '<button class="link" type="button" id="tryNext">' + (x.yes ? 'Try something else' : 'Show me another') + '</button>' +
       '<button class="link" type="button" id="tryNo">' + (x.yes ? 'Take it off' : 'No thanks') + '</button></div></div>';
