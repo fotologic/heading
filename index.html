@@ -46,6 +46,7 @@ button { font: inherit; cursor: pointer; }
 .steps button[aria-current="step"] .count { background: rgba(255,255,255,.25); color: #fff; }
 .introrow { display: flex; align-items: flex-start; justify-content: space-between; gap: 40px; margin-top: 30px; }
 .introrow .lead { margin-top: 0; }
+#homeHead { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(28px, 3.4vw, 36px); line-height: 1.1; color: var(--text); margin: 0 0 12px; text-wrap: balance; }
 .introlinks { margin-top: 14px; font-size: 15px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
 .introlinks a { color: var(--pink); font-weight: 700; text-underline-offset: 3px; }
 .introlinks .sep { color: var(--faint); }
@@ -401,7 +402,8 @@ h1, h2, h3, h4, .wordmark, .steps button, .chip, .btn, .link, .textlink, .introl
   <section class="stage" id="stage1">
     <div class="introrow">
       <div class="introtext">
-        <p class="lead">Choose from one column or more, or leave it to chance. Start with whichever column you like. You don’t need all three yet, and what a project is about often arrives last. Heading gives you a few lines to start from. Change them one word at a time until something makes you laugh or makes you curious, then ask what you’d photograph first. Some of what you make will be daft. That’s often the way in. When you’ve decided, Heading makes you a sheet of what you chose and a map of how you got there.</p>
+        <h2 class="homehead" id="homeHead">An experimental title generator for photography projects</h2>
+        <p class="lead">Heading helps you find a direction for a photography project. What could you photograph, and how? What might your pictures be about? Heading turns words you choose into possible titles, and suggests ideas, connections and photographers along the way. At the end you get a sheet of what you chose and a map of how you got there.</p>
         <p class="introlinks"><a href="about.html">Why play with words? About Heading</a><span class="sep" aria-hidden="true">·</span><button type="button" class="textlink" id="openGallery">Or begin with a photograph</button></p>
       </div>
       <svg class="homecompass" viewBox="0 0 100 100" aria-hidden="true">
@@ -523,11 +525,11 @@ h1, h2, h3, h4, .wordmark, .steps button, .chip, .btn, .link, .textlink, .introl
   <div id="sheet"></div>
 </div>
 
-<script src="words.js?v=20270102c"></script>
-<script src="notes.js?v=20270102c"></script>
-<script src="try.js?v=20270102c"></script>
-<script src="gallery.js?v=20270102c"></script>
-<script src="map.js?v=20270102c"></script>
+<script src="words.js?v=20270102d"></script>
+<script src="notes.js?v=20270102d"></script>
+<script src="try.js?v=20270102d"></script>
+<script src="gallery.js?v=20270102d"></script>
+<script src="map.js?v=20270102d"></script>
 <script>
 (function () {
   var W = window.WHERE;
