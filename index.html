@@ -427,7 +427,7 @@ h1, h2, h3, h4, .wordmark, .steps button, .chip, .btn, .link, .textlink, .introl
     <div class="cols" id="cols"></div>
     <div class="actions">
       <button class="btn primary" type="button" id="go">Show me some words</button>
-      <button class="btn" type="button" id="surprise">Surprise me</button>
+      <button class="btn" type="button" id="surprise">Something random</button>
     </div>
   </section>
 
@@ -525,11 +525,11 @@ h1, h2, h3, h4, .wordmark, .steps button, .chip, .btn, .link, .textlink, .introl
   <div id="sheet"></div>
 </div>
 
-<script src="words.js?v=20270102d"></script>
-<script src="notes.js?v=20270102d"></script>
-<script src="try.js?v=20270102d"></script>
-<script src="gallery.js?v=20270102d"></script>
-<script src="map.js?v=20270102d"></script>
+<script src="words.js?v=20270102e"></script>
+<script src="notes.js?v=20270102e"></script>
+<script src="try.js?v=20270102e"></script>
+<script src="gallery.js?v=20270102e"></script>
+<script src="map.js?v=20270102e"></script>
 <script>
 (function () {
   var W = window.WHERE;
@@ -573,7 +573,7 @@ h1, h2, h3, h4, .wordmark, .steps button, .chip, .btn, .link, .textlink, .introl
     $('cols').innerHTML = COLS.map(function (c, n) {
       var sel = state.pick[c.key].map(function (id) { return find(c.key, id); });
       return '<section class="col"><div class="colhead"><h2>' + c.title + '</h2>' +
-        '<button class="link" type="button" data-dice="' + c.key + '">Surprise me</button></div>' +
+        '<button class="link" type="button" data-dice="' + c.key + '">Random</button></div>' +
         '<p class="hint">Choose up to two.</p>' +
         '<div class="chips" role="group" aria-label="' + esc(c.title) + '">' +
         W[c.key].map(function (e) {
