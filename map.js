@@ -24,11 +24,14 @@
     var used = [mine.myTitle, mine.mySub, mine.q1, mine.q2, mine.q3, mine.intr && mine.intr.q, mine.intr && mine.intr.answer, mine.tryit && mine.tryit.yes ? mine.tryit.t : '']
       .concat((kept || []).map(function (k) { return k.t + ' ' + (k.s || ''); })).join(' ').toLowerCase();
     var isUsed = function (w) { var l = String(w).toLowerCase(); return used.indexOf(l) >= 0 || stems(l).some(function (s) { return s.length >= 5 && used.indexOf(s) >= 0; }); };
-    var N = [], byId = {}, X = [], C = [];
+    var N = [], byId = {}, X = [], C = [], LA = window.HEADING_LOOKAT || {}, met = (mine.met || []).filter(function (w) { return LA[w]; });
     var add = function (n) { N.push(n); byId[n.id] = n; return n; };
     var pick = function (list, k) {
       list = (list || []).filter(Boolean);
-      var u = list.filter(isUsed).slice(0, Math.min(3, k)), rest = shuffle(list.filter(function (x) { return u.indexOf(x) < 0; }), R);
+      var u = list.filter(isUsed).slice(0, Math.min(3, k));
+      /* then words whose notes were opened, so the names have somewhere to hang */
+      u = u.concat(list.filter(function (x) { return u.indexOf(x) < 0 && met.indexOf(x) >= 0; }).slice(-2)).slice(0, k);
+      var rest = shuffle(list.filter(function (x) { return u.indexOf(x) < 0; }), R);
       return u.concat(rest).slice(0, k);
     };
     var cr = credits()[(mine.myTitle || '').trim()];
@@ -44,7 +47,7 @@
     own.forEach(function (o, i) {
       add({ id: 'o' + i, kind: 'photo', own: true, used: true, oi: i, parent: o.chip ? null : 'title',
         html: '<button type="button" class="ox" data-ox="' + i + '" aria-label="Remove this photograph">×</button><img alt="" src="' + o.url + '">' +
-          '<span class="cap" contenteditable="true" data-cap="' + i + '" data-ph="Add a caption">' + esc(o.caption) + '</span>' +
+          '<span class="cap" contenteditable="true" data-cap="' + i + '" data-ph="Add a caption, or who made it">' + esc(o.caption) + '</span>' +
           '<button type="button" class="olink" data-olink="' + i + '">' + (o.chip ? 'Linked to ' + esc(o.chipLabel || 'a chip') + ' (change)' : 'Link to a chip') + '</button>' });
     });
 
@@ -67,6 +70,15 @@
         var sents = c.e.history.split(/(?<=\.)\s+/).filter(function (s) { return s.length < 150; });
         shuffle(sents, R).slice(0, 2).forEach(function (s, i) { add({ id: cid + 'h' + i, kind: 'hist', text: s, b: b, L: 4, parent: l3ids[Math.floor(R() * l3ids.length)] || l2ids[0] }); });
       }
+    });
+
+    /* names they've met: one from each of the last few notes they opened, hung on its word, or on the title if the word isn't here */
+    var named = [];
+    met.slice(-5).forEach(function (w, i) {
+      var nm = shuffle(LA[w].split(', '), R).filter(function (x) { return named.indexOf(x) < 0; })[0]; if (!nm) return;
+      named.push(nm);
+      var on = N.filter(function (n) { return n.L >= 2 && n.L <= 3 && n.text === w; })[0];
+      add({ id: 'l' + i, kind: 'look', parent: on ? on.id : 'title', html: '<small>' + (on ? 'Look at' : esc(w) + ': look at') + '</small>' + esc(nm) });
     });
 
     /* the student's own words */
@@ -118,7 +130,7 @@
     var N = M.N, byId = M.byId, j = function (a) { return (R() - .5) * a; };
     var base = ANG[Math.max(1, Math.min(5, M.branches))] || ANG[3], radius = { 1: 205, 2: 330, 3: 450, 4: 560 }, count = {}, seen = {};
     N.forEach(function (n) { if (n.L) { var key = n.b + ':' + n.L; count[key] = (count[key] || 0) + 1; } });
-    var notePos = [[-330, 200], [310, 180], [-90, 340], [200, 330], [-340, -210]], credPos = [[0, -440], [-610, -40], [600, -220], [540, 380]], ni = 0, ki = 0, pi = 0;
+    var notePos = [[-330, 200], [310, 180], [-90, 340], [200, 330], [-340, -210]], credPos = [[0, -440], [-610, -40], [600, -220], [540, 380]], ni = 0, ki = 0, pi = 0, li = 0;
     N.forEach(function (n) {
       if (n.id === 'title') { n.x = CX - n.w / 2; n.y = CY - n.h / 2; n.r = j(2); return; }
       if (n.kind === 'photo') {
@@ -134,6 +146,11 @@
         n.x = CX + Math.cos(a) * r * 1.28 - n.w / 2; n.y = CY + Math.sin(a) * r * .86 - n.h / 2; n.r = j(n.kind === 'chip' ? 4 : 7); return;
       }
       if (n.kind === 'note') { var p = notePos[ni++ % 5]; n.x = CX + p[0] + j(60) - n.w / 2; n.y = CY + p[1] + j(40); n.r = j(6); return; }
+      if (n.kind === 'look') {
+        var P0 = byId[n.parent], px = P0.x + P0.w / 2 - CX, py = P0.y + P0.h / 2 - CY, far = n.parent === 'title';
+        if (far) { var la = (-60 + 130 * li++) * Math.PI / 180; px = Math.cos(la) * 330; py = Math.sin(la) * 230; }
+        n.x = CX + px + (far ? 0 : (px < 0 ? -95 : 95)) + j(30) - n.w / 2; n.y = CY + py + (far ? 0 : (py < 0 ? -48 : 48)) + j(20) - n.h / 2; n.r = j(5); return;
+      }
       if (n.kind === 'cred') { var q = credPos[ki++ % 4]; n.x = CX + q[0] + j(50) - n.w / 2; n.y = CY + q[1] + j(40); n.r = j(3); }
     });
     var clamp = function (n) { n.x = Math.max(10, Math.min(SW - 10 - n.w, n.x)); n.y = Math.max(10, Math.min(SH - 10 - n.h, n.y)); };
@@ -182,7 +199,7 @@
       var by = [0, 1, 2, 3, 4].map(function (b) { return N.filter(function (n) { return n.L === L && n.b === b; }); }), more = true, k = 0;
       while (more) { more = false; by.forEach(function (list) { if (list[k]) { order.push(list[k]); more = true; } }); k++; }
     });
-    order = order.concat(N.filter(function (n) { return n.kind === 'photo' && !n.used; }), N.filter(function (n) { return n.kind === 'note'; }), N.filter(function (n) { return n.kind === 'cred'; }));
+    order = order.concat(N.filter(function (n) { return n.kind === 'photo' && !n.used; }), N.filter(function (n) { return n.kind === 'look'; }), N.filter(function (n) { return n.kind === 'note'; }), N.filter(function (n) { return n.kind === 'cred'; }));
     N.forEach(function (n) { n.el.style.transition = 'none'; n.el.style.opacity = 0; n.el.style.transform = 'rotate(' + n.r.toFixed(1) + 'deg) translateY(-8px) scale(.94)'; });
     paths.forEach(function (p) { p.style.transition = 'none'; if (p.classList.contains('t')) { var len = p.getTotalLength(); p.style.strokeDasharray = len; p.style.strokeDashoffset = len; } else p.style.opacity = 0; });
     var t = 200;
@@ -227,10 +244,10 @@
   function redraw() { if (last) render(last[0], last[1], false, true); }
   function addFiles(files, say) {
     files = [].slice.call(files || []);
-    var bad = files.filter(function (f) { return !/^image\/jpe?g$/i.test(f.type) && !/\.jpe?g$/i.test(f.name); });
-    if (bad.length) { say('Please choose JPEG photographs (.jpg or .jpeg).'); return; }
+    var bad = files.filter(function (f) { return !/^image\//i.test(f.type) && !/\.(jpe?g|png|webp|gif|avif|heic|heif)$/i.test(f.name); });
+    if (bad.length) { say('That isn’t a photograph Heading can use. Please choose an image, such as a JPEG.'); return; }
     var room = 2 - own.length;
-    if (room <= 0) { say('There’s room for two of your own photographs. Remove one to add another.'); return; }
+    if (room <= 0) { say('There’s room for two photographs. Remove one to add another.'); return; }
     if (files.length > room) say('Only ' + (room === 1 ? 'one more fits' : 'two fit') + ', so the first ' + (room === 1 ? 'one was' : 'two were') + ' added.'); else say('');
     var todo = files.slice(0, room).map(function (f) {
       return new Promise(function (res) {
@@ -238,14 +255,14 @@
         im.onload = function () {
           var k = Math.min(1, 520 / Math.max(im.naturalWidth, im.naturalHeight)), cv = document.createElement('canvas');
           cv.width = Math.round(im.naturalWidth * k); cv.height = Math.round(im.naturalHeight * k);
-          cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height); URL.revokeObjectURL(url);
+          var g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height); g.drawImage(im, 0, 0, cv.width, cv.height); URL.revokeObjectURL(url);
           res({ url: cv.toDataURL('image/jpeg', .85), caption: '', chip: null });
         };
         im.onerror = function () { URL.revokeObjectURL(url); res(null); };
         im.src = url;
       });
     });
-    Promise.all(todo).then(function (r) { r = r.filter(Boolean); if (!r.length) { say('That photograph couldn’t be opened. Try saving it as a JPEG first.'); return; } own = own.concat(r); redraw(); });
+    Promise.all(todo).then(function (r) { var n = r.length; r = r.filter(Boolean); if (r.length < n) say((n > 1 && r.length ? 'One of those' : 'That') + ' couldn’t be opened. Convert it to a JPEG and try again.'); if (!r.length) return; own = own.concat(r); redraw(); });
   }
   document.addEventListener('click', function (e) {
     var st = document.getElementById('mapStage'); if (!st || !st.contains(e.target)) return;

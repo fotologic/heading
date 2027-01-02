@@ -192,6 +192,8 @@ textarea { min-height: 72px; resize: vertical; }
 .try-a a { color: var(--pink); }
 .try-acts { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px; }
 .try-acts .link { font-size: 14px; padding: 4px 0; }
+#sheet .met { margin-top: 30px; padding-top: 10px; border-top: 1px solid #e0dbd3; font-size: 12px; line-height: 1.5; color: #6b6458; }
+#sheet .met b { color: #4a4741; margin-right: 4px; }
 #sheet .tries { margin-top: 8px; font-size: 14px; color: #4a4741; }
 
 footer { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted); letter-spacing: .04em; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
@@ -305,6 +307,8 @@ footer a { color: var(--pink); text-decoration: none; }
 .mapstage.linking .n.chip { cursor: pointer; outline: 2px dashed var(--pink); outline-offset: 3px; }
 .mapstage .n.note { background: #fff; border-left: 3px solid var(--pink); color: var(--soft); max-width: 220px; font-size: 12.5px; }
 .mapstage .n.note b { display: block; font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--pink); margin-bottom: 2px; }
+.mapstage .n.look { background: transparent; border: 1px dashed #b9b1a5; box-shadow: none; max-width: 170px; color: var(--soft); font-size: 13px; }
+.mapstage .n.look small { display: block; font-size: 10px; letter-spacing: .04em; color: var(--muted); }
 .mapstage .n.cred { background: transparent; border: none; box-shadow: none; max-width: 200px; font-size: 12px; }
 .mapstage .n.cred::before { display: none; }
 .mapstage .n.cred i { font-family: 'Cormorant Garamond', serif; font-size: 15px; color: var(--soft); display: block; }
@@ -483,8 +487,8 @@ h1, h2, h3, h4, .wordmark, .steps button, .chip, .btn, .link, .textlink, .introl
   <div class="mapbar">
     <span class="mapwm">The map of your working title</span>
     <span class="mapacts">
-      <button class="btn small" type="button" id="mapAdd">Add your photos</button>
-      <input type="file" id="mapFile" accept="image/jpeg,.jpg,.jpeg" multiple hidden>
+      <button class="btn small" type="button" id="mapAdd">Add photos</button>
+      <input type="file" id="mapFile" accept="image/jpeg,image/png,image/webp,image/gif,image/avif,.jpg,.jpeg,.png,.webp,.gif,.avif" multiple hidden>
       <button class="btn small" type="button" id="mapGrow">Watch it grow</button>
       <button class="btn small" type="button" id="mapAgain">Rearrange</button>
       <button class="btn small" type="button" id="mapSave">Save as image</button>
@@ -492,7 +496,7 @@ h1, h2, h3, h4, .wordmark, .steps button, .chip, .btn, .link, .textlink, .introl
       <button class="btn small" type="button" id="closeMap">Close</button>
     </span>
   </div>
-  <div class="mapkey"><span><i></i>what you used</span><span><i class="g"></i>what was offered</span><span><i class="x"></i>shared ideas</span><span><i class="c"></i>where a phrase comes from</span><span class="maphint">Hover over anything to follow its threads. You can add up to two of your own photographs (JPEGs).</span><span class="phoneonly">For a full-size print, use a computer, or save the map as an image and print it later.</span></div>
+  <div class="mapkey"><span><i></i>what you used</span><span><i class="g"></i>what was offered</span><span><i class="x"></i>shared ideas</span><span><i class="c"></i>where a phrase comes from</span><span class="maphint">Hover over anything to follow its threads. You can add up to two photographs, yours or someone else’s.</span><span class="phoneonly">For a full-size print, use a computer, or save the map as an image and print it later.</span></div>
   <p class="mapsay" id="mapSay" aria-live="polite"></p>
   <div class="mapwrap"><div class="mapstage" id="mapStage"></div></div>
 </div>
@@ -519,11 +523,11 @@ h1, h2, h3, h4, .wordmark, .steps button, .chip, .btn, .link, .textlink, .introl
   <div id="sheet"></div>
 </div>
 
-<script src="words.js?v=20270101h"></script>
-<script src="notes.js?v=20270101h"></script>
-<script src="try.js?v=20270101h"></script>
-<script src="gallery.js?v=20270101h"></script>
-<script src="map.js?v=20270101h"></script>
+<script src="words.js?v=20270102c"></script>
+<script src="notes.js?v=20270102c"></script>
+<script src="try.js?v=20270102c"></script>
+<script src="gallery.js?v=20270102c"></script>
+<script src="map.js?v=20270102c"></script>
 <script>
 (function () {
   var W = window.WHERE;
@@ -910,7 +914,7 @@ h1, h2, h3, h4, .wordmark, .steps button, .chip, .btn, .link, .textlink, .introl
       (m.mySub ? '<div class="subt">' + esc(m.mySub) + '</div>' : '') + intrLine(m) +
       '<div class="wdtp">Where does this point?</div>' + a('q1', 'What will you photograph next?') + tryLine(m) + a('q2', 'What questions do you have?') + a('q3', 'Where will you get support?') +
       (state.kept.length ? '<h2>Kept along the way</h2><ul>' + state.kept.map(function (k) { return '<li><b>' + esc(k.t) + '</b><br>' + esc(k.s) + '</li>'; }).join('') + '</ul>' : '') +
-      '<div class="foot">Made with Heading · PhotoPedagogy</div>';
+      metLine(m) + '<div class="foot">Made with Heading · PhotoPedagogy</div>';
   }
   function intrNote(m) {
     var x = m.intr; if (!x || !x.q) return '';
@@ -922,7 +926,21 @@ h1, h2, h3, h4, .wordmark, .steps button, .chip, .btn, .link, .textlink, .introl
     var lines = ['MY WORKING TITLE', (m.myTitle || 'Untitled, for now') + (creditOf(m.myTitle) ? ' (after ' + creditOf(m.myTitle) + ')' : ''), (m.mySub || ''), intrNote(m), '', 'WHERE DOES THIS POINT?', '',
       'What will you photograph next?', m.q1 || '', tryNote(m), '', 'What questions do you have?', m.q2 || '', '', 'Where will you get support?', m.q3 || ''];
     if (state.kept.length) { lines.push('', 'KEPT ALONG THE WAY'); state.kept.forEach(function (k) { lines.push(k.t, k.s, ''); }); }
+    var ml = metList(state.mine); if (ml.length) { lines.push('', 'NAMES YOU CAME ACROSS'); ml.forEach(function (x) { lines.push(x[0] + ': ' + x[1]); }); }
     return lines.join('\n');
+  }
+
+  /* Names the student has come across: the words whose notes they opened, oldest first. Used on the sheet and the map. */
+  document.addEventListener('heading:met', function (e) {
+    var l = (state.mine.met || []).filter(function (w) { return w !== e.detail; }); l.push(e.detail); state.mine.met = l; save();
+  });
+  function metList(m, n) {
+    var L = window.HEADING_LOOKAT || {};
+    return (m.met || []).filter(function (w) { return L[w]; }).slice(n ? -n : 0).map(function (w) { return [w, L[w]]; });
+  }
+  function metLine(m) {
+    var l = metList(m, 8); if (!l.length) return '';
+    return '<div class="met"><b>Names you came across</b> ' + l.map(function (x) { return '<i>' + esc(x[0]) + '</i>: ' + esc(x[1]); }).join('. ') + '.</div>';
   }
 
   /* ---------- Events ---------- */
@@ -1231,7 +1249,7 @@ window.addEventListener('afterprint', function () { document.body.classList.remo
     pop.innerHTML = ''; var h = document.createElement('b'); h.textContent = w; var p = document.createElement('span'); p.textContent = n;
     pop.appendChild(h); pop.appendChild(p);
     var la = (window.HEADING_LOOKAT || {})[w];
-    if (la) { var q = document.createElement('span'); q.className = 'lookat'; q.textContent = 'Look at: ' + la; pop.appendChild(q); }
+    if (la) { var q = document.createElement('span'); q.className = 'lookat'; q.textContent = 'Look at: ' + la; pop.appendChild(q); document.dispatchEvent(new CustomEvent('heading:met', { detail: w })); }
     pop.hidden = false;
     var r = b.getBoundingClientRect(), vw = document.documentElement.clientWidth, pw = Math.min(320, vw - 24);
     pop.style.maxWidth = pw + 'px';
